@@ -5,6 +5,22 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W6 database indexes (branch `chore/db-indexes`)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W6.
+
+### Added
+
+- `supabase/migrations/20261129000300_fk_indexes.sql` (file only): 25 foreign-key indexes.
+- `docs/database.md` → Indexes review (the unused-index query and when to drop one).
+
+### Verified
+
+- Applied cleanly on a local Postgres with every migration; the catalogue query then finds no unindexed foreign key
+  on `main`'s schema. EXPLAIN ANALYZE on 200k synthetic `drill_attempts` rows: 13.5 ms seq scan → 0.5 ms index scan.
+
+---
+
 ## 2026-11-29 — W12 test and repo hygiene (branch `chore/hygiene`)
 
 **Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W12.
@@ -4286,6 +4302,8 @@ across `src/`, `tests/`, `docs/`, `project_plan/` and `public/` before removing 
 - `npm run validate` (tsc, eslint, vitest): passes. 17/17 tests, 0 lint errors.
 - `npm run build`: passes, all routes compile.
 - Pre-existing uncommitted edits to `src/app/(app)/learn/[puzzle]/page.tsx` were left untouched.
+
+---
 
 ## 2026-10-06 — Playground, Phase 1
 
