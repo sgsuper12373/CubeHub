@@ -250,3 +250,13 @@ The plan is `docs/companion-plan.md`; the spec's repo copy is `docs/cubby-cubing
 ## Open
 
 Nothing blocking. Product-level unknowns (domain, algorithm sourcing, csTimer import format) live in `roadmap.md` → Open questions.
+
+## Cubby, round 2 (branch `feat/cubby-2`, 2026-11-29)
+
+**No new art** (Q6 left blank): behaviour only. Everything stays behind `NEXT_PUBLIC_SHOW_CUBBY`.
+
+**The inspection coach is off by default and opt-in**, under Cubby's settings → "Inspection coach". During WCA inspection it shows one line low on the screen ("Find your cross first…"), then the 8- and 12-second calls. It's `pointer-events: none`, so it can never catch a tap or a key: inspection input goes to the timer exactly as before, and the hint disappears the moment the solve starts. The Director gets a `coach` candidate: allowed only with the setting on, never with Cubby Off, never once the solve runs, and **not** silenced by Quiet mode, because turning it on is itself the request. It's visual only; the timer's existing beep/voice inspection alerts are unchanged.
+
+**First-visit questions: two, not three, and in Cubby's record, not new columns.** The plan said level, main event and method in new `user_settings` columns. Two changes, both for less to maintain: (1) method is folded into the level answer ("Full CFOP, Roux or ZZ"), because nothing on CuberHub yet differs by method, and asking a question whose answer changes nothing is noise; (2) the answers live in Cubby's record (`about` in `user_settings.companion` for members, localStorage for guests), which is already migrated and already syncs, so no migration. The card appears at the top of Home (behind the flag, hidden with Cubby Off), both questions optional, "Not now" means never asked again. The answers are used twice: a starting Home order (the level's cards first: new → Learning, Playground, Tip; beginner → Learning, Drill, Stats; CFOP → Drill, Learning, Stats; fast → Daily, Stats, Drill), saved through the normal Home layout, so Customize can change it, and never applied if the cuber already ordered Home themselves; and Learn's first suggestion follows the main puzzle (2x2 → the 2x2 path). Both answers can be changed in Cubby's settings → About you.
+
+**Three more tours: Stats, your own Profile, Settings** (4 steps each). The Profile tour runs only on your own profile: `companionPageFor()` now takes the signed-in username (passed down to `CubbyMount`). Steps whose card isn't on screen (a new cuber's Stats has no bests or chart yet) are skipped by the existing engine. Clubs waits, per Q6.

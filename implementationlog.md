@@ -5,6 +5,28 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W5 Cubby round 2 (branch `feat/cubby-2`, behind NEXT_PUBLIC_SHOW_CUBBY)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W5.
+
+### Added
+
+- Inspection coach: `src/lib/companion/coach.ts`, `components/cubby/inspection-coach.tsx`, a `coach` rule in the
+  Director, the setting in Cubby's settings (off by default).
+- First-visit questions: `src/lib/companion/about.ts`, `about` in Cubby's record and store, `AboutYouCard` on Home
+  (guests and members), "About you" in Cubby's settings; `suggestNextSet(..., { preferPuzzle })` and the Home
+  learning card follow the main puzzle.
+- Tours for Stats, your own profile and Settings (`src/content/cubby/{stats,profile,settings}.json`), their
+  `data-tour` markers, `companionPageFor(pathname, ownUsername)`.
+- Tests: `cubby-coach.test.ts`, `cubby-about.test.tsx`, more in `cubby-director.test.ts`; e2e cases in
+  `cubby.spec.ts` (coach, the Home questions, the Stats tour).
+
+### Verified
+
+- `npm run validate`, `check:colors`. E2E (flag on and off): run report.
+
+---
+
 ## 2026-11-26 — 3x3 BLD with a memo split, and Cubby's blindfold solve (branch `feat/bld-mode`)
 
 **Request:** Unattended run, branch 2 (step 10 of `docs/companion-plan.md`).
