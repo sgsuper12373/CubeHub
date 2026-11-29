@@ -250,3 +250,7 @@ The plan is `docs/companion-plan.md`; the spec's repo copy is `docs/cubby-cubing
 ## Open
 
 Nothing blocking. Product-level unknowns (domain, algorithm sourcing, csTimer import format) live in `roadmap.md` → Open questions.
+
+## Database indexes (branch `chore/db-indexes`, 2026-11-29)
+
+**All 25 unindexed foreign keys get an index, not just the advisor's 16**, found from the catalogue of a database with every migration on `main` applied (the 4 new columns from `feat/beta-ready`'s admin migration are indexed in that migration instead). **No index is dropped** (Q7): "unused" before the beta means "no traffic yet". `docs/database.md` has the query and the rule for revisiting.

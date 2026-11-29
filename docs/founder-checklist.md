@@ -118,3 +118,9 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [x] Merged into `main` (2026-11-26).
 - [ ] **Turn Cubby on:** Vercel → `NEXT_PUBLIC_SHOW_CUBBY=1`, redeploy (after checking it in `docs/verification-checklist.md` → C).
 
+
+## 10. Run 2026-11-29: database indexes (branch `chore/db-indexes`)
+
+- [ ] Apply `supabase/migrations/20261129000300_fk_indexes.sql` (25 indexes; seconds on today's data).
+      Afterwards, Supabase → Advisors → Performance should no longer list "Unindexed foreign keys".
+- [ ] A month into the beta: run the unused-index query in `docs/database.md` → Indexes review.

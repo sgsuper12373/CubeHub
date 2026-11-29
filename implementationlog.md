@@ -5,6 +5,22 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W6 database indexes (branch `chore/db-indexes`)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W6.
+
+### Added
+
+- `supabase/migrations/20261129000300_fk_indexes.sql` (file only): 25 foreign-key indexes.
+- `docs/database.md` → Indexes review (the unused-index query and when to drop one).
+
+### Verified
+
+- Applied cleanly on a local Postgres with every migration; the catalogue query then finds no unindexed foreign key
+  on `main`'s schema. EXPLAIN ANALYZE on 200k synthetic `drill_attempts` rows: 13.5 ms seq scan → 0.5 ms index scan.
+
+---
+
 ## 2026-11-26 — 3x3 BLD with a memo split, and Cubby's blindfold solve (branch `feat/bld-mode`)
 
 **Request:** Unattended run, branch 2 (step 10 of `docs/companion-plan.md`).

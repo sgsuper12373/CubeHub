@@ -173,3 +173,29 @@ Things the schema does not yet support, each blocking specific roadmap work.
 **Migration history starts at the baseline.** `supabase/migrations/20260718000000_baseline.sql` is a `public`-only baseline generated from live on 2026-07-18; the historical dump (which mixed in `auth`/`storage`/`realtime` system schemas) is superseded and should not be replayed. Every migration up to `20261016000000` was applied by hand, then recorded with `supabase migration repair --status applied` on 2026-10-14 when the CLI was linked; `supabase db push` now reports the live database up to date. Note the Supabase MCP is configured read-only — future migrations (including the access-tier work, which changes policies deciding who reads paid content) are applied deliberately via the dashboard SQL editor or the CLI, not through an agent.
 
 **Undocumented surface.** `clubs`, `club_members`, `club_join_requests`, `subscriptions`, `match_games` and `elo_history` exist in the database but appear in no product plan (`user_follows` and `notifications` are now in use: see **Social**; clubs are on the roadmap's "Social, later"). Either they're intended and unplanned, or they're speculative and should be dropped.
+
+## Indexes review (2026-11-29)
+
+**Foreign keys:** `20261129000300_fk_indexes.sql` adds an index for each of the 25 single-column
+foreign keys that had none (the catalogue of a fully migrated local database; the live advisor
+counted 16, since it skips empty tables). Plain `create index`, because Supabase runs migrations in
+a transaction; for a big table later, use `create index concurrently` by hand. Measured on 200k
+synthetic `drill_attempts` rows: a lookup by `algorithm_id` went from a sequential scan (13.5 ms) to
+an index scan (0.5 ms). Deleting a profile, solve or algorithm now finds its children by index too.
+
+**Unused indexes: kept, all of them.** The advisor flags an index as unused when
+`pg_stat_user_indexes.idx_scan = 0`. Before the beta that mostly means "no traffic yet": the Compete
+tables (`matches`, `elo_*`, `match_games`) and `subscriptions` have no rows, and the leaderboard
+indexes (`idx_pbs_leaderboard`, `idx_solves_leaderboard`, `daily_results_rank`) only get used once
+there are enough rows for the planner to prefer them. Revisit a month into the beta, in the SQL
+editor:
+
+```sql
+select relname as table, indexrelname as index, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) as size
+from pg_stat_user_indexes
+where schemaname = 'public' and idx_scan = 0
+order by pg_relation_size(indexrelid) desc;
+```
+
+Drop one only if it's still at 0 scans with real traffic, isn't the only index backing a foreign
+key or a unique rule, and its table isn't one of the not-yet-built Compete or Shop tables.
