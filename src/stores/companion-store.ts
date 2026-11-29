@@ -3,6 +3,7 @@ import { create } from "zustand";
 import type { PageContent, TourStep } from "@/lib/companion/content";
 import type { CompanionPage } from "@/lib/companion/pages";
 import type { BldPhase } from "@/lib/companion/renderer";
+import type { CuberAbout } from "@/lib/companion/about";
 import { saveLocalRecord, type CompanionRecord } from "@/lib/companion/record";
 import { DEFAULT_SETTINGS, type CompanionSettings } from "@/lib/companion/settings";
 import { finishTour, markOffered, type TourKind } from "@/lib/companion/tours";
@@ -42,6 +43,8 @@ interface CompanionStore {
   bldPhase: BldPhase;
   hydrate(record: CompanionRecord): void;
   updateSettings(patch: Partial<CompanionSettings>): void;
+  /** The first-visit answers (lib/companion/about.ts). */
+  setAbout(about: CuberAbout): void;
   resetTours(): void;
   setPage(page: CompanionPage | null, content: PageContent | null): void;
   say(bubble: Omit<Bubble, "id">): void;
@@ -86,6 +89,8 @@ export const useCompanionStore = create<CompanionStore>()((set, get) => {
     },
 
     resetTours: () => save({ ...get().record, tours: {} }),
+
+    setAbout: (about) => save({ ...get().record, about }),
 
     setPage: (page, content) => {
       const { tour } = get();

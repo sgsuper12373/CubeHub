@@ -18,8 +18,10 @@ export type Candidate =
   | { kind: "reaction"; page: string | null; reaction: ReactionKind; hasLine: boolean }
   /** Something the player asked for from the dock (a tip, What's new). */
   | { kind: "requested"; page: string | null }
-  /** The BLD solve animation: the one thing allowed while the timer runs. */
-  | { kind: "bld" };
+  /** The BLD solve animation: allowed while the timer runs. */
+  | { kind: "bld" }
+  /** The inspection coach's hints: opt-in, so allowed during inspection. */
+  | { kind: "coach" };
 
 export interface SessionMemory {
   /** Unprompted bubbles shown this session, per page. */
@@ -59,6 +61,13 @@ export function decide(c: Candidate, ctx: DirectorContext): Decision {
 
   if (c.kind === "bld") {
     return settings.bldAnimation ? { show: true, bubble: false } : no("bld-animation-off");
+  }
+
+  // Opt-in (off by default), so Quiet doesn't silence it: someone who turned
+  // it on asked for it. Never once the solve is running.
+  if (c.kind === "coach") {
+    if (!settings.inspectionCoach) return no("coach-off");
+    return ctx.phase === "running" ? no("timer-busy") : { show: true, bubble: true };
   }
 
   if (isQuietPhase(ctx.phase, ctx.inInspection)) return no("timer-busy");

@@ -18,7 +18,7 @@ export interface CompanionSettings {
   name: string;
   autoTours: boolean;
   reactions: ReactionLevel;
-  /** Stored now; the coach itself is v1.5. */
+  /** Hints during WCA inspection (components/cubby/inspection-coach.tsx). Off by default. */
   inspectionCoach: boolean;
   bldAnimation: boolean;
   motion: MotionLevel;

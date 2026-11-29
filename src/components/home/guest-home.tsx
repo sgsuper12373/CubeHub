@@ -11,6 +11,8 @@ import { DrillIntroCard, LearningStartCard, PlaygroundCard } from "@/components/
 import { StatsCard } from "@/components/home/stats-card";
 import { StreakCard } from "@/components/home/streak-card";
 import { TipCard } from "@/components/home/tip-card";
+import { AboutYouCard } from "@/components/home/about-you-card";
+import { SHOW_CUBBY } from "@/lib/companion/flag";
 import { WelcomeCard } from "@/components/home/welcome-card";
 import { WhatsNewCard } from "@/components/home/whats-new-card";
 import { detectVisitor, homeCards, parseHomeLayout, type CardId } from "@/lib/home/cards";
@@ -76,6 +78,7 @@ export function GuestHome() {
       <div className="-mt-3 flex justify-end">
         <CustomizeSheet visitor={visitor} layout={layout} signedIn={false} />
       </div>
+      {SHOW_CUBBY && <AboutYouCard signedIn={false} layout={layout} />}
       <HomeGrid main={main.map(render)} rail={rail.map(render)} />
     </>
   );

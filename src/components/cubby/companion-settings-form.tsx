@@ -12,6 +12,15 @@ import {
   REACTION_LEVELS,
   type CompanionSettings,
 } from "@/lib/companion/settings";
+import {
+  LEVEL_LABEL,
+  LEVELS,
+  MAIN_PUZZLES,
+  PUZZLE_LABEL,
+  type CuberAbout,
+  type CuberLevel,
+  type MainPuzzle,
+} from "@/lib/companion/about";
 import { cn } from "@/lib/utils";
 import { useCompanionStore } from "@/stores/companion-store";
 
@@ -101,6 +110,13 @@ export function CompanionSettingsForm({ className }: { className?: string }) {
       />
 
       <Toggle
+        label="Inspection coach"
+        hint="During WCA inspection, a short hint, and calls at 8 and 12 seconds."
+        on={settings.inspectionCoach}
+        onChange={(inspectionCoach) => update({ inspectionCoach })}
+      />
+
+      <Toggle
         label="BLD solving animation"
         hint="During a 3x3 BLD solve, Cubby memorises and solves blindfolded in the corner."
         on={settings.bldAnimation}
@@ -114,6 +130,8 @@ export function CompanionSettingsForm({ className }: { className?: string }) {
         value={settings.motion}
         onChange={(motion) => update({ motion })}
       />
+
+      <AboutYou />
 
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -135,6 +153,61 @@ export function CompanionSettingsForm({ className }: { className?: string }) {
         </Button>
       </div>
     </div>
+  );
+}
+
+/** The first-visit answers (lib/companion/about.ts), editable here at any time. */
+function AboutYou() {
+  const about = useCompanionStore((s) => s.record.about ?? null);
+  const set = (patch: Partial<CuberAbout>) =>
+    useCompanionStore.getState().setAbout({ level: about?.level ?? null, puzzle: about?.puzzle ?? null, skipped: false, ...patch });
+  const levelId = useId();
+  const puzzleId = useId();
+  const select =
+    "h-9 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none";
+  return (
+    <fieldset className="space-y-2">
+      <legend className="text-sm font-medium">About you</legend>
+      <p className="text-xs text-muted-foreground">Used to order Home the first time and to pick where Learn starts.</p>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <div className="space-y-1">
+          <label htmlFor={levelId} className="text-xs text-muted-foreground">
+            How you solve
+          </label>
+          <select
+            id={levelId}
+            className={select}
+            value={about?.level ?? ""}
+            onChange={(e) => set({ level: (e.target.value || null) as CuberLevel | null })}
+          >
+            <option value="">Not set</option>
+            {LEVELS.map((l) => (
+              <option key={l} value={l}>
+                {LEVEL_LABEL[l]}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="space-y-1">
+          <label htmlFor={puzzleId} className="text-xs text-muted-foreground">
+            Main puzzle
+          </label>
+          <select
+            id={puzzleId}
+            className={select}
+            value={about?.puzzle ?? ""}
+            onChange={(e) => set({ puzzle: (e.target.value || null) as MainPuzzle | null })}
+          >
+            <option value="">Not set</option>
+            {MAIN_PUZZLES.map((p) => (
+              <option key={p} value={p}>
+                {PUZZLE_LABEL[p]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </fieldset>
   );
 }
 

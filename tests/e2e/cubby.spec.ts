@@ -196,6 +196,77 @@ test.describe("Cubby, flag on", () => {
     await expect(stage).toHaveCount(0, { timeout: 8000 });
   });
 
+  test("the inspection coach: off by default; on, it hints and calls 8 seconds, and never catches a tap", async ({ page }) => {
+    // Guests have WCA inspection on by default.
+    await returningCuber(page);
+    await page.goto("/timer");
+    await expect(page.getByLabel(/^Scramble: /).first()).toBeVisible({ timeout: 60_000 });
+    const coach = page.locator("[data-cubby-coach]");
+
+    // Off by default: inspection runs with no hint.
+    await page.keyboard.press("Space");
+    await page.waitForTimeout(600);
+    await expect(coach).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByLabel(/^Scramble: /).first()).toBeVisible({ timeout: 60_000 });
+
+    // On (as if from Settings).
+    await page.evaluate(() => {
+      const rec = JSON.parse(localStorage.getItem("cubehub.companion.v1") ?? "{}");
+      localStorage.setItem("cubehub.companion.v1", JSON.stringify({ ...rec, settings: { ...rec.settings, inspectionCoach: true } }));
+    });
+    await page.reload();
+    await expect(page.getByLabel(/^Scramble: /).first()).toBeVisible({ timeout: 60_000 });
+    await page.keyboard.press("Space");
+    await expect(coach).toContainText("Find your cross");
+    await expect(coach).toHaveCSS("pointer-events", "none");
+    await expect(coach).toContainText("8 seconds", { timeout: 10_000 });
+    // A hold-and-release starts the solve as always; the hint goes at once.
+    await page.keyboard.down("Space");
+    await page.waitForTimeout(700);
+    await page.keyboard.up("Space");
+    await expect(coach).toHaveCount(0);
+    await page.keyboard.press("a");
+  });
+
+  test("Home asks two optional questions once; the answers show in Cubby's settings", async ({ page }) => {
+    await returningCuber(page);
+    await page.goto("/home");
+    const card = page.getByTestId("about-you");
+    await expect(card).toBeVisible({ timeout: 15_000 });
+    await card.getByRole("button", { name: "Learning CFOP" }).click();
+    await card.getByRole("button", { name: "3x3" }).click();
+    await card.getByRole("button", { name: "Done" }).click();
+    await expect(card).toHaveCount(0);
+    // Drill comes first for someone learning CFOP (after the welcome card).
+    await expect
+      .poll(async () =>
+        (await page.locator("[data-tour^='home-']").evaluateAll((els) => els.map((e) => e.getAttribute("data-tour")))).filter(
+          (t) => t !== "home-welcome",
+        )[0],
+      )
+      .toBe("home-drill");
+
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.waitForTimeout(1000);
+    await expect(card).toHaveCount(0);
+
+    await page.goto("/home?cubby=settings");
+    await expect(page.getByLabel("How you solve")).toHaveValue("cfop");
+    await expect(page.getByLabel("Main puzzle")).toHaveValue("333");
+  });
+
+  test("Stats has its own tour; steps for cards a new cuber doesn't have yet are skipped", async ({ page }) => {
+    await page.goto("/stats");
+    await expect(tour(page)).toContainText("Pick what you're looking at", { timeout: 15_000 });
+    await page.keyboard.press("ArrowRight");
+    // No solves yet: no bests or chart, so the tour goes straight to import and export.
+    await expect(tour(page)).toContainText("Import and export");
+    await page.keyboard.press("Enter");
+    await expect(tour(page)).toHaveCount(0);
+  });
+
   test("phones get a floating dock above the tab bar", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await returningCuber(page);

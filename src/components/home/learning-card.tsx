@@ -18,7 +18,8 @@ export async function LearningCard({ username }: { username: string }) {
   if (!series) {
     // Nothing in progress: suggest the next set on the path (lib/learn/next-set.ts).
     const next = await getNextSet(username);
-    if (!next || next.kind === "start") return <LearningStartCard />;
+    // The PLL start card, unless the cuber's main puzzle points somewhere else.
+    if (!next || (next.kind === "start" && next.puzzle === "333")) return <LearningStartCard />;
     return (
       <HomeCard id="learning" title="Continue learning" seeAll={{ href: "/learn", label: "All of Learn" }}>
         <p className="text-sm text-foreground">{nextSetLine(next)}</p>

@@ -61,7 +61,7 @@ export default async function AppLayout({
         <FeedbackUrlOpener />
       </Suspense>
       {profile && <ThemeAccountSync account={accountTheme} />}
-      {SHOW_CUBBY && <CubbyMount member={profile !== null} initialRecord={companionRecord} />}
+      {SHOW_CUBBY && <CubbyMount member={profile !== null} initialRecord={companionRecord} username={profile?.username ?? null} />}
     </div>
   );
 }

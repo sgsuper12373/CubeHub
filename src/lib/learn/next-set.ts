@@ -34,6 +34,8 @@ export function suggestNextSet(
   progress: readonly SetProgress[],
   /** Set names from the Learn index, keyed "puzzle/slug", for sets not started yet. */
   names: Readonly<Record<string, string>>,
+  /** The cuber's main puzzle (Cubby's first-visit questions): where a fresh start begins. */
+  opts: { preferPuzzle?: string | null } = {},
 ): NextSet | null {
   const byKey = new Map(progress.map((p) => [key(p.puzzle, p.slug), p]));
   const done = (puzzle: string, slug: string) => {
@@ -72,9 +74,10 @@ export function suggestNextSet(
     }
   }
 
-  // 3. Nothing learned yet: the start of the 3x3 path.
+  // 3. Nothing learned yet: the start of the main puzzle's path, else 3x3's.
   if (progress.every((p) => p.learned === 0)) {
-    for (const puzzle of ["333", "222"]) {
+    const first = opts.preferPuzzle && LEARN_PATHS[opts.preferPuzzle] ? [opts.preferPuzzle] : [];
+    for (const puzzle of [...first, ...["333", "222"].filter((p) => !first.includes(p))]) {
       const slug = LEARN_PATHS[puzzle].find((s) => nameOf(puzzle, s));
       if (slug) return { puzzle, slug, name: nameOf(puzzle, slug)!, kind: "start", learned: 0, total: null, after: null };
     }
@@ -96,5 +99,6 @@ export function nextSetLine(s: NextSet): string {
   }
   if (s.kind === "next" && s.after) return `You know all of ${s.after}. Next up: ${s.name}.`;
   if (s.kind === "next") return `Next up: ${s.name}.`;
+  if (s.puzzle !== "333") return `Start with ${s.name}.`;
   return `Start with ${s.name}: the biggest jump for most cubers.`;
 }

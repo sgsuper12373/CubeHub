@@ -142,6 +142,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
           {activity && (
             <ActivitySection activity={activity} hiddenNote={isOwner && !profile.showActivity} />
           )}
+          <div data-tour="profile-events">
           <EventSection
             mainCube={selected ? (setups[selected] ?? null) : null}
             profile={profile}
@@ -150,8 +151,11 @@ export default async function ProfilePage({ params, searchParams }: Props) {
             progression={progression}
             isOwner={isOwner}
           />
+          </div>
           <LatestRecords personalBests={profile.personalBests} />
-          <AchievementsSection achievements={achievements} />
+          <div data-tour="profile-achievements">
+            <AchievementsSection achievements={achievements} />
+          </div>
           {learning && (learning.length > 0 || isOwner) && (
             <LearningSection
               learning={learning}
@@ -252,7 +256,7 @@ function ProfileHeader({
 
       {isOwner && (
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <Link href="/profile/edit" className={buttonVariants({ size: "sm" })}>
+          <Link href="/profile/edit" data-tour="profile-edit" className={buttonVariants({ size: "sm" })}>
             <Pencil />
             Edit profile
           </Link>

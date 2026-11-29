@@ -297,7 +297,9 @@ export function StatsScreen({ userId }: { userId: string | null }) {
     />
   );
   const pbRow = (
-    <PbRow bests={bests} isAuthed={userId !== null} needs={needs} onOpen={setOpenBest} />
+    <div data-tour="stats-pbs">
+      <PbRow bests={bests} isAuthed={userId !== null} needs={needs} onOpen={setOpenBest} />
+    </div>
   );
   const flaggedInRange = useMemo(() => inRange.filter(isFlaggedMisstop), [inRange]);
   // Every session's numbers over the counted solves in the range (the table
@@ -346,7 +348,9 @@ export function StatsScreen({ userId }: { userId: string | null }) {
             Every solve you have kept, not just this session.
           </p>
         </div>
-        <DataMenu repo={repo} puzzle={puzzle} onImport={importFlow.openPicker} />
+        <div data-tour="stats-data">
+          <DataMenu repo={repo} puzzle={puzzle} onImport={importFlow.openPicker} />
+        </div>
       </header>
       {importFlow.ui}
       <PbDetail repo={repo} puzzle={puzzle} best={openBest} onClose={() => setOpenBest(null)} />
@@ -395,6 +399,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
       <div
         className="sticky top-0 z-30 -mx-4 flex flex-col gap-2 border-b border-border/60 bg-background/90 px-4 py-2 backdrop-blur-sm"
         data-testid="stats-filters"
+        data-tour="stats-filters"
       >
         <EventPills value={puzzle} counts={counts} onChange={setPuzzle} />
         {!locked && (
@@ -470,6 +475,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
           {pbRow}
           {sessionsTable}
 
+          <div data-tour="stats-trend">
           <ChartFrame
             title="Times over time"
             hint={`${filtered.length} solve${filtered.length === 1 ? "" : "s"} in this range`}
@@ -486,6 +492,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
               onSelect={selectSolve}
             />
           </ChartFrame>
+          </div>
 
           <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
             <ChartFrame

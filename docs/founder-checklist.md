@@ -153,3 +153,13 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [ ] Apply `supabase/migrations/20261129000400_theme_sync.sql`, then `supabase/tests/theme_sync_test.sql` (5 PASS).
 - [ ] Check: pick Paper on your phone, then open the app on the laptop: it switches to Paper.
 - [ ] This answers "Theme across devices" in section 6; delete that item.
+
+## 12. Run 2026-11-29: Cubby round 2 (branch `feat/cubby-2`, behind the flag)
+
+- [ ] Try it with `NEXT_PUBLIC_SHOW_CUBBY=1 npm run dev`, in a private window:
+  - Home: the "Help Cubby set up Home for you" card; answer, and Home reorders.
+  - Cubby settings → Inspection coach on; on /timer, press Space: the hint, then the 8 and 12 second calls.
+  - /stats, your own profile and /settings each start a short tour once.
+- [ ] Read the new tour and coach wording (`src/content/cubby/{stats,profile,settings}.json`,
+      `src/lib/companion/coach.ts`) and say what to change.
+- No migration: the answers go in Cubby's existing record.

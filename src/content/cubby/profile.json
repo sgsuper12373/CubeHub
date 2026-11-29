@@ -1,0 +1,44 @@
+{
+  "page": "profile",
+  "tourVersion": 1,
+  "tour": [
+    {
+      "id": "intro",
+      "target": null,
+      "title": "This is your profile",
+      "body": "What other cubers see when they open your page: your bests, your progress and your achievements.",
+      "mood": "happy",
+      "since": 1
+    },
+    {
+      "id": "edit",
+      "target": "profile-edit",
+      "title": "Make it yours",
+      "body": "Add a photo, your WCA ID and your cubes, or make the profile private.",
+      "since": 1
+    },
+    {
+      "id": "events",
+      "target": "profile-events",
+      "title": "Bests for each event",
+      "body": "Pick an event to see your bests and how they've come down over time.",
+      "since": 1
+    },
+    {
+      "id": "achievements",
+      "target": "profile-achievements",
+      "title": "Achievements",
+      "body": "Earned as you solve, learn and drill. Some are a surprise.",
+      "mood": "happy",
+      "since": 1
+    }
+  ],
+  "greetings": [
+    { "when": "firstVisit", "line": "Hi, I'm {name}! Open me for a tour of your profile." }
+  ],
+  "reactions": {},
+  "tips": [
+    "A private profile shows your stats only to followers you approve.",
+    "Add your main cube in Edit profile, and it shows next to your bests."
+  ]
+}
