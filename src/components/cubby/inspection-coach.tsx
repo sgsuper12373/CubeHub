@@ -20,7 +20,8 @@ export function InspectionCoach() {
   useEffect(() => {
     if (startedAt === null) return;
     // The Director decides on each tick, so turning the setting off mid-inspection hides it.
-    const tick = () => setState({ elapsed: Date.now() - startedAt, allowed: ask({ kind: "coach" }).show });
+    // The timer store keeps performance.now() readings, never Date.now().
+    const tick = () => setState({ elapsed: performance.now() - startedAt, allowed: ask({ kind: "coach" }).show });
     const first = window.setTimeout(tick, 0);
     const id = window.setInterval(tick, 250);
     return () => {
