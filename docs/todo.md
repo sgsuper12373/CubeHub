@@ -2,7 +2,7 @@
 
 Work Claude can pick up without the founder, and improvement ideas. Anything that needs the
 founder (dashboards, accounts, decisions, hand checks) is in `founder-checklist.md`. What was
-built, and when, is in `implementationlog.md`. Rewritten 2026-11-25; the earlier version, with
+built, and when, is in `implementationlog.md`. Rewritten 2026-11-25, checked 2026-11-29; the earlier version, with
 its completed history, is in git.
 
 ---

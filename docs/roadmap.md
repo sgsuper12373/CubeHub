@@ -6,7 +6,7 @@ A single destination for speedcubers — timer, tutorials, competition, and buyi
 
 Design principles: the timer loads in under a second and works before anything else on the page; a new user can start timing within five seconds of landing; mobile-ready (many cubers practice with a phone on the desk); accessible by default.
 
-## Where we are (updated 2026-11-25)
+## Where we are (updated 2026-11-29)
 
 The phase numbers below are the original plan. The build has not followed them strictly:
 Playground, Drill Lab and Profiles were added before the Shop, because they make the free core
@@ -29,11 +29,13 @@ shop. This is the order things were actually built, and what comes next:
 | 11b | Clubs v1: clubs, joining, roles and bans, posts, reactions, comments, invite links (`docs/clubs.md`) | ✅ Live | Oct 17 |
 | 11c | Pre-beta round: Learn case side panel and switcher, misfire guard, a11y links, Learn difficulty from the content, e2e suite green again | ✅ Done | Oct 15–19 |
 | 11d | Drill Lab redesign, step 1 (full-height layout, toolbar, options popover) | ✅ Done | Nov 7 |
-| 11e | **CuberHub rename** (visible name, wordmark, OG card; storage keys unchanged) | ✅ Merged locally | Nov 24 |
-| 11f | **App shell** steps 1–8: host routing behind `NEXT_PUBLIC_APP_URL`, per-host robots/sitemaps, cross-host cookies, guest handoff, sidebar, Zen retired, phone bar with More | ✅ Merged locally; go-live (step 9) waits on DNS/Vercel | Nov 24 |
-| 11g | **Home** (`/home`) steps 1–4: cards for stats, learning, drills, streak, friends, clubs, what's new, Cubby's tip; Customize | ✅ Merged locally; `home_layout` migration not applied | Nov 24 |
-| 11h | **Landing** steps 2–9 and 11: new landing page, feature pages, `/roadmap`, `/about`, draft `/privacy` and `/terms`; product links through `appUrl()`; polish round | ✅ On `feat/landing-polish` | Nov 24 |
-| 11i | Waitlist "Notify me" form, `public_stats()`, press lockups, playground test flake, **daily scramble** (card, daily timer, leaderboard) | ✅ On `feat/next-batch`; three migrations not applied | Nov 25 |
+| 11e | **CuberHub rename** (visible name, wordmark, OG card; storage keys unchanged) | ✅ On `main` and pushed | Nov 24 |
+| 11f | **App shell** steps 1–8: host routing behind `NEXT_PUBLIC_APP_URL`, per-host robots/sitemaps, cross-host cookies, guest handoff, sidebar, Zen retired, phone bar with More | ✅ On `main` and pushed; go-live (step 9) waits on DNS/Vercel | Nov 24 |
+| 11g | **Home** (`/home`) steps 1–4: cards for stats, learning, drills, streak, friends, clubs, what's new, Cubby's tip; Customize | ✅ On `main` and pushed | Nov 24 |
+| 11h | **Landing** steps 2–9 and 11: new landing page, feature pages, `/roadmap`, `/about`, draft `/privacy` and `/terms`; product links through `appUrl()`; polish round | ✅ On `main` and pushed | Nov 24 |
+| 11i | Waitlist "Notify me" form, `public_stats()`, press lockups, playground test flake, **daily scramble** (card, daily timer, leaderboard) | ✅ On `main`; migrations applied and daily scrambles loaded | Nov 25 |
+| 11j | **Cubby** companion v1 (tours, greetings, settings; behind `NEXT_PUBLIC_SHOW_CUBBY`, off in production) | ✅ On `main`; `companion` migration applied | Nov 26 |
+| 11k | **3x3 BLD** event with an optional memo split | ✅ Live; `bld_memo` migration applied | Nov 26 |
 | 12 | **Beta with 10–15 real users** | Planned | |
 | 13 | Decide access tiers, using what the beta shows | After the beta | |
 | 14 | Phase 4 — Shop | Planned | |

@@ -1,20 +1,18 @@
 # Founder checklist
 
 Everything that needs you: dashboards, accounts, decisions, and checks only a person can do.
-Updated 2026-11-25. Tick items as you go, and delete them once they're done.
+Updated 2026-11-29. Tick items as you go, and delete them once they're done.
 Work Claude can do without you is in `todo.md`.
 
 ---
 
 ## 1. Ship what's on `main`
 
-- [ ] **Review, then tell Claude to push `main`.** Local `main` has the rename, app shell, Home,
-      the new landing page, the waitlist, the daily scramble, the command palette and the
-      2026-11-25 cleanup. Pushing it probably deploys production.
+- [x] `main` pushed (2026-11-26).
 - [ ] After the deploy: `npm run check:chunks -- https://<production URL>`.
-- [ ] **Vercel:** set `NEXT_PUBLIC_SITE_URL=https://cuberhub.me` for production and redeploy.
+- [x] **Vercel:** set `NEXT_PUBLIC_SITE_URL=https://cuberhub.me` for production and redeploy.
       Redirect the `vercel.app` URL to it, then submit `/sitemap.xml` in Google Search Console.
-- [ ] **Supabase → Authentication → URL Configuration:** set the Site URL and redirect URLs to
+- [x] **Supabase → Authentication → URL Configuration:** set the Site URL and redirect URLs to
       `https://cuberhub.me`, so confirmation links don't point at the old domain.
 - [ ] **Supabase → Authentication → Emails:** change "CubeHub" to "CuberHub" in the confirm,
       reset and magic-link templates.
@@ -99,7 +97,7 @@ Work Claude can do without you is in `todo.md`.
 - [ ] **Old press files:** delete `public/brand/cubehub-lockup-*` once you're happy with the
       `cuberhub-lockup-*` set.
 - [ ] **Discord:** create a server, or leave the link out.
-- [ ] **Meet Cubby** (landing step 10): needs the companion art.
+- [ ] **Meet Cubby** (landing step 10): the section exists behind the Cubby flag with v0 art; final art is still open (see section 7).
 - [ ] **Theme across devices:** the theme is a cookie, shared by `cuberhub.me` and
       `app.cuberhub.me` but not across devices. Saving it to the account needs a new
       `user_settings.theme` column, so a migration. Want it? Claude can write it, and you
