@@ -65,6 +65,7 @@ test("a guest gets one attempt, kept in the browser, and the normal timer is unt
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.evaluate(() => {
     (navigator as { share?: unknown }).share = undefined;
+    (navigator as { canShare?: unknown }).canShare = undefined;
   });
   await page.getByRole("button", { name: "Share" }).click();
   await expect(page.getByText("Result copied")).toBeVisible();
@@ -72,6 +73,15 @@ test("a guest gets one attempt, kept in the browser, and the normal timer is unt
   expect(shared).toContain("CuberHub daily scramble");
   expect(shared).toContain("2-day streak");
   expect(shared).toContain(`/timer?daily=${today}`);
+
+  // Save image: a PNG of the result, named for the day.
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save image" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe(`cuberhub-daily-${today}.png`);
+  const bytes = await (await file.createReadStream()).toArray();
+  // The PNG signature: \x89PNG.
+  expect(Buffer.concat(bytes).subarray(1, 4).toString()).toBe("PNG");
 
   // A reload doesn't buy a second attempt.
   const shown = await result.textContent();
