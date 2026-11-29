@@ -292,3 +292,18 @@ Nothing blocking. Product-level unknowns (domain, algorithm sourcing, csTimer im
 **First-visit questions: two, not three, and in Cubby's record, not new columns.** The plan said level, main event and method in new `user_settings` columns. Two changes, both for less to maintain: (1) method is folded into the level answer ("Full CFOP, Roux or ZZ"), because nothing on CuberHub yet differs by method, and asking a question whose answer changes nothing is noise; (2) the answers live in Cubby's record (`about` in `user_settings.companion` for members, localStorage for guests), which is already migrated and already syncs, so no migration. The card appears at the top of Home (behind the flag, hidden with Cubby Off), both questions optional, "Not now" means never asked again. The answers are used twice: a starting Home order (the level's cards first: new → Learning, Playground, Tip; beginner → Learning, Drill, Stats; CFOP → Drill, Learning, Stats; fast → Daily, Stats, Drill), saved through the normal Home layout, so Customize can change it, and never applied if the cuber already ordered Home themselves; and Learn's first suggestion follows the main puzzle (2x2 → the 2x2 path). Both answers can be changed in Cubby's settings → About you.
 
 **Three more tours: Stats, your own Profile, Settings** (4 steps each). The Profile tour runs only on your own profile: `companionPageFor()` now takes the signed-in username (passed down to `CubbyMount`). Steps whose card isn't on screen (a new cuber's Stats has no bests or chart yet) are skipped by the existing engine. Clubs waits, per Q6.
+
+## Themed sticker colours (branch `feat/sticker-theme`, 2026-11-29): stopped after step 1
+
+**cubing.js 0.56 can't recolour its 3D stickers cleanly, so W2 stopped after the investigation, as the plan said.** What's there:
+
+- **`Cube3D`** (the 3x3 3D view used by Learn and the timer's 3D preview) takes its six face colours from a module-level `axesInfo` array built at import time (`twisty-dynamic-3d-*.js`): white U, orange L, green F, red R, blue B, yellow D, each with fixed `MeshBasicMaterial`s shared by every player on the page. No attribute or setter reaches them.
+- **`PG3D`** (Playground, for click-to-turn) bakes each sticker's colour from the puzzle-geometry description into a vertex-colour buffer when the puzzle is built. Again no colour option.
+- The `experimental*` API surface has stickering *masks* (`experimentalStickering`, `experimentalStickeringMaskOrbits`: regular, dim, ignored, oriented) and `experimentalSprite` (a texture image for Cube3D's stickers), but no colour scheme.
+
+**Options, none taken unattended:**
+1. Recolour the shared three.js materials found through `experimentalCurrentThreeJSPuzzleObject()`, matched by their default colour values. Works for Cube3D, not PG3D, and relies on internals (shared materials, exact defaults) that any cubing upgrade can break silently. The Playground pixel tests read cubing's colours, so they'd still pass while the Learn cube changed.
+2. `experimentalSprite` with a generated per-theme texture: Cube3D only, still experimental, and a new image per theme.
+3. Ask upstream for a colour-scheme option (cubing.js accepts issues; a `--sticker-*`-style hook would serve both renderers).
+
+**Recommendation:** option 3, and leave the 3D cubes on cubing's standard colours until then. The 2D diagrams already use the `--sticker-*` tokens, and the scramble preview uses cubing for both 2D and 3D, so nothing on screen disagrees today. The `todo.md` item stays open, waiting on cubing.js.

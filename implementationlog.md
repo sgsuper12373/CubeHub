@@ -5,6 +5,16 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W2 themed sticker colours: investigated, stopped (branch `feat/sticker-theme`)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W2.
+
+No code changed. cubing.js 0.56 has no colour API for its 3D stickers (Cube3D's colours are module constants on shared
+materials; PG3D bakes them into vertex buffers). The plan said to stop after step 1 in that case; the findings and
+the options are in `docs/decisions.md` → Themed sticker colours.
+
+---
+
 ## 2026-11-29 — W5 Cubby round 2 (branch `feat/cubby-2`, behind NEXT_PUBLIC_SHOW_CUBBY)
 
 **Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W5.
