@@ -1,9 +1,13 @@
+import type { Metadata } from "next";
+
 import { requireAdmin } from "@/lib/auth/dal";
 import Link from "next/link";
-import { Settings, BookOpen } from "lucide-react";
+import { Settings, BookOpen, Flag, MessageSquareText } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { redirect } from "next/navigation";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function MasterAccessLayout({
   children,
@@ -26,6 +30,14 @@ export default async function MasterAccessLayout({
             <Link href="/master-access/algorithms" className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>
               <BookOpen className="mr-2 h-4 w-4" />
               Algorithm Cases
+            </Link>
+            <Link href="/master-access/reports" className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>
+              <Flag className="mr-2 h-4 w-4" />
+              Reports
+            </Link>
+            <Link href="/master-access/feedback" className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>
+              <MessageSquareText className="mr-2 h-4 w-4" />
+              Feedback
             </Link>
             <Button variant="ghost" className="w-full justify-start text-muted-foreground" disabled>
               <Settings className="mr-2 h-4 w-4" />
