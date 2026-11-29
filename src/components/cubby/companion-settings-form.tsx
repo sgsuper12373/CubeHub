@@ -101,6 +101,13 @@ export function CompanionSettingsForm({ className }: { className?: string }) {
       />
 
       <Toggle
+        label="Inspection coach"
+        hint="During WCA inspection, a short hint, and calls at 8 and 12 seconds."
+        on={settings.inspectionCoach}
+        onChange={(inspectionCoach) => update({ inspectionCoach })}
+      />
+
+      <Toggle
         label="BLD solving animation"
         hint="During a 3x3 BLD solve, Cubby memorises and solves blindfolded in the corner."
         on={settings.bldAnimation}

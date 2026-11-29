@@ -196,6 +196,39 @@ test.describe("Cubby, flag on", () => {
     await expect(stage).toHaveCount(0, { timeout: 8000 });
   });
 
+  test("the inspection coach: off by default; on, it hints and calls 8 seconds, and never catches a tap", async ({ page }) => {
+    // Guests have WCA inspection on by default.
+    await returningCuber(page);
+    await page.goto("/timer");
+    await expect(page.getByLabel(/^Scramble: /).first()).toBeVisible({ timeout: 60_000 });
+    const coach = page.locator("[data-cubby-coach]");
+
+    // Off by default: inspection runs with no hint.
+    await page.keyboard.press("Space");
+    await page.waitForTimeout(600);
+    await expect(coach).toHaveCount(0);
+    await page.reload();
+    await expect(page.getByLabel(/^Scramble: /).first()).toBeVisible({ timeout: 60_000 });
+
+    // On (as if from Settings).
+    await page.evaluate(() => {
+      const rec = JSON.parse(localStorage.getItem("cubehub.companion.v1") ?? "{}");
+      localStorage.setItem("cubehub.companion.v1", JSON.stringify({ ...rec, settings: { ...rec.settings, inspectionCoach: true } }));
+    });
+    await page.reload();
+    await expect(page.getByLabel(/^Scramble: /).first()).toBeVisible({ timeout: 60_000 });
+    await page.keyboard.press("Space");
+    await expect(coach).toContainText("Find your cross");
+    await expect(coach).toHaveCSS("pointer-events", "none");
+    await expect(coach).toContainText("8 seconds", { timeout: 10_000 });
+    // A hold-and-release starts the solve as always; the hint goes at once.
+    await page.keyboard.down("Space");
+    await page.waitForTimeout(700);
+    await page.keyboard.up("Space");
+    await expect(coach).toHaveCount(0);
+    await page.keyboard.press("a");
+  });
+
   test("phones get a floating dock above the tab bar", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await returningCuber(page);

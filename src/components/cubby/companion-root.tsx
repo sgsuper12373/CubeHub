@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 
 import { ask, startPageTour, timerState } from "@/components/cubby/companion-actions";
 import { BldStage, useBldStage } from "@/components/cubby/bld-stage";
+import { InspectionCoach } from "@/components/cubby/inspection-coach";
 import { CompanionSettingsSheet } from "@/components/cubby/companion-settings-sheet";
 import { CubbyDock } from "@/components/cubby/dock";
 import { getCubbyRenderer } from "@/components/cubby/renderer-instance";
@@ -140,6 +141,7 @@ export default function CompanionRoot({ member, initialRecord }: { member: boole
       <TourOverlay />
       <CompanionSettingsSheet />
       <BldStage />
+      <InspectionCoach />
     </>
   );
 }
