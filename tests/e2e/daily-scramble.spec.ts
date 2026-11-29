@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { addDays, istDay } from "../../src/lib/daily/day";
+import { E2E_USERS, hasE2eUsers } from "./users";
 
 /**
  * The daily scramble (docs/home-plan.md → card 2). The guest flow needs the
@@ -89,4 +90,30 @@ test("a guest gets one attempt, kept in the browser, and the normal timer is unt
     return raw ? ((JSON.parse(raw) as { solves?: unknown[] }).solves?.length ?? 0) : 0;
   });
   expect(solves).toBe(0);
+});
+
+test.describe("signed in", () => {
+  test.skip(!hasE2eUsers(), "E2E_USER_A/B credentials not set");
+  test.use({ storageState: E2E_USERS[0].state });
+
+  test("the leaderboard has Everyone and Friends tabs", async ({ page }) => {
+    await page.goto("/home/daily");
+    const tabs = page.getByRole("tablist", { name: "Leaderboard" });
+    // No daily for today (the scrambles aren't loaded): nothing to switch.
+    const none = page.getByText("There's no daily scramble for this day.");
+    await expect(tabs.or(none).first()).toBeVisible({ timeout: 15_000 });
+    test.skip(await none.isVisible(), "no daily scramble loaded for today");
+
+    await expect(tabs.getByRole("tab", { name: "Everyone" })).toHaveAttribute("aria-selected", "true");
+    await tabs.getByRole("tab", { name: "Friends" }).click();
+    await expect(page.getByRole("heading", { name: "Friends" })).toBeVisible();
+    // A list, an empty state, or (before its migration is applied) a fallback, never a spinner forever.
+    await expect(
+      page
+        .getByTestId("daily-friends")
+        .or(page.getByText("Nobody you follow has posted yet."))
+        .or(page.getByText("The Friends board isn't available yet."))
+        .first(),
+    ).toBeVisible({ timeout: 15_000 });
+  });
 });

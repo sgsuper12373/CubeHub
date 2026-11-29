@@ -117,6 +117,41 @@ export async function postDailyResult(day: string, timeMs: number, penalty: Pena
   }
 }
 
+export type FriendsBoard = { available: true; rows: (DailyRow & { isMe: boolean })[] } | { available: false };
+
+/**
+ * The day's results from you and the people you follow (accepted), ranked,
+ * DNFs last (`get_daily_friends_board`). `available: false` when the RPC
+ * doesn't exist yet (its migration isn't applied) or the call fails.
+ */
+export async function fetchFriendsBoard(day: string): Promise<FriendsBoard> {
+  try {
+    const { data, error } = await createClient().rpc("get_daily_friends_board", { p_day: day });
+    if (error) return { available: false };
+    type Raw = {
+      user_id: string;
+      username: string | null;
+      display_name: string | null;
+      time_ms: number | null;
+      penalty: string;
+      effective_ms: number | null;
+      is_me: boolean;
+    };
+    const rows = ((data ?? []) as Raw[]).map((r) => ({
+      userId: r.user_id,
+      username: r.username,
+      displayName: r.display_name,
+      timeMs: r.time_ms,
+      penalty: (r.penalty === "plus2" || r.penalty === "dnf" ? r.penalty : "none") as Penalty,
+      effectiveMs: r.effective_ms,
+      isMe: r.is_me,
+    }));
+    return { available: true, rows };
+  } catch {
+    return { available: false };
+  }
+}
+
 /** A row's name for the board: display name, else @username, else a neutral label (blocked or gone). */
 export function rowName(row: DailyRow): string {
   return row.displayName?.trim() || (row.username ? `@${row.username}` : "A cuber");

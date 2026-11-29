@@ -6,7 +6,17 @@ import { useEffect, useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { addDays, dayStatus, formatDay } from "@/lib/daily/day";
-import { fetchBoard, fetchDaily, fetchMine, rowName, type DailyRow, type DailyScramble } from "@/lib/daily/data";
+import { withPlaces } from "@/lib/daily/result";
+import {
+  fetchBoard,
+  fetchDaily,
+  fetchFriendsBoard,
+  fetchMine,
+  rowName,
+  type DailyRow,
+  type DailyScramble,
+  type FriendsBoard,
+} from "@/lib/daily/data";
 import { formatResult } from "@/lib/timer/format";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +35,20 @@ type Loaded = {
  */
 export function DailyLeaderboard({ day, today, userId }: { day: string; today: string; userId: string | null }) {
   const [data, setData] = useState<Loaded | null>(null);
+  const [tab, setTab] = useState<"everyone" | "friends">("everyone");
+  const [friends, setFriends] = useState<FriendsBoard | null>(null);
+
+  // The Friends tab loads the first time it's opened.
+  useEffect(() => {
+    if (tab !== "friends" || friends !== null || !userId) return;
+    let live = true;
+    void fetchFriendsBoard(day).then((f) => {
+      if (live) setFriends(f);
+    });
+    return () => {
+      live = false;
+    };
+  }, [tab, friends, day, userId]);
 
   useEffect(() => {
     let live = true;
@@ -86,35 +110,49 @@ export function DailyLeaderboard({ day, today, userId }: { day: string; today: s
           </section>
 
           <section aria-labelledby="daily-top-heading">
-            <h2 id="daily-top-heading" className="mb-2 text-sm font-semibold text-foreground">
-              Top 10
-            </h2>
-            {data.top.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No ranked times yet.</p>
-            ) : (
-              <ol className="divide-y divide-border rounded-xl border border-border bg-card" data-testid="daily-top">
-                {data.top.map((r, i) => (
-                  <li
-                    key={r.userId}
-                    className={cn(
-                      "flex items-baseline justify-between gap-3 px-4 py-2.5 text-sm",
-                      r.userId === userId && "bg-primary/10",
-                    )}
-                  >
-                    <span className="flex min-w-0 items-baseline gap-3">
-                      <span className="w-6 text-right tabular-nums text-muted-foreground">{i + 1}</span>
-                      {r.username ? (
-                        <Link href={`/profile/${r.username}`} className="truncate text-foreground hover:underline">
-                          {rowName(r)}
-                        </Link>
-                      ) : (
-                        <span className="truncate text-muted-foreground">{rowName(r)}</span>
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <h2 id="daily-top-heading" className="text-sm font-semibold text-foreground">
+                {tab === "friends" ? "Friends" : "Top 10"}
+              </h2>
+              {userId && (
+                <div role="tablist" aria-label="Leaderboard" className="flex gap-1 rounded-lg border border-border bg-background/40 p-0.5 text-xs">
+                  {(["everyone", "friends"] as const).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      role="tab"
+                      aria-selected={tab === t}
+                      onClick={() => setTab(t)}
+                      className={cn(
+                        "rounded-md px-2.5 py-1 font-medium transition-colors",
+                        tab === t ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground",
                       )}
-                    </span>
-                    <span className="font-mono tabular-nums text-foreground">{formatResult(r.timeMs ?? 0, r.penalty)}</span>
-                  </li>
-                ))}
-              </ol>
+                    >
+                      {t === "everyone" ? "Everyone" : "Friends"}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            {tab === "everyone" ? (
+              data.top.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No ranked times yet.</p>
+              ) : (
+                <BoardList rows={data.top.map((r, i) => ({ ...r, place: i + 1 }))} userId={userId} testId="daily-top" />
+              )
+            ) : friends === null ? (
+              <div className="h-32 animate-pulse rounded-xl bg-card ring-1 ring-foreground/10 motion-reduce:animate-none" aria-hidden />
+            ) : !friends.available ? (
+              <p className="text-sm text-muted-foreground">The Friends board isn&apos;t available yet. Check back soon.</p>
+            ) : !hasOthers(friends) ? (
+              <p className="text-sm text-muted-foreground">
+                Nobody you follow has posted yet.{" "}
+                <Link href="/people" className="font-medium text-primary hover:underline">
+                  Find cubers to follow
+                </Link>
+              </p>
+            ) : (
+              <BoardList rows={withPlaces(friends.rows)} userId={userId} testId="daily-friends" />
             )}
           </section>
 
@@ -138,5 +176,44 @@ export function DailyLeaderboard({ day, today, userId }: { day: string; today: s
         </>
       )}
     </div>
+  );
+}
+
+function hasOthers(f: FriendsBoard): boolean {
+  return f.available && f.rows.some((r) => !r.isMe);
+}
+
+function BoardList({
+  rows,
+  userId,
+  testId,
+}: {
+  rows: (DailyRow & { place: number | null })[];
+  userId: string | null;
+  testId: string;
+}) {
+  return (
+    <ol className="divide-y divide-border rounded-xl border border-border bg-card" data-testid={testId}>
+      {rows.map((r) => (
+        <li
+          key={r.userId}
+          className={cn("flex items-baseline justify-between gap-3 px-4 py-2.5 text-sm", r.userId === userId && "bg-primary/10")}
+        >
+          <span className="flex min-w-0 items-baseline gap-3">
+            <span className="w-6 text-right tabular-nums text-muted-foreground">{r.place ?? "–"}</span>
+            {r.username ? (
+              <Link href={`/profile/${r.username}`} className="truncate text-foreground hover:underline">
+                {rowName(r)}
+              </Link>
+            ) : (
+              <span className="truncate text-muted-foreground">{rowName(r)}</span>
+            )}
+          </span>
+          <span className="font-mono tabular-nums text-foreground">
+            {r.penalty === "dnf" ? "DNF" : formatResult(r.timeMs ?? 0, r.penalty)}
+          </span>
+        </li>
+      ))}
+    </ol>
   );
 }
