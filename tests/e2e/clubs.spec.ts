@@ -39,6 +39,21 @@ async function confirmDialog(page: Page, label: string) {
 }
 
 /** Deletes a club A owns, through the manage page. */
+/**
+ * Waits for a post to show, or for the live limit of 10 club posts a day per
+ * account. The limit counts rate events, which outlive deleted posts, so
+ * cleaning up can't reset it; when it's hit, the test deletes its club and is
+ * skipped instead of failing (it resets the next day).
+ */
+async function postedOrSkip(page: Page, posted: ReturnType<Page["getByText"]>, owner: Page, slug: string, name: string) {
+  const limit = page.getByText(/posted 10 times today/i).first();
+  await expect(posted.or(limit).first()).toBeVisible();
+  if (await limit.isVisible()) {
+    await deleteClub(owner, slug, name);
+    test.skip(true, "The test account hit the live limit of 10 club posts a day; it resets tomorrow.");
+  }
+}
+
 async function deleteClub(page: Page, slug: string, name: string) {
   await page.goto(`/clubs/${slug}/manage`);
   await page.getByLabel(/Type .* to confirm/).fill(name);
@@ -187,7 +202,7 @@ test("posts: text, algorithm and video; edit, pin, delete; outsiders read a publ
   await a.reload();
   await aComposer.getByLabel("Post text").fill("Meetup on Sunday?\nBring your cubes.");
   await aComposer.getByRole("button", { name: "Post" }).click();
-  await expect(aFeed.getByText("Meetup on Sunday?")).toBeVisible();
+  await postedOrSkip(a, aFeed.getByText("Meetup on Sunday?"), a, slug, name);
 
   // B: bad notation is refused before posting, then a good algorithm.
   await b.reload();
@@ -198,7 +213,7 @@ test("posts: text, algorithm and video; edit, pin, delete; outsiders read a publ
   await composer.getByLabel("Algorithm").fill("R U R' U R U2 R'");
   await composer.getByLabel(/Caption/).fill("Sune");
   await composer.getByRole("button", { name: "Post" }).click();
-  await expect(feed.getByText("R U R' U R U2 R'", { exact: true })).toBeVisible();
+  await postedOrSkip(b, feed.getByText("R U R' U R U2 R'", { exact: true }), a, slug, name);
   await feed.getByRole("button", { name: "Show on cube" }).click();
   await expect(feed.locator("twisty-player")).toHaveCount(1, { timeout: 15_000 });
 
@@ -209,7 +224,7 @@ test("posts: text, algorithm and video; edit, pin, delete; outsiders read a publ
   await expect(composer.getByRole("alert")).toContainText("YouTube and Instagram");
   await composer.getByLabel("Video link").fill("https://youtu.be/dQw4w9WgXcQ");
   await composer.getByRole("button", { name: "Post" }).click();
-  await expect(feed.getByRole("button", { name: "Play YouTube video" })).toBeVisible();
+  await postedOrSkip(b, feed.getByRole("button", { name: "Play YouTube video" }), a, slug, name);
   // On A's post, B can only report: no edit, pin or delete.
   await feed.getByRole("listitem").filter({ hasText: "Meetup on Sunday?" }).getByRole("button", { name: "Post actions" }).click();
   await expect(b.getByRole("menuitem")).toHaveText(["Report"]);
