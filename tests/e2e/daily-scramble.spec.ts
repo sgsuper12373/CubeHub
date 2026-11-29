@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { addDays, istDay } from "../../src/lib/daily/day";
+import { E2E_USERS, hasE2eUsers } from "./users";
 
 /**
  * The daily scramble (docs/home-plan.md → card 2). The guest flow needs the
@@ -64,6 +65,7 @@ test("a guest gets one attempt, kept in the browser, and the normal timer is unt
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.evaluate(() => {
     (navigator as { share?: unknown }).share = undefined;
+    (navigator as { canShare?: unknown }).canShare = undefined;
   });
   await page.getByRole("button", { name: "Share" }).click();
   await expect(page.getByText("Result copied")).toBeVisible();
@@ -71,6 +73,15 @@ test("a guest gets one attempt, kept in the browser, and the normal timer is unt
   expect(shared).toContain("CuberHub daily scramble");
   expect(shared).toContain("2-day streak");
   expect(shared).toContain(`/timer?daily=${today}`);
+
+  // Save image: a PNG of the result, named for the day.
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save image" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe(`cuberhub-daily-${today}.png`);
+  const bytes = await (await file.createReadStream()).toArray();
+  // The PNG signature: \x89PNG.
+  expect(Buffer.concat(bytes).subarray(1, 4).toString()).toBe("PNG");
 
   // A reload doesn't buy a second attempt.
   const shown = await result.textContent();
@@ -89,4 +100,30 @@ test("a guest gets one attempt, kept in the browser, and the normal timer is unt
     return raw ? ((JSON.parse(raw) as { solves?: unknown[] }).solves?.length ?? 0) : 0;
   });
   expect(solves).toBe(0);
+});
+
+test.describe("signed in", () => {
+  test.skip(!hasE2eUsers(), "E2E_USER_A/B credentials not set");
+  test.use({ storageState: E2E_USERS[0].state });
+
+  test("the leaderboard has Everyone and Friends tabs", async ({ page }) => {
+    await page.goto("/home/daily");
+    const tabs = page.getByRole("tablist", { name: "Leaderboard" });
+    // No daily for today (the scrambles aren't loaded): nothing to switch.
+    const none = page.getByText("There's no daily scramble for this day.");
+    await expect(tabs.or(none).first()).toBeVisible({ timeout: 15_000 });
+    test.skip(await none.isVisible(), "no daily scramble loaded for today");
+
+    await expect(tabs.getByRole("tab", { name: "Everyone" })).toHaveAttribute("aria-selected", "true");
+    await tabs.getByRole("tab", { name: "Friends" }).click();
+    await expect(page.getByRole("heading", { name: "Friends" })).toBeVisible();
+    // A list, an empty state, or (before its migration is applied) a fallback, never a spinner forever.
+    await expect(
+      page
+        .getByTestId("daily-friends")
+        .or(page.getByText("Nobody you follow has posted yet."))
+        .or(page.getByText("The Friends board isn't available yet."))
+        .first(),
+    ).toBeVisible({ timeout: 15_000 });
+  });
 });

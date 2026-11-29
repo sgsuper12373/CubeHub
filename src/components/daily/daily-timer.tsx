@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Check, Flame, Loader2, Share2, Trophy } from "lucide-react";
+import { CalendarDays, Check, Flame, ImageDown, Loader2, Share2, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -15,6 +15,7 @@ import { fetchBoard, fetchDaily, fetchMine, fetchMyDays, postDailyResult, type D
 import { dailyShareText, dailyStreak } from "@/lib/daily/share";
 import { trackDailyAttempt } from "@/lib/home/analytics";
 import { copyWithToast } from "@/lib/timer/copy-text";
+import { canShareImage, dailyCardLines, drawDailyCard, saveImage } from "@/lib/timer/share-card";
 import { appUrl } from "@/lib/site-url";
 import {
   allowedPenalties,
@@ -318,8 +319,21 @@ function DailyResult({
     };
   }, [day, userId, posted]);
 
+  const result = posted ? posted.row : attempt;
+  const cardLines = () =>
+    result
+      ? dailyCardLines({
+          dayLabel: formatDay(day),
+          timeMs: result.timeMs ?? 0,
+          penalty: result.penalty,
+          rank: posted?.rank ?? null,
+          solved,
+          streak,
+        })
+      : null;
+  const fileName = `cuberhub-daily-${day}.png`;
+
   const share = async () => {
-    const result = posted ? posted.row : attempt;
     if (!result) return;
     const text = dailyShareText({
       day,
@@ -330,6 +344,18 @@ function DailyResult({
       streak,
       url: appUrl(`/timer?daily=${day}`),
     });
+    // Phones: the image and the text together, straight into WhatsApp or Instagram.
+    const lines = cardLines();
+    if (lines && canShareImage()) {
+      try {
+        const blob = await drawDailyCard(lines);
+        await navigator.share({ files: [new File([blob], fileName, { type: "image/png" })], text });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        // Couldn't draw or share the image: share the text instead.
+      }
+    }
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({ text });
@@ -339,6 +365,18 @@ function DailyResult({
       }
     }
     await copyWithToast(text, "Result");
+  };
+
+  const [savingImage, setSavingImage] = useState(false);
+  const saveCard = async () => {
+    const lines = cardLines();
+    if (!lines) return;
+    setSavingImage(true);
+    try {
+      await saveImage(await drawDailyCard(lines), fileName);
+    } finally {
+      setSavingImage(false);
+    }
   };
 
   const shown = posted
@@ -442,6 +480,10 @@ function DailyResult({
         <Button variant="outline" size="lg" onClick={() => void share()}>
           <Share2 className="size-4" aria-hidden />
           Share
+        </Button>
+        <Button variant="outline" size="lg" onClick={() => void saveCard()} disabled={savingImage || !result}>
+          {savingImage ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <ImageDown className="size-4" aria-hidden />}
+          Save image
         </Button>
       </div>
       <Link href="/timer" className="text-sm font-medium text-primary hover:underline">

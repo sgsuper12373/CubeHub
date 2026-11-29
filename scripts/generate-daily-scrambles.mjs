@@ -14,8 +14,14 @@
  * Output: supabase/DataSeeds/<first-day as yyyymmdd>000000_daily_scrambles.sql.
  * Load it with `supabase db query --linked -f <file>` (or the SQL editor)
  * after the daily scramble migration is applied.
+ *
+ *   node scripts/generate-daily-scrambles.mjs 2026-11-29 730 --json
+ *
+ * With `--json`, writes src/data/daily-scrambles.json instead: the batch the
+ * cron route (/api/cron/daily-scrambles) loads from, a day at a time. Days
+ * already in that file keep their scramble; new days are appended.
  */
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { randomScrambleForEvent } from "cubing/scramble";
 
@@ -31,17 +37,39 @@ function addDays(day, n) {
   return d.toISOString().slice(0, 10);
 }
 
-const first = process.argv[2] ?? istToday();
-const days = Number(process.argv[3] ?? 60);
-if (!/^\d{4}-\d{2}-\d{2}$/.test(first) || !Number.isInteger(days) || days < 1 || days > 366) {
-  console.error("usage: node scripts/generate-daily-scrambles.mjs [yyyy-mm-dd] [days 1-366]");
+const args = process.argv.slice(2).filter((a) => a !== "--json");
+const json = process.argv.includes("--json");
+const first = args[0] ?? istToday();
+const days = Number(args[1] ?? 60);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(first) || !Number.isInteger(days) || days < 1 || days > 1100) {
+  console.error("usage: node scripts/generate-daily-scrambles.mjs [yyyy-mm-dd] [days 1-1100] [--json]");
   process.exit(1);
 }
 
+if (json) {
+  const file = join(root, "src/data/daily-scrambles.json");
+  const batch = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  let added = 0;
+  for (let i = 0; i < days; i++) {
+    const day = addDays(first, i);
+    if (batch[day]) continue;
+    batch[day] = (await randomScrambleForEvent("333")).toString();
+    added += 1;
+  }
+  const sorted = Object.fromEntries(Object.entries(batch).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(file, JSON.stringify(sorted, null, 0).replaceAll('","', '",\n"') + "\n");
+  console.log(`wrote ${file} (+${added} days, ${Object.keys(sorted).length} in all)`);
+  process.exit(0);
+}
+
+// The SQL seed takes a day's scramble from the cron's batch when it has one,
+// so whichever loads a day first, it's the same scramble.
+const batchFile = join(root, "src/data/daily-scrambles.json");
+const batch = existsSync(batchFile) ? JSON.parse(readFileSync(batchFile, "utf8")) : {};
 const rows = [];
 for (let i = 0; i < days; i++) {
   const day = addDays(first, i);
-  const scramble = (await randomScrambleForEvent("333")).toString();
+  const scramble = batch[day] ?? (await randomScrambleForEvent("333")).toString();
   // Scramble notation has no quotes other than the prime, which SQL escapes by doubling.
   rows.push(`  ('${day}', '333', '${scramble.replaceAll("'", "''")}')`);
 }

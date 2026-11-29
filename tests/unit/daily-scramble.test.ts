@@ -8,6 +8,7 @@ import {
   KEEP_DAYS,
   parseStoredAttempts,
   withAttempt,
+  withPlaces,
 } from "@/lib/daily/result";
 
 describe("daily scramble: the IST day", () => {
@@ -70,5 +71,15 @@ describe("daily scramble: results", () => {
     expect(kept).toHaveLength(KEEP_DAYS);
     expect(kept[0]).toBe(addDays("2026-12-01", 2));
     expect(parseStoredAttempts("not json")).toEqual({});
+  });
+});
+
+describe("daily scramble: places on the Friends board", () => {
+  it("numbers ranked rows and leaves DNFs without a place", () => {
+    const rows = [{ effectiveMs: 9000 }, { effectiveMs: 12000 }, { effectiveMs: null }, { effectiveMs: null }];
+    expect(withPlaces(rows).map((r) => r.place)).toEqual([1, 2, null, null]);
+  });
+  it("keeps the other fields", () => {
+    expect(withPlaces([{ effectiveMs: 1, id: "a" }])[0]).toEqual({ effectiveMs: 1, id: "a", place: 1 });
   });
 });

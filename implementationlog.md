@@ -5,6 +5,29 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W3 daily scramble round 2 (branch `feat/daily-2`)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W3.
+
+### Added
+
+- Seed `supabase/DataSeeds/20270124000000_daily_scrambles.sql` (2027-01-24 to 2027-03-31).
+- Friends tab on `/home/daily`: `get_daily_friends_board()` (migration `20261129000000_daily_friends.sql`, file
+  only) and `supabase/tests/daily_friends_test.sql`; `fetchFriendsBoard()`; `withPlaces()` in `lib/daily/result.ts`.
+- Share image: `dailyCardLines()` and `drawDailyCard()` in `lib/timer/share-card.ts` (shared header with the PB
+  card, which now says "cuberhub"), `canShareImage()`, `saveImage()`; Share sends the image on phones; a Save image
+  button.
+- Cron loader: `src/data/daily-scrambles.json` (1,100 days), `lib/daily/loader.ts`,
+  `/api/cron/daily-scrambles`, `vercel.json`. `generate-daily-scrambles.mjs --json`; the SQL seed reads the batch.
+- Tests: `daily-loader.test.ts`, more in `daily-scramble.test.ts` and `daily-share.test.ts`, the Friends tab and
+  Save image in `daily-scramble.spec.ts`.
+
+### Verified
+
+- `npm run validate` (829 unit tests), `check:colors`. SQL test 8/8 PASS on a local Postgres. E2E: run report.
+
+---
+
 ## 2026-11-29 — W6 database indexes (branch `chore/db-indexes`)
 
 **Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W6.

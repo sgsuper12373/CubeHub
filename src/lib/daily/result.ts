@@ -94,3 +94,9 @@ export function saveAttempt(day: string, attempt: DailyAttempt): void {
   const stored = parseStoredAttempts(localStorage.getItem(DAILY_STORAGE_KEY));
   localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(withAttempt(stored, day, attempt)));
 }
+
+/** Places for a ranked list (1, 2, 3…); rows without a ranked time (DNFs) get none. */
+export function withPlaces<T extends { effectiveMs: number | null }>(rows: readonly T[]): (T & { place: number | null })[] {
+  let n = 0;
+  return rows.map((r) => ({ ...r, place: r.effectiveMs === null ? null : ++n }));
+}
