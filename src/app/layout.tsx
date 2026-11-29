@@ -7,6 +7,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { AuthListener } from "@/components/auth/auth-listener";
 import { ThemeFavicon } from "@/components/brand/theme-favicon";
+import { ErrorReporter } from "@/components/layout/error-reporter";
 import { ServiceWorker } from "@/components/layout/service-worker";
 import { SystemThemeSync } from "@/components/layout/system-theme-sync";
 import { ConfirmHost } from "@/components/ui/confirm-dialog";
@@ -144,6 +145,7 @@ export default function RootLayout({
         <ConfirmHost />
         {/* TEMP(step 8): renders nothing unless enabled; see the component. */}
         {children}
+        <ErrorReporter />
         {ON_VERCEL && <Analytics />}
         {ON_VERCEL && <SpeedInsights />}
       </body>
