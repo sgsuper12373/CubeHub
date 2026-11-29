@@ -119,12 +119,6 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [ ] **Turn Cubby on:** Vercel → `NEXT_PUBLIC_SHOW_CUBBY=1`, redeploy (after checking it in `docs/verification-checklist.md` → C).
 
 
-## 10. Run 2026-11-29: database indexes (branch `chore/db-indexes`)
-
-- [ ] Apply `supabase/migrations/20261129000300_fk_indexes.sql` (25 indexes; seconds on today's data).
-      Afterwards, Supabase → Advisors → Performance should no longer list "Unindexed foreign keys".
-- [ ] A month into the beta: run the unused-index query in `docs/database.md` → Indexes review.
-
 ## 8. Run 2026-11-29: daily scramble round 2 (branch `feat/daily-2`)
 
 - [ ] Apply `supabase/migrations/20261129000000_daily_friends.sql`, then run
@@ -147,6 +141,12 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [ ] Try the queue: `/master-access/reports` (and `/master-access/feedback`) as `CubeHub_Admin`.
 - [ ] Send yourself a note with the Feedback button (sidebar, More sheet, or Ctrl+K → "Send feedback"),
       then mark it handled in `/master-access/feedback`.
+
+## 10. Run 2026-11-29: database indexes (branch `chore/db-indexes`)
+
+- [ ] Apply `supabase/migrations/20261129000300_fk_indexes.sql` (25 indexes; seconds on today's data).
+      Afterwards, Supabase → Advisors → Performance should no longer list "Unindexed foreign keys".
+- [ ] A month into the beta: run the unused-index query in `docs/database.md` → Indexes review.
 
 ## 11. Run 2026-11-29: theme on the account (branch `feat/theme-sync`)
 
