@@ -147,3 +147,9 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [ ] Try the queue: `/master-access/reports` (and `/master-access/feedback`) as `CubeHub_Admin`.
 - [ ] Send yourself a note with the Feedback button (sidebar, More sheet, or Ctrl+K → "Send feedback"),
       then mark it handled in `/master-access/feedback`.
+
+## 11. Run 2026-11-29: theme on the account (branch `feat/theme-sync`)
+
+- [ ] Apply `supabase/migrations/20261129000400_theme_sync.sql`, then `supabase/tests/theme_sync_test.sql` (5 PASS).
+- [ ] Check: pick Paper on your phone, then open the app on the laptop: it switches to Paper.
+- [ ] This answers "Theme across devices" in section 6; delete that item.

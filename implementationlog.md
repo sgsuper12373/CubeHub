@@ -5,6 +5,23 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W4 theme on the account (branch `feat/theme-sync`)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W4.
+
+### Added
+
+- Migration `20261129000400_theme_sync.sql` (file only) and `supabase/tests/theme_sync_test.sql`.
+- `src/lib/theme-account.ts` (the rule), `src/lib/actions/theme.ts` (save), `getAccountTheme()` in the auth DAL,
+  `ThemeAccountSync` in the app layout; `setTheme()` saves to the account when signed in (`sync: false` to skip).
+- Tests: `theme-account.test.ts`; e2e `theme-sync.spec.ts`.
+
+### Verified
+
+- `npm run validate`, `check:colors`. SQL 5/5 on a local Postgres. E2E: run report.
+
+---
+
 ## 2026-11-29 — W1 beta readiness (branch `feat/beta-ready`)
 
 **Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W1.

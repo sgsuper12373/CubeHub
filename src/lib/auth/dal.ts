@@ -3,7 +3,9 @@ import "server-only";
 import { cache } from "react";
 
 import { createClient } from "@/lib/supabase/server";
+import { accountTheme } from "@/lib/theme-account";
 import type { TimerSettings } from "@/lib/timer/types";
+import type { ThemePreference } from "@/themes/preference";
 
 /**
  * The authenticated user, or null. Memoized per render pass so multiple
@@ -111,4 +113,17 @@ export const getTimerSettings = cache(async (): Promise<ServerTimerSettings | nu
     timerFontSize: data.timer_font_size ?? 100,
     disableMouseClick: data.disable_mouse_click ?? false,
   };
+});
+
+/**
+ * The theme saved on the signed-in cuber's account (lib/theme-account.ts), or
+ * null: signed out, never chosen, or the read failed.
+ */
+export const getAccountTheme = cache(async (): Promise<ThemePreference | null> => {
+  const user = await getUser();
+  if (!user) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("user_settings").select("theme").eq("user_id", user.id).maybeSingle();
+  if (error) return null;
+  return accountTheme((data as { theme?: unknown } | null)?.theme);
 });
