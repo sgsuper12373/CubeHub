@@ -239,7 +239,13 @@ test.describe("Cubby, flag on", () => {
     await card.getByRole("button", { name: "Done" }).click();
     await expect(card).toHaveCount(0);
     // Drill comes first for someone learning CFOP (after the welcome card).
-    await expect(page.locator("[data-tour^='home-']").filter({ visible: true }).nth(1)).toHaveAttribute("data-tour", "home-drill");
+    await expect
+      .poll(async () =>
+        (await page.locator("[data-tour^='home-']").evaluateAll((els) => els.map((e) => e.getAttribute("data-tour")))).filter(
+          (t) => t !== "home-welcome",
+        )[0],
+      )
+      .toBe("home-drill");
 
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
