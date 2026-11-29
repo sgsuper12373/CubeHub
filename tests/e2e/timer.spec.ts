@@ -76,7 +76,7 @@ test("session best toast, then an all-time PB card with a share image", async ({
   await expect(share).toBeEnabled({ timeout: 10_000 });
   const download = page.waitForEvent("download");
   await share.click();
-  expect((await download).suggestedFilename()).toBe("cubehub-pb.png");
+  expect((await download).suggestedFilename()).toBe("cuberhub-pb.png");
 
   // Starting the next solve puts the card away.
   await page.keyboard.down("Space");
