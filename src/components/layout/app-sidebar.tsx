@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, LogIn, PanelLeftClose, PanelLeftOpen, PanelLeft, Search } from "lucide-react";
+import { ChevronDown, LogIn, MessageSquarePlus, PanelLeftClose, PanelLeftOpen, PanelLeft, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -42,6 +42,7 @@ import { cn } from "@/lib/utils";
 import { useOverlayLock } from "@/stores/overlay-store";
 import { useSidebarStore } from "@/stores/sidebar-store";
 import { usePaletteStore } from "@/stores/palette-store";
+import { useFeedbackStore } from "@/stores/feedback-store";
 import { ThemePicker } from "@/components/layout/theme-picker";
 import { CubbyDockSlot } from "@/components/cubby/cubby-mount";
 import { SHOW_CUBBY } from "@/lib/companion/flag";
@@ -249,6 +250,17 @@ export function AppSidebar({
           )}
           {/* Cubby's slot (docs/app-shell-plan.md → Cubby slot), behind NEXT_PUBLIC_SHOW_CUBBY. */}
           {SHOW_CUBBY && <CubbyDockSlot placement={rail && !showPeek ? "rail" : "sidebar"} />}
+          <Tooltip disabled={!(rail && !showPeek)}>
+            <TooltipTrigger
+              render={
+                <button type="button" onClick={() => useFeedbackStore.getState().setOpen(true)} className={itemClass(false)} />
+              }
+            >
+              <MessageSquarePlus className="size-4 shrink-0" />
+              <span className="sidebar-label truncate">Feedback</span>
+            </TooltipTrigger>
+            <TooltipContent side="right">Feedback</TooltipContent>
+          </Tooltip>
           {sidebarFooterItems.map((item) => (
             <SidebarLink
               key={item.href}

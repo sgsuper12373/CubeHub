@@ -30,6 +30,8 @@ const PAGES: { label: string; href: string; keywords?: string }[] = [
   { label: "Clubs", href: "/clubs", keywords: "college community" },
   { label: "People", href: "/people", keywords: "friends follow feed" },
   { label: "Settings", href: "/settings", keywords: "preferences account" },
+  // Opens the feedback form over the current page.
+  { label: "Send feedback", href: "?feedback=1", keywords: "bug report idea problem beta contact" },
   // Cubby's settings open over the current page: the way back after switching Cubby off.
   ...(SHOW_CUBBY ? [{ label: "Cubby settings", href: "?cubby=settings", keywords: "companion mascot tour mute" }] : []),
 ];

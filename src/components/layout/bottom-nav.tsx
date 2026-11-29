@@ -1,6 +1,6 @@
 "use client";
 
-import { LogIn, LogOut, Menu } from "lucide-react";
+import { LogIn, LogOut, Menu, MessageSquarePlus } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { signOut } from "@/lib/auth/actions";
 import { activeNavHref, mobileMoreItems, mobileNavItems } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
+import { useFeedbackStore } from "@/stores/feedback-store";
 import { useOverlayLock } from "@/stores/overlay-store";
 
 const TAB =
@@ -111,6 +112,17 @@ export function BottomNav({
               })}
             </ul>
             <div className="flex flex-col gap-3 px-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  useFeedbackStore.getState().setOpen(true);
+                }}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-border text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                <MessageSquarePlus className="size-4" />
+                Send feedback
+              </button>
               <ThemePicker className="text-sm" />
               {signedIn ? (
                 <form action={signOut}>
