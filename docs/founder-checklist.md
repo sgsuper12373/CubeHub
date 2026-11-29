@@ -118,3 +118,14 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [x] Merged into `main` (2026-11-26).
 - [ ] **Turn Cubby on:** Vercel → `NEXT_PUBLIC_SHOW_CUBBY=1`, redeploy (after checking it in `docs/verification-checklist.md` → C).
 
+
+## 8. Run 2026-11-29: daily scramble round 2 (branch `feat/daily-2`)
+
+- [ ] Apply `supabase/migrations/20261129000000_daily_friends.sql`, then run
+      `supabase/tests/daily_friends_test.sql` (8 PASS).
+- [ ] Load `supabase/DataSeeds/20270124000000_daily_scrambles.sql` (scrambles to 2027-03-31).
+- [ ] Vercel → Environment Variables (production): `CRON_SECRET` (any random string, 16+
+      characters) and `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API). Vercel
+      picks up the cron from `vercel.json` on the next deploy (Hobby allows one run a day).
+- [ ] The day after the deploy: Vercel → Cron Jobs shows a successful run, and
+      `daily_scrambles` has rows 60 days ahead.

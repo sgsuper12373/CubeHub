@@ -66,3 +66,13 @@ Read them in Vercel → Analytics → Events for the Home review after the beta.
   `home-snapshot`, `next-achievement`, `home-analytics`, `daily-scramble` (ordering is in `home-cards`).
 - **E2E:** `tests/e2e/home.spec.ts` (guest first visit, Enter/Space, guest and member layouts
   surviving a reload, a guest reorder surviving a reload, signed-in `/login` → `/home`) and `daily-scramble.spec.ts`.
+
+## Daily scramble, round 2 (2026-11-29)
+
+- **Friends tab** on `/home/daily` (signed in): you and the people you follow, DNFs last. RPC
+  `get_daily_friends_board`.
+- **Share image:** Share sends a 1080×1350 image with the text on phones; **Save image**
+  downloads it anywhere.
+- **Scrambles load themselves:** `/api/cron/daily-scrambles` (Vercel Cron, 02:00 IST) keeps 60
+  days loaded from `src/data/daily-scrambles.json` (to 2029-11-28). Regenerate with
+  `node scripts/generate-daily-scrambles.mjs <first-day> <days> --json`.

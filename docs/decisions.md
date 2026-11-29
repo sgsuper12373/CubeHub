@@ -250,3 +250,15 @@ The plan is `docs/companion-plan.md`; the spec's repo copy is `docs/cubby-cubing
 ## Open
 
 Nothing blocking. Product-level unknowns (domain, algorithm sourcing, csTimer import format) live in `roadmap.md` → Open questions.
+
+## Daily scramble, round 2 (branch `feat/daily-2`, 2026-11-29)
+
+**The cron loads from a pre-generated batch, not from cubing.js on the server.** cubing.js is deliberately not bundled (`src/lib/cubing/runtime.ts`, enforced by lint), and putting it into a server route would reopen the chunk problems in `roadmap.md`. So `src/data/daily-scrambles.json` holds 1,100 random-state 3x3 scrambles (2026-11-25 to 2029-11-28), made by the same script (`--json`), and `/api/cron/daily-scrambles` copies the missing days of the next 60 into `daily_scrambles` once a day (02:00 IST, `vercel.json`). The SQL seeds take their scrambles from the same file, so a day has one scramble whichever path loads it first; days already on the live project keep theirs (`on conflict do nothing`). The response reports `batchEnds` and any `notInBatch` days, so running out is visible three years from now. Generation in Node is fast (67 scrambles in about 2 s), so regenerating is one command.
+
+**The cron writes with the service-role key**, in that route only (`SUPABASE_SERVICE_ROLE_KEY`, server-only env), because clients can't insert scrambles. The route is closed (401) until `CRON_SECRET` is set (16+ characters), and returns 503 without the service key. `?dry=1` reads with the anon key and writes nothing.
+
+**A safety net that doesn't depend on the cron:** `supabase/DataSeeds/20270124000000_daily_scrambles.sql` loads 2027-01-24 to 2027-03-31, so the 2027-01-23 cliff is gone as soon as it's applied.
+
+**Friends tab** uses a new RPC, `get_daily_friends_board(day)`: you and the people you follow (accepted), through `profile_visible()`, so blocks and private profiles behave as on the Friends PB leaderboard. DNFs are listed last without a place. Before the migration is applied the tab says "isn't available yet" and the Everyone tab is unchanged.
+
+**The share image**: on phones that can share files, Share sends the image *and* the text in one go (WhatsApp, Instagram). Everywhere else Share keeps the text (share sheet or copy), and a separate **Save image** button downloads the PNG (and puts it on the clipboard where allowed). A desktop Share button that unexpectedly downloads a file felt wrong. Same 1080×1350 frame and theme colours as the PB card, which now draws the current "cuberhub" wordmark in the brand font (it still said "CubeHub").
