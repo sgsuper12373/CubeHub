@@ -118,3 +118,9 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [x] Merged into `main` (2026-11-26).
 - [ ] **Turn Cubby on:** Vercel → `NEXT_PUBLIC_SHOW_CUBBY=1`, redeploy (after checking it in `docs/verification-checklist.md` → C).
 
+
+## 11. Run 2026-11-29: theme on the account (branch `feat/theme-sync`)
+
+- [ ] Apply `supabase/migrations/20261129000400_theme_sync.sql`, then `supabase/tests/theme_sync_test.sql` (5 PASS).
+- [ ] Check: pick Paper on your phone, then open the app on the laptop: it switches to Paper.
+- [ ] This answers "Theme across devices" in section 6; delete that item.

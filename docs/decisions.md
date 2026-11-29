@@ -250,3 +250,9 @@ The plan is `docs/companion-plan.md`; the spec's repo copy is `docs/cubby-cubing
 ## Open
 
 Nothing blocking. Product-level unknowns (domain, algorithm sourcing, csTimer import format) live in `roadmap.md` → Open questions.
+
+## Theme on the account (branch `feat/theme-sync`, 2026-11-29)
+
+**The existing `user_settings.theme` column is reused**, not a new one: it's been in the baseline since July (`not null default 'dark'`) and nothing ever wrote it. The migration makes it nullable with no default, clears the never-chosen `'dark'` rows, and allows only `slate`, `paper` and `system`. The app treats any other value (including `'dark'`) as "never chosen", so the feature is safe before the migration is applied: saves work (it's a text column), and nobody is forced onto Slate by the old default.
+
+**The cookie stays the fast path; the account corrects.** The server renders from the cookie, so there's no flash on normal loads. On signed-in app pages, `ThemeAccountSync` compares once: the account's theme wins over a device that differs (so a choice on the phone reaches the laptop on its next visit, with one visible switch), and a device's real choice is saved up when the account has none. Every `setTheme()` while signed in (sidebar, More sheet, Settings, Ctrl+K, the landing page's customiser) saves to the account in the background; failures only delay the other devices. Guests keep the cookie only.
