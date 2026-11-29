@@ -22,6 +22,7 @@ import {
   type ThemePreference,
 } from "@/themes/preference";
 
+import { AUTH_COOKIE_PATTERN } from "@/lib/auth/viewer";
 import { COOKIE_DOMAIN } from "@/lib/site-url";
 
 export type { ThemePreference } from "@/themes/preference";
@@ -74,9 +75,18 @@ function applyTheme(pref: ThemePreference): void {
   root.classList.toggle("dark", themeMode(id) === "dark");
 }
 
-/** Set the preference — applies it to <html> and writes the cookie. Client-only. */
-export function setTheme(pref: ThemePreference): void {
+/**
+ * Set the preference — applies it to <html> and writes the cookie. Client-only.
+ * Signed in, it's also saved to the account so other devices follow
+ * (lib/theme-account.ts); `sync: false` when the account is where it came from.
+ */
+export function setTheme(pref: ThemePreference, { sync = true }: { sync?: boolean } = {}): void {
   if (typeof document === "undefined") return;
+  if (sync && AUTH_COOKIE_PATTERN.test(document.cookie)) {
+    void import("@/lib/actions/theme")
+      .then(({ saveThemeToAccount }) => saveThemeToAccount(pref))
+      .catch(() => {});
+  }
 
   applyTheme(pref);
 

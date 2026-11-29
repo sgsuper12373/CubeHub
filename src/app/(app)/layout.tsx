@@ -4,9 +4,10 @@ import { cookies } from "next/headers";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { ThemeAccountSync } from "@/components/layout/theme-account-sync";
 import { UsernameOnboarding } from "@/components/auth/username-onboarding";
 import { CubbyMount } from "@/components/cubby/cubby-mount";
-import { getProfile } from "@/lib/auth/dal";
+import { getAccountTheme, getProfile } from "@/lib/auth/dal";
 import { getCompanionRecord } from "@/lib/companion/dal";
 import { SHOW_CUBBY } from "@/lib/companion/flag";
 import { getLearnNav } from "@/lib/learn/public-dal";
@@ -36,11 +37,12 @@ export const metadata: Metadata = { metadataBase: new URL(APP_URL) };
 export default async function AppLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [profile, notifications, cookieStore, learnNav] = await Promise.all([
+  const [profile, notifications, cookieStore, learnNav, accountTheme] = await Promise.all([
     getProfile(),
     getNotifications(),
     cookies(),
     getLearnNav(),
+    getAccountTheme(),
   ]);
   const sidebarPrefs = parseSidebarCookie(cookieStore.get(SIDEBAR_COOKIE)?.value);
   const companionRecord = SHOW_CUBBY && profile ? await getCompanionRecord(profile.id) : null;
@@ -52,6 +54,7 @@ export default async function AppLayout({
       <BottomNav unread={notifications.unread} username={profile?.username ?? null} />
       <UsernameOnboarding profile={profile} />
       <CommandPalette learnNav={learnNav} username={profile?.username ?? null} />
+      {profile && <ThemeAccountSync account={accountTheme} />}
       {SHOW_CUBBY && <CubbyMount member={profile !== null} initialRecord={companionRecord} />}
     </div>
   );
