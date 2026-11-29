@@ -118,3 +118,15 @@ Merged and pushed; 3x3 BLD is live, Cubby is behind the flag. Details: `docs/run
 - [x] Merged into `main` (2026-11-26).
 - [ ] **Turn Cubby on:** Vercel → `NEXT_PUBLIC_SHOW_CUBBY=1`, redeploy (after checking it in `docs/verification-checklist.md` → C).
 
+
+## 9. Run 2026-11-29: beta readiness (branch `feat/beta-ready`)
+
+- [ ] Apply, in order, each followed by its test:
+  - `supabase/migrations/20261129000100_feedback.sql` → `supabase/tests/feedback_test.sql` (12 PASS)
+  - `supabase/migrations/20261129000200_admin_reports.sql` → `supabase/tests/admin_reports_test.sql` (12 PASS)
+- [ ] Error tracking: create a free Sentry project (platform "Browser JavaScript"), then Vercel →
+      `NEXT_PUBLIC_SENTRY_DSN` and redeploy. Check: open the site, run
+      `setTimeout(() => { throw new Error("sentry check") })` in the console, see it in Sentry.
+- [ ] Try the queue: `/master-access/reports` (and `/master-access/feedback`) as `CubeHub_Admin`.
+- [ ] Send yourself a note with the Feedback button (sidebar, More sheet, or Ctrl+K → "Send feedback"),
+      then mark it handled in `/master-access/feedback`.

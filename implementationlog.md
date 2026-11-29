@@ -5,6 +5,30 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W1 beta readiness (branch `feat/beta-ready`)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W1.
+
+### Added
+
+- Error tracking: `@sentry/browser` (lazy), `src/lib/errors/{config,sentry-client,log-error}.ts`, `ErrorReporter` in the
+  root layout, `ErrorView` reports through `logError()`. Off without `NEXT_PUBLIC_SENTRY_DSN`.
+- Feedback: migration `20261129000100_feedback.sql` (file only) and its test; `src/lib/feedback/*`, `FeedbackDialog`
+  and `FeedbackUrlOpener` in the app layout, a Feedback item in the sidebar, "Send feedback" in the More sheet and
+  the command palette.
+- Admin queue: migration `20261129000200_admin_reports.sql` (file only) and its test; `src/lib/admin/reports.ts`,
+  `report-actions.ts`; `/master-access/reports` and `/master-access/feedback`; `ReportCard`, `FeedbackRow`.
+- Tests: `log-error.test.ts`, `feedback.test.tsx`, `admin-reports.test.tsx`; e2e `feedback.spec.ts`,
+  `admin-reports.spec.ts`.
+- Not changed: community links (blank in the plan), legal pages (not reviewed), invites (not picked).
+
+### Verified
+
+- `npm run validate`, `check:colors`. SQL: feedback 12/12, admin reports 12/12, and clubs (95) and social (31) still
+  all PASS on a local Postgres. E2E: run report.
+
+---
+
 ## 2026-11-26 — 3x3 BLD with a memo split, and Cubby's blindfold solve (branch `feat/bld-mode`)
 
 **Request:** Unattended run, branch 2 (step 10 of `docs/companion-plan.md`).
