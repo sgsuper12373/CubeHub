@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 
 import { CubeMark } from "@/components/layout/logo";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * The error boundary body for `error.tsx`. It never shows `error.message`: in
@@ -17,6 +19,10 @@ export function ErrorView({
   error: Error & { digest?: string };
   retry: () => void;
 }) {
+  useEffect(() => {
+    logError(error, "error-boundary", { digest: error.digest });
+  }, [error]);
+
   return (
     <div
       role="alert"

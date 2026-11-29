@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { Suspense } from "react";
 
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { CommandPalette } from "@/components/layout/command-palette";
+import { FeedbackDialog, FeedbackUrlOpener } from "@/components/layout/feedback-dialog";
 import { UsernameOnboarding } from "@/components/auth/username-onboarding";
 import { CubbyMount } from "@/components/cubby/cubby-mount";
 import { getProfile } from "@/lib/auth/dal";
@@ -52,6 +54,10 @@ export default async function AppLayout({
       <BottomNav unread={notifications.unread} username={profile?.username ?? null} />
       <UsernameOnboarding profile={profile} />
       <CommandPalette learnNav={learnNav} username={profile?.username ?? null} />
+      <FeedbackDialog />
+      <Suspense fallback={null}>
+        <FeedbackUrlOpener />
+      </Suspense>
       {SHOW_CUBBY && <CubbyMount member={profile !== null} initialRecord={companionRecord} />}
     </div>
   );
