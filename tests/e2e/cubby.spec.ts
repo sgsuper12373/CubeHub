@@ -242,7 +242,8 @@ test.describe("Cubby, flag on", () => {
     await expect
       .poll(async () =>
         (await page.locator("[data-tour^='home-']").evaluateAll((els) => els.map((e) => e.getAttribute("data-tour")))).filter(
-          (t) => t !== "home-welcome",
+          // Cards only: not the welcome card or the quick-start row above them.
+          (t) => t !== "home-welcome" && t !== "home-quick-start",
         )[0],
       )
       .toBe("home-drill");
