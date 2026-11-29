@@ -44,7 +44,16 @@ function visibleDockTrigger(): HTMLElement | null {
  * paint never waits for it. Owns the store's hydration, the current page,
  * the keyboard shortcuts and the phone dock.
  */
-export default function CompanionRoot({ member, initialRecord }: { member: boolean; initialRecord: CompanionRecord | null }) {
+export default function CompanionRoot({
+  member,
+  initialRecord,
+  username = null,
+}: {
+  member: boolean;
+  initialRecord: CompanionRecord | null;
+  /** The signed-in cuber's username, so their own profile gets its tour. */
+  username?: string | null;
+}) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -91,7 +100,7 @@ export default function CompanionRoot({ member, initialRecord }: { member: boole
   const visit = useRef<{ pathname: string; previous: number | null } | null>(null);
   useEffect(() => {
     if (!hydrated) return;
-    const page = companionPageFor(pathname);
+    const page = companionPageFor(pathname, username);
     useCompanionStore.getState().setPage(page, contentFor(page));
     // A BLD solve on stage ends when the cuber leaves the timer.
     if (page !== "timer" && useCompanionStore.getState().bldPhase !== "off") emitCompanion("bld:phase", { phase: "off" });
@@ -101,7 +110,7 @@ export default function CompanionRoot({ member, initialRecord }: { member: boole
     const previous = visit.current.previous;
     const id = window.setTimeout(() => onPageEntry(page, previous), 1000);
     return () => window.clearTimeout(id);
-  }, [hydrated, pathname]);
+  }, [hydrated, pathname, username]);
 
   // The theme input (the SVG reads its colours from tokens; a Rive file would use this).
   useEffect(() => {

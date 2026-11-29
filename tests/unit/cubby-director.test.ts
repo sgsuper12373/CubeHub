@@ -172,7 +172,17 @@ describe("pages", () => {
     expect(companionPageFor("/learn/333/drill")).toBe("drill");
     expect(companionPageFor("/learn/333")).toBeNull();
     expect(companionPageFor("/playground")).toBe("playground");
-    expect(companionPageFor("/stats")).toBeNull();
+    expect(companionPageFor("/stats")).toBe("stats");
+    expect(companionPageFor("/settings")).toBe("settings");
+    expect(companionPageFor("/clubs")).toBeNull();
+  });
+
+  it("only your own profile is the profile page", () => {
+    expect(companionPageFor("/profile/riya_cubes", "riya_cubes")).toBe("profile");
+    expect(companionPageFor("/profile/Riya_Cubes", "riya_cubes")).toBe("profile");
+    expect(companionPageFor("/profile/someone_else", "riya_cubes")).toBeNull();
+    expect(companionPageFor("/profile/riya_cubes")).toBeNull();
+    expect(companionPageFor("/profile/riya_cubes/compare", "riya_cubes")).toBeNull();
   });
 });
 

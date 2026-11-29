@@ -82,7 +82,7 @@ export function SettingsForm({
       <AccountSection profile={profile} onSignOut={handleSignOut} />
 
       {/* ── Timer ── */}
-      <section className="space-y-4">
+      <section className="space-y-4" data-tour="settings-timer">
         <h2 className="text-xl font-semibold tracking-tight">Timer Behavior</h2>
         <div className="rounded-xl border border-border bg-card divide-y divide-border/50">
           <SettingRow
@@ -181,7 +181,7 @@ export function SettingsForm({
       </section>
 
       {/* ── Display ── */}
-      <section className="space-y-4">
+      <section className="space-y-4" data-tour="settings-display">
         <h2 className="text-xl font-semibold tracking-tight">Display</h2>
         <div className="rounded-xl border border-border bg-card divide-y divide-border/50">
           <SettingRow label="Theme" description="Slate is dark, Paper is light. System follows your device.">
@@ -328,7 +328,7 @@ function AccountSection({
   onSignOut: () => void;
 }) {
   return (
-    <section className="space-y-4">
+    <section className="space-y-4" data-tour="settings-account">
       <h2 className="text-xl font-semibold tracking-tight">Account</h2>
       <div className="divide-y divide-border/50 rounded-xl border border-border bg-card">
         {profile && (

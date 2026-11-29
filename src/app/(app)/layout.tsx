@@ -52,7 +52,7 @@ export default async function AppLayout({
       <BottomNav unread={notifications.unread} username={profile?.username ?? null} />
       <UsernameOnboarding profile={profile} />
       <CommandPalette learnNav={learnNav} username={profile?.username ?? null} />
-      {SHOW_CUBBY && <CubbyMount member={profile !== null} initialRecord={companionRecord} />}
+      {SHOW_CUBBY && <CubbyMount member={profile !== null} initialRecord={companionRecord} username={profile?.username ?? null} />}
     </div>
   );
 }

@@ -1,0 +1,44 @@
+{
+  "page": "settings",
+  "tourVersion": 1,
+  "tour": [
+    {
+      "id": "timer",
+      "target": "settings-timer",
+      "title": "How the timer behaves",
+      "body": "Inspection, hold time, and what's hidden while you solve. Saved to your account.",
+      "mood": "happy",
+      "since": 1
+    },
+    {
+      "id": "display",
+      "target": "settings-display",
+      "title": "How it looks",
+      "body": "The scramble preview, the size of the time, and more.",
+      "since": 1
+    },
+    {
+      "id": "cubby",
+      "target": "settings-cubby",
+      "title": "And me",
+      "body": "Turn me down to Quiet, rename me, or switch the inspection coach on.",
+      "mood": "happy",
+      "since": 1
+    },
+    {
+      "id": "account",
+      "target": "settings-account",
+      "title": "Your account",
+      "body": "Your name, photo and privacy live in Edit profile; signing out is here.",
+      "since": 1
+    }
+  ],
+  "greetings": [
+    { "when": "firstVisit", "line": "Hi, I'm {name}! Open me for a tour of Settings." }
+  ],
+  "reactions": {},
+  "tips": [
+    "Quiet mode keeps me out of the way until you open me.",
+    "The inspection coach gives a hint and calls 8 and 12 seconds."
+  ]
+}

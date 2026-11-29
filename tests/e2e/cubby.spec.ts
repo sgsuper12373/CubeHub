@@ -257,6 +257,16 @@ test.describe("Cubby, flag on", () => {
     await expect(page.getByLabel("Main puzzle")).toHaveValue("333");
   });
 
+  test("Stats has its own tour; steps for cards a new cuber doesn't have yet are skipped", async ({ page }) => {
+    await page.goto("/stats");
+    await expect(tour(page)).toContainText("Pick what you're looking at", { timeout: 15_000 });
+    await page.keyboard.press("ArrowRight");
+    // No solves yet: no bests or chart, so the tour goes straight to import and export.
+    await expect(tour(page)).toContainText("Import and export");
+    await page.keyboard.press("Enter");
+    await expect(tour(page)).toHaveCount(0);
+  });
+
   test("phones get a floating dock above the tab bar", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await returningCuber(page);

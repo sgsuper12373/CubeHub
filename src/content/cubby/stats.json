@@ -1,0 +1,46 @@
+{
+  "page": "stats",
+  "tourVersion": 1,
+  "tour": [
+    {
+      "id": "filters",
+      "target": "stats-filters",
+      "title": "Pick what you're looking at",
+      "body": "Choose an event and a range: this session, a week, a month or all time. Everything below follows.",
+      "mood": "happy",
+      "since": 1
+    },
+    {
+      "id": "pbs",
+      "target": "stats-pbs",
+      "title": "Your bests",
+      "body": "Single, Mo3, Ao5 and Ao12. Tap one to see the solves behind it.",
+      "since": 1
+    },
+    {
+      "id": "trend",
+      "target": "stats-trend",
+      "title": "Times over time",
+      "body": "Every solve as a dot, with your average as a line. Tap a dot to open that solve.",
+      "since": 1
+    },
+    {
+      "id": "data",
+      "target": "stats-data",
+      "title": "Import and export",
+      "body": "Bring your csTimer solves in, or take everything with you as a file.",
+      "mood": "happy",
+      "since": 1
+    }
+  ],
+  "greetings": [
+    { "when": "firstVisit", "line": "Hi, I'm {name}! Open me for a quick tour of your stats." },
+    { "when": "always", "line": "Ao12 says more about your speed than any single." }
+  ],
+  "reactions": {},
+  "tips": [
+    "Your Ao12 is a better guide to your real speed than your best single.",
+    "Import from csTimer so your old solves count too.",
+    "Tap a personal best to see the solves that made it."
+  ]
+}
