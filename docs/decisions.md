@@ -250,3 +250,18 @@ The plan is `docs/companion-plan.md`; the spec's repo copy is `docs/cubby-cubing
 ## Open
 
 Nothing blocking. Product-level unknowns (domain, algorithm sourcing, csTimer import format) live in `roadmap.md` → Open questions.
+
+## Themed sticker colours (branch `feat/sticker-theme`, 2026-11-29): stopped after step 1
+
+**cubing.js 0.56 can't recolour its 3D stickers cleanly, so W2 stopped after the investigation, as the plan said.** What's there:
+
+- **`Cube3D`** (the 3x3 3D view used by Learn and the timer's 3D preview) takes its six face colours from a module-level `axesInfo` array built at import time (`twisty-dynamic-3d-*.js`): white U, orange L, green F, red R, blue B, yellow D, each with fixed `MeshBasicMaterial`s shared by every player on the page. No attribute or setter reaches them.
+- **`PG3D`** (Playground, for click-to-turn) bakes each sticker's colour from the puzzle-geometry description into a vertex-colour buffer when the puzzle is built. Again no colour option.
+- The `experimental*` API surface has stickering *masks* (`experimentalStickering`, `experimentalStickeringMaskOrbits`: regular, dim, ignored, oriented) and `experimentalSprite` (a texture image for Cube3D's stickers), but no colour scheme.
+
+**Options, none taken unattended:**
+1. Recolour the shared three.js materials found through `experimentalCurrentThreeJSPuzzleObject()`, matched by their default colour values. Works for Cube3D, not PG3D, and relies on internals (shared materials, exact defaults) that any cubing upgrade can break silently. The Playground pixel tests read cubing's colours, so they'd still pass while the Learn cube changed.
+2. `experimentalSprite` with a generated per-theme texture: Cube3D only, still experimental, and a new image per theme.
+3. Ask upstream for a colour-scheme option (cubing.js accepts issues; a `--sticker-*`-style hook would serve both renderers).
+
+**Recommendation:** option 3, and leave the 3D cubes on cubing's standard colours until then. The 2D diagrams already use the `--sticker-*` tokens, and the scramble preview uses cubing for both 2D and 3D, so nothing on screen disagrees today. The `todo.md` item stays open, waiting on cubing.js.
