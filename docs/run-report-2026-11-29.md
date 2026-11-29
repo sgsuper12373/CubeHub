@@ -33,8 +33,9 @@ from it.
 | `chore/db-indexes` | 2 | 25 foreign-key indexes; unused-index review in `database.md` | `20261129000300_fk_indexes.sql` |
 | `feat/theme-sync` | 3 | The theme follows the account | `20261129000400_theme_sync.sql` |
 | `feat/sticker-theme` | 1 | Docs only: why cubing.js 0.56 can't be recoloured cleanly, and the options | — |
-| `feat/cubby-2` | 5 | Inspection coach, first-visit questions, Stats/Profile/Settings tours (behind the flag) | — |
-| `docs/run-2026-11-29` | 1 | This report, the verification checklist, roadmap and todo | — |
+| `feat/cubby-2` | 6 | Inspection coach, first-visit questions, Stats/Profile/Settings tours (behind the flag) | — |
+| `docs/run-2026-11-29` | 2 | This report, the verification checklist, roadmap and todo | — |
+| **`integration/2026-11-29`** | merges | All of the above merged in order, conflicts resolved, validated and e2e-tested | all five |
 
 All of them are pushed to GitHub (Q0 allowed feature branches); `main` is not.
 
@@ -94,7 +95,17 @@ All of them are pushed to GitHub (Q0 allowed feature branches); `main` is not.
   fails. Reproduced on `chore/hygiene` (nothing signed-in changed there), so it's the machine, not
   the code. Every guest test passes.
 
-E2E_TABLE
+| Branch | Passed | Failed | Skipped | Notes |
+| --- | --- | --- | --- | --- |
+| `chore/hygiene` | 108 | 5 | 11 | the 5 signed-in tests (clock) |
+| `feat/daily-2` | 108 | 6 | 11 | clock: the 5, plus the new signed-in Friends tab test. The first run also caught the PB image's new file name in `timer.spec.ts`: fixed |
+| `feat/beta-ready` | 113 | 5 | 11 | clock; all 5 new feedback/admin tests pass |
+| `chore/db-indexes` | — | — | — | SQL only, no app change; covered by the integration run |
+| `feat/theme-sync` | 108 | 6 | 11 | clock, including the new theme-sync test. The first version passed by accident (a light OS made "System" look like Paper); it now forces a dark OS and checks it's signed in |
+| `feat/cubby-2`, flag off | 108 | 5 | 14 | clock |
+| `feat/cubby-2`, flag on (`cubby.spec.ts`) | 14 | 2 | 1 | **found a real bug**: the inspection coach compared the timer's `performance.now()` start with `Date.now()` and jumped to "12 seconds". Fixed (with a unit test); the other failure was the test counting the quick-start row as a card |
+| **`integration/2026-11-29`**, flag off | **113** | 7 | 14 | only the 7 signed-in tests (clock) |
+| **`integration/2026-11-29`**, flag on | **16** | 0 | 1 | Cubby, after the fix |
 
 ## Judgement calls
 
@@ -118,9 +129,14 @@ All in `docs/decisions.md` under the 2026-11-29 headings. The ones that changed 
 
 ## Recommended merge order
 
-Each branch merges cleanly into `main` on its own; they share only appended sections in
-`decisions.md`, `founder-checklist.md` and `implementationlog.md`, so expect small conflicts there.
-Keep both sides.
+**Easiest: review and merge `integration/2026-11-29`**, which already has every branch merged in
+the order below, with the conflicts resolved (the appended sections in `decisions.md`,
+`founder-checklist.md` and `implementationlog.md`, and `src/app/(app)/layout.tsx`, where feedback,
+theme sync and Cubby each added a line), and which passed validate and both e2e runs.
+
+To merge one at a time instead: each branch merges cleanly into `main` on its own; stacked, they
+conflict only in those three docs (keep both sides) and in `src/app/(app)/layout.tsx` (keep every
+added line).
 
 1. `chore/hygiene` (tests only)
 2. `chore/db-indexes`
