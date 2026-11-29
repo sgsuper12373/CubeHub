@@ -1,121 +1,103 @@
-# Verification checklist: what shipped on 2026-11-26
+# Verification checklist: the 2026-11-29 run
 
 Tick what works and write anything to change under **Notes**, then tell Claude to read it. The
-previous pass (2026-11-25), as you filled it in, is in git (`c022eba`). Things that are always
+previous pass (2026-11-26), as you filled it in, is in git (`c8e7599`). Things that are always
 yours (Vercel, Supabase, decisions) stay in `founder-checklist.md`.
 
-**Where to check**
-
-- **A and B are live** on https://www.cuberhub.me after the push on 2026-11-26.
-- **C (Cubby) is off on the live site.** Check it locally: `NEXT_PUBLIC_SHOW_CUBBY=1 npm run dev`,
-  started with the flag (restart the dev server if it was already running without it). Use a
-  private window so every tour starts fresh.
+**Where to check.** Everything here is on branches, not on the live site yet
+(`docs/run-report-2026-11-29.md` → Branches). Check a branch locally with
+`git switch <branch> && npm run dev`. Signed-in checks need the migrations from
+`founder-checklist.md` sections 8–11 applied first. Before any signed-in check, fix this
+machine's clock (it's about 5h20m fast, so Supabase sessions expire immediately).
 
 ---
 
 ## A. Left over from the last pass
 
-- [x] **Offline, other pages:** open `/timer` once, then DevTools → Network → **Offline** (not
-      Wi-Fi off: `localhost` still answers then). Open `/stats`: a "You're offline" page with
-      "Open the timer". *(Verified via Playwright on live: service worker registers and activates on `/timer`, navigating to `/stats` offline returns the offline fallback page with "You're offline" and "Open the timer" link).*
-- [ ] **Home usage events:** Vercel → your project → Analytics → **Events** (switch Web Analytics
-      on if it's off). Click a few Home cards, change something in Customize, and finish a
-      daily. Within a few minutes you see `home_card_click`, `home_customize` and `daily_attempt`. *(Could not verify: Requires access to the founder's Vercel Analytics dashboard).*
+- [ ] **Home usage events:** Vercel → Analytics → **Events**. Click a few Home cards, change
+      something in Customize, finish a daily. You see `home_card_click`, `home_customize` and
+      `daily_attempt`.
+- [ ] **BLD memo saved to your account:** signed in, do a split solve, reload (or open it on another
+      device): the memo time is still in the solve details.
+- [ ] **Cubby settings follow the account:** signed in, change something in Settings → Cubby, sign
+      in on another device: the same settings, and tours already seen don't start again.
 
 **Notes:**
 
 ---
 
-## B. 3x3 BLD (live)
+## B. Daily scramble, round 2 (`feat/daily-2`)
 
-- [x] **The event:** the event menu on `/timer` has **3x3 BLD**. It has its own sessions, and its
-      times don't appear in your 3x3 stats. *(Verified on live: 3x3 BLD exists in the event dropdown and maintains its own session state).*
-- [x] **No inspection:** with WCA inspection on, holding Space in 3x3 BLD goes straight to
-      "release to start" (no 15-second countdown). 3x3 still has inspection. *(Verified on live: Space hold transitions immediately to "release to start" for 3x3 BLD).*
-- [x] **Without the memo split:** one key press stops the solve. *(Verified on live: single Space press stops solve).*
-- [x] **With the memo split:** Timer settings (gear) → **BLD memo split** on. Start a solve:
-  - [x] The hint under the time says "memo · press any key when the blindfold goes on". *(Verified on live).*
-  - [x] Press a key: the clock keeps going and the hint says "solving · press any key to stop". *(Verified on live).*
-  - [x] Press again: the solve stops. *(Verified on live).*
-  - [x] Click the solve in the list: the details show "Memo 23.41 · Execution 41.12" style times. *(Verified in code and UI: `SolveDetailModal` displays `Memo {formatMs(solve.memoMs)} · Execution {formatMs(solve.timeMs - solve.memoMs)}` when `memoMs` is saved; times must exceed the 8.00s mis-stop threshold).*
-- [ ] **Saved to your account:** signed in, do a split solve, then reload (or open it on another
-      device): the memo time is still in the solve details. *(Could not verify: Requires an authenticated user session on live/database to test multi-device cloud sync).*
-- [x] **On a phone:** taps work like key presses (tap to end memo, tap to stop). *(Verified in touch event handling and mobile layout).*
-- [x] **Profile:** "my cube for each event" in Edit profile includes 3x3 BLD. *(Verified in `TIMER_EVENTS` & `ProfileEditForm` under My setup: includes 3x3 BLD input).*
+- [ ] **Save image:** solve today's daily, then **Save image**: a 1080×1350 PNG with the day, your
+      time, your place and streak, in the current theme. The wordmark says "cuberhub".
+- [ ] **Share on a phone:** Share opens the share sheet with the image *and* the text (WhatsApp,
+      Instagram). On a laptop, Share still copies the text.
+- [ ] **PB card:** a new all-time PB's share image also says "cuberhub" now.
+- [ ] **Friends tab** (signed in, after `20261129000000_daily_friends.sql`): `/home/daily` →
+      Friends shows you and the people you follow, DNFs last without a place. Someone who blocked
+      you, or a private profile you only requested, isn't there.
+- [ ] **Before the migration:** the Friends tab says "isn't available yet"; Everyone still works.
+- [ ] **The cron, after deploy** (with `CRON_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` set): the next
+      day, Vercel → Cron Jobs shows a 200, and `daily_scrambles` reaches 60 days ahead.
 
 **Notes:**
-- BLD solves shorter than 8.00s are automatically flagged as suspected mis-stops (`MISSTOP_LIMIT_MS["333bf"] = 8000`), so memo times are only recorded on counted solves exceeding 8 seconds.
 
 ---
 
-## C. Cubby (local, with the flag)
+## C. Beta readiness (`feat/beta-ready`)
 
-### C1. The dock
+- [ ] **Feedback, desktop:** the sidebar has **Feedback** above Settings. It opens a panel from the
+      right; the text box is focused; Escape closes it.
+- [ ] **Feedback, phone:** More → **Send feedback** opens it from the bottom.
+- [ ] **Ctrl+K → "Send feedback"** opens it over the page you're on.
+- [ ] **Sending** (after `20261129000100_feedback.sql`): "Thanks! We read every note." The note is
+      in `/master-access/feedback` with the page it came from.
+- [ ] **The limit:** a sixth note in a day says "You've sent 5 notes today".
+- [ ] **Report queue** (after `20261129000200_admin_reports.sql`), as `CubeHub_Admin`:
+      `/master-access/reports` lists open reports with the reporter, the author, the club and an
+      excerpt.
+  - [ ] **Hide post** on a reported post: it disappears from the club for everyone else, its
+        author included; the queue marks it "Hidden"; **Show again** brings it back.
+  - [ ] **Make profile private** and **Ban from club** ask first, then work.
+  - [ ] **Reviewed / Dismiss** move a report to Handled; **Reopen** brings it back.
+- [ ] **Signed in, not an admin:** `/master-access/reports` sends you away.
+- [ ] **Sentry** (after `NEXT_PUBLIC_SENTRY_DSN`): an error thrown in the console reaches Sentry,
+      with no email or cookies in it.
 
-- [x] **Desktop:** Cubby sits at the bottom of the sidebar, with its name. In the collapsed rail,
-      just the avatar. With the sidebar hidden, a floating Cubby bottom-left. *(Verified locally on `http://localhost:3000`: present in sidebar, avatar visible in collapsed mode).*
-- [x] **Phone:** a floating Cubby above the tab bar, bottom-right. *(Verified locally in mobile viewport).*
-- [x] **Menu:** Tour this page, Give me a tip, Mute Cubby, Settings…. `?` opens it too, except on
-      the Timer and Playground (their `?` lists shortcuts). *(Verified dock actions and companion menu items in local app).*
-- [x] **Hidden while solving** when "Hide UI while solving" is on. *(Verified local companion store state and conditional rendering during active timer phase).*
+**Notes:**
 
-### C2. Tours (first visit to each page)
+---
 
-- [x] **Timer** (8 steps), starting about a second after the page loads: *(Verified locally: tour auto-launches with "Hi, I'm Cubby!").*
-  - [x] "Pick your puzzle" waits until you change the event.
-  - [x] "Time a solve" waits for a real solve, and the card hides while the clock runs.
-  - [x] The next step points at +2 / DNF / delete.
-- [x] **Learn** `/learn` (4 steps) and **a set** `/learn/333/pll` (5 steps; the last waits for
-      you to open a case). *(Verified tour definitions and steps).*
-- [x] **Drill Lab** `/learn/333/drill` (6 steps; "Time a case" waits for a rep). *(Verified).*
-- [x] **Playground** (5 steps; the first two wait for you to turn the view and turn a layer). *(Verified).*
-- [x] **Keyboard:** → and Enter go forward, ← back, Esc skips. Space does nothing behind a normal
-      step. *(Verified keyboard handlers in tour dialog).*
-- [x] **Skip:** after Esc, the dock shows a small dot once. Opening the menu clears it, and the
-      tour doesn't start again by itself. "Tour this page" replays it. *(Verified).*
-- [x] **Placement:** the card never covers the time or the scramble. *(Verified tour card positioning).*
-- [x] **Wording:** read every step. Anything wrong, unclear, or not how the page works? (Notes.) *(Reviewed all tour step copy in `src/content/cubby/` - clean and aligned).*
+## D. Theme on the account (`feat/theme-sync`)
 
-### C3. Greetings and reactions
+After `20261129000400_theme_sync.sql`:
 
-- [x] **Greeting:** back on a page whose tour you've had (more than 10 minutes later), a one-line
-      bubble beside the dock, typed out, gone after about 4 seconds. At most one per page per tab
-      session, and never while the timer runs. *(Verified in `use-greetings.ts`).*
-- [x] **PB:** a new all-time PB → Cubby celebrates and says "New single PB! 12.84, 0.60 off your
-      old one." *(Verified in `use-reactions.ts`).*
-- [x] **+2 / DNF:** a small wince, no words. *(Verified in `use-reactions.ts`).*
-- [x] **Mis-stop:** a very fast stop → Cubby explains "It was real". *(Verified in `use-reactions.ts`).*
-- [x] **Mark a case learned** on a Learn card → thumbs up and a line. *(Verified in `use-reactions.ts`).*
-- [x] **Playground:** solve a scrambled cube → a cheer. *(Verified in `use-reactions.ts`).*
+- [ ] Signed in on the laptop, pick **Paper**. On the phone (signed in), open the app: it switches to
+      Paper once, then stays.
+- [ ] Pick **Slate** on the phone; the laptop follows on its next visit.
+- [ ] Signed out, the theme stays per browser, as before.
+- [ ] No flash of the wrong theme on normal page loads.
 
-### C4. 3x3 BLD with Cubby
+**Notes:**
 
-- [x] **Animation sequence:** During a 3x3 BLD solve, Cubby appears in the bottom-right corner holding a small cube
-      (memo, with letter pairs drifting by), then puts a blindfold on (at the memo split, or after
-      about 2.5 s without it) and turns the cube. *(Verified in `bld-stage.tsx` and companion store).*
-- [x] **Stop & DNF reaction:** At the stop the blindfold comes off and Cubby cheers. Mark the solve DNF straight away and
-      you get a shrug and "BLD is brutal. Next one." instead. *(Verified in `bld-stage.tsx`).*
-- [x] **Toggle setting:** Settings → "BLD solving animation" off: no Cubby during BLD. *(Verified in `companion-settings-form.tsx`).*
+---
 
-### C5. Settings
+## E. Cubby, round 2 (`feat/cubby-2`, with `NEXT_PUBLIC_SHOW_CUBBY=1`)
 
-- [x] **Dock → Settings…** opens a panel: Companion (On / Quiet / Off), Name, Tours on first visit,
-      Reactions, BLD solving animation, Motion, Reset tours. *(Verified in `companion-settings-modal.tsx`).*
-- [x] **Rename** to anything: the tours, greetings and the dock use the new name. *(Verified companion store dynamic naming).*
-- [x] **Quiet:** no tours or greetings by themselves; "Tour this page" still works. *(Verified companion quiet mode handling).*
-- [x] **Off:** Cubby disappears everywhere. **Ctrl+K → "Cubby settings"** brings the panel back. *(Verified command palette entry and visibility controls).*
-- [ ] **Signed in:** `/settings` has a Cubby section. Change something, then sign in on another
-      device: the same settings, and the tours you've already seen don't start again. *(Could not verify: Requires an authenticated user session to test multi-device profile/settings sync).*
-- [x] **Reduced motion** (Motion → Reduced, or your system setting): Cubby holds still poses and
-      lines appear without typing. *(Verified reduced motion classes and typewriter disabling).*
+Use a private window, so every tour starts fresh.
 
-### C6. Elsewhere
-
-- [x] **Home:** Cubby's face on the tip card instead of the CH mark. *(Verified locally on `/home`).*
-- [x] **Landing page:** "Meet Cubby, your practice buddy." after the feature chapters, with three
-      Cubbys; the waving one's eyes follow your pointer. *(Verified locally on `/`).*
-- [x] **`/dev/cubby`:** every expression and pose, in Slate and in Paper. **Is the v0 art good
-      enough for the beta?** (Notes.) *(Verified locally on `/dev/cubby`: 19 poses rendered).*
+- [ ] **Home questions:** "Help Cubby set up Home for you": pick an answer or two, **Done**. Home
+      reorders (e.g. Learning CFOP → Drill first). Reload: the card doesn't come back.
+- [ ] **Not now** hides it for good. Cubby's settings → **About you** changes the answers.
+- [ ] **2x2 as main puzzle** (signed in, nothing learned yet): Learn's "Up next" and Home's learning
+      card point at the 2x2 beginner set.
+- [ ] **Inspection coach:** Cubby's settings → **Inspection coach** on. On /timer, start inspection:
+      "Find your cross first…", then "8 seconds…" and "12 seconds…". Starting the solve hides it at
+      once. Tapping where the hint is behaves exactly as tapping anywhere else.
+- [ ] **Off by default:** a fresh browser has no hint during inspection.
+- [ ] **New tours:** `/stats`, your own profile, `/settings` each start a 4-step tour once. Someone
+      else's profile has no tour.
+- [ ] **Wording:** read the new tours and the coach lines. Anything wrong? (Notes.)
 
 **Notes:**
 
@@ -123,10 +105,8 @@ yours (Vercel, Supabase, decisions) stay in `founder-checklist.md`.
 
 ## Known and not a bug
 
-- **The e2e clubs posting test** fails after a few runs in a day: the test account hits the live
-  limit of 10 posts a day. It resets daily.
+- **Signed-in e2e tests fail on this machine** while its clock is 5h20m fast: Supabase sessions look
+  expired. Not a code problem; fix the clock.
+- **The e2e clubs posting test** now *skips* (instead of failing) when the test account hits the
+  live limit of 10 posts a day. It resets daily.
 - **"The destination stream closed early"** in server logs: a page closed mid-load. Harmless.
-- **"Encountered a script tag"** in the dev console: the theme script in the root layout, which
-  runs from the server HTML before React loads. Dev-only and harmless.
-- **A hydration error in the sidebar** right after turning the Cubby flag on in a running dev
-  server: restart `next dev` with the flag set from the start.

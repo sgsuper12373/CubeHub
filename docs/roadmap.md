@@ -36,7 +36,8 @@ shop. This is the order things were actually built, and what comes next:
 | 11i | Waitlist "Notify me" form, `public_stats()`, press lockups, playground test flake, **daily scramble** (card, daily timer, leaderboard) | ✅ On `main`; migrations applied and daily scrambles loaded | Nov 25 |
 | 11j | **Cubby** companion v1 (tours, greetings, settings; behind `NEXT_PUBLIC_SHOW_CUBBY`, off in production) | ✅ On `main`; `companion` migration applied | Nov 26 |
 | 11k | **3x3 BLD** event with an optional memo split | ✅ Live; `bld_memo` migration applied | Nov 26 |
-| 12 | **Beta with 10–15 real users** | Planned | |
+| 11l | Run 2026-11-29 (`docs/run-report-2026-11-29.md`): daily Friends tab, share image and scramble cron; feedback button, Sentry hook and admin report queue; theme on the account; FK indexes; Cubby round 2 (inspection coach, first-visit questions, three tours) | ✅ On branches; migrations are files only | Nov 29 |
+| 12 | **Beta with 10–15 real users** (target 1 Jan 2027) | Planned | |
 | 13 | Decide access tiers, using what the beta shows | After the beta | |
 | 14 | Phase 4 — Shop | Planned | |
 | 15 | Phase 5 — Arena (bots first, then live races) | Planned | |
