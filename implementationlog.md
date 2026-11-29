@@ -5,6 +5,25 @@ Newest entries at the top.
 
 ---
 
+## 2026-11-29 — W12 test and repo hygiene (branch `chore/hygiene`)
+
+**Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W12.
+
+### Changed
+
+- `tests/e2e/clubs.spec.ts`: the posts test waits for each post *or* the live "posted 10 times today" limit.
+  On the limit it deletes its club and skips, instead of failing. The limit counts `social_rate_events`,
+  which outlive deleted posts, so deleting the test's own posts (the plan's default) couldn't fix it, and
+  the e2e has no service key to reset the events.
+- Deleted the 15 local branches already merged into `main` (remote branches untouched). Kept
+  `auto-run-1110` and `experiment/liquid-glass` (see the run report). Press files kept.
+
+### Verified
+
+- `npm run validate` (812 unit tests), `check:colors`. E2E: see the run report.
+
+---
+
 ## 2026-11-26 — 3x3 BLD with a memo split, and Cubby's blindfold solve (branch `feat/bld-mode`)
 
 **Request:** Unattended run, branch 2 (step 10 of `docs/companion-plan.md`).
