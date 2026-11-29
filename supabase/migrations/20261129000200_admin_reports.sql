@@ -19,6 +19,10 @@ alter table public.club_reports
   add column if not exists handled_by uuid references public.profiles(id) on delete set null,
   add column if not exists handled_at timestamptz;
 
+-- Indexed, like every foreign key (20261129000300_fk_indexes.sql).
+create index if not exists idx_profile_reports_handled_by on public.profile_reports (handled_by);
+create index if not exists idx_club_reports_handled_by on public.club_reports (handled_by);
+
 -- ── 2. Hidden club content ─────────────────────────────────────────────────
 -- Not in the column grants (20261020000100_clubs.sql grants update on body,
 -- alg, puzzle, setup and video_url only), so an author can't unhide.
@@ -28,6 +32,9 @@ alter table public.club_posts
 alter table public.club_post_comments
   add column if not exists hidden_at timestamptz,
   add column if not exists hidden_by uuid references public.profiles(id) on delete set null;
+
+create index if not exists idx_club_posts_hidden_by on public.club_posts (hidden_by);
+create index if not exists idx_club_post_comments_hidden_by on public.club_post_comments (hidden_by);
 
 -- The read policies and can_see_club_post() as in 20261020000100_clubs.sql,
 -- plus "not hidden, unless you're an admin".
