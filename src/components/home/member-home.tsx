@@ -14,6 +14,8 @@ import { ClubsCard, FriendsCard } from "@/components/home/social-cards";
 import { StatsCard } from "@/components/home/stats-card";
 import { StreakCard } from "@/components/home/streak-card";
 import { TipCard } from "@/components/home/tip-card";
+import { AboutYouCard } from "@/components/home/about-you-card";
+import { SHOW_CUBBY } from "@/lib/companion/flag";
 import { WelcomeCard } from "@/components/home/welcome-card";
 import { WhatsNewCard } from "@/components/home/whats-new-card";
 import type { CurrentProfile } from "@/lib/auth/dal";
@@ -83,6 +85,7 @@ export async function MemberHome({ profile }: { profile: CurrentProfile }) {
         <CustomizeSheet visitor={visitor} layout={layout} signedIn />
       </div>
       {layout === null && <LayoutCopyUp />}
+      {SHOW_CUBBY && <AboutYouCard signedIn layout={layout} />}
       <HomeGrid main={main.map(wrap)} rail={rail.map(wrap)} />
     </>
   );

@@ -1,3 +1,4 @@
+import { parseAbout, type CuberAbout } from "@/lib/companion/about";
 import { parseCompanionSettings, type CompanionSettings } from "@/lib/companion/settings";
 import { parseTours, type ToursRecord } from "@/lib/companion/tours";
 
@@ -10,13 +11,16 @@ import { parseTours, type ToursRecord } from "@/lib/companion/tours";
 export interface CompanionRecord {
   settings: CompanionSettings;
   tours: ToursRecord;
+  /** The first-visit answers (lib/companion/about.ts); absent until asked. */
+  about?: CuberAbout | null;
 }
 
 export const LOCAL_KEY = "cubehub.companion.v1";
 
 export function parseRecord(raw: unknown): CompanionRecord {
   const v = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
-  return { settings: parseCompanionSettings(v.settings), tours: parseTours(v.tours) };
+  const about = parseAbout(v.about);
+  return { settings: parseCompanionSettings(v.settings), tours: parseTours(v.tours), ...(about ? { about } : {}) };
 }
 
 export function loadLocalRecord(): CompanionRecord | null {

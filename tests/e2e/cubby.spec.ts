@@ -229,6 +229,28 @@ test.describe("Cubby, flag on", () => {
     await page.keyboard.press("a");
   });
 
+  test("Home asks two optional questions once; the answers show in Cubby's settings", async ({ page }) => {
+    await returningCuber(page);
+    await page.goto("/home");
+    const card = page.getByTestId("about-you");
+    await expect(card).toBeVisible({ timeout: 15_000 });
+    await card.getByRole("button", { name: "Learning CFOP" }).click();
+    await card.getByRole("button", { name: "3x3" }).click();
+    await card.getByRole("button", { name: "Done" }).click();
+    await expect(card).toHaveCount(0);
+    // Drill comes first for someone learning CFOP (after the welcome card).
+    await expect(page.locator("[data-tour^='home-']").filter({ visible: true }).nth(1)).toHaveAttribute("data-tour", "home-drill");
+
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.waitForTimeout(1000);
+    await expect(card).toHaveCount(0);
+
+    await page.goto("/home?cubby=settings");
+    await expect(page.getByLabel("How you solve")).toHaveValue("cfop");
+    await expect(page.getByLabel("Main puzzle")).toHaveValue("333");
+  });
+
   test("phones get a floating dock above the tab bar", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await returningCuber(page);
