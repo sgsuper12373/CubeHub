@@ -57,8 +57,7 @@ deployed, its migrations are applied and tested, and the e2e suite passes. Next:
 Live-database writes and pushes to `main` need your explicit yes. Apply the migrations before
 the deploy: the feedback and report-queue code needs their tables.
 
-- [ ] Push `main` again for the dead-code clean-up (`chore/dead-code`, merged locally 2026-12-01;
-      no behaviour change): `git push origin main`, then `npm run check:chunks -- https://cuberhub.me`.
+- [x] Dead-code clean-up deployed 2026-12-01 (`b8f72c0`); `check:chunks` OK on both hosts again.
 - [x] Deployed 2026-12-01 (`main` at `2404e6a`). `check:chunks` OK on `cuberhub.me` and
       `app.cuberhub.me` (69 files, 5 pages each).
 - [x] E2E against a production build, signed-in tests included: 124 passed, 14 skipped, 1 failed
