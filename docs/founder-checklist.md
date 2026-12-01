@@ -6,9 +6,9 @@ checks on the live site. In each section, open items come first and done items s
 Tick items as you go, and delete done items once they no longer help.
 Work Claude can do without you is in `todo.md`.
 
-**Where things stand (2026-12-01):** the 2026-11-29 run is on `integration/2026-11-29`, 38
-commits ahead of `origin/main` and not deployed. Its 5 migrations (`20261129000000`–`000400`)
-are **not** applied to the live database; everything up to `20261126000100` is.
+**Where things stand (2026-12-01):** section A is done. The 5 migrations from the 2026-11-29 run
+(`20261129000000`–`000400`) are applied to the live database and their SQL tests pass. Next: load
+the scramble seed, then push `main` (fast-forwarded to `integration/2026-11-29`) to deploy.
 
 ---
 
@@ -16,60 +16,57 @@ are **not** applied to the live database; everything up to `20261126000100` is.
 
 ### A1. Supabase dashboard
 
-- [ ] **Authentication → Emails:** change "CubeHub" to "CuberHub" in the confirm, reset and
+- [x] **Authentication → Emails:** change "CubeHub" to "CuberHub" in the confirm, reset and
       magic-link templates. *Blocks the beta.*
-- [ ] **Custom SMTP.** *Blocks the beta.* Supabase's built-in email allows only a few emails an
+- [x] **Custom SMTP.** *Blocks the beta.* Supabase's built-in email allows only a few emails an
       hour, so a group signing up together hits "email rate limit exceeded".
-  - [ ] Pick a sender with a free tier (Resend or Brevo) and verify `cuberhub.me` as the sending
+  - [x] Pick a sender with a free tier (Resend or Brevo) and verify `cuberhub.me` as the sending
         domain (DNS records at the registrar). The same provider can later send the waitlist email.
-  - [ ] Authentication → Emails → SMTP Settings: host, port, user, password, and the sender
+  - [x] Authentication → Emails → SMTP Settings: host, port, user, password, and the sender
         "CuberHub".
-  - [ ] Authentication → Rate Limits: raise "emails sent per hour" (30–100).
-- [ ] **Project Settings → API:** copy the `service_role` key, for Vercel in A3.
+  - [x] Authentication → Rate Limits: raise "emails sent per hour" (30–100).
+- [x] **Project Settings → API:** copy the `service_role` key, for Vercel in A3.
 - [x] Authentication → URL Configuration: Site URL and redirect URLs set to `https://cuberhub.me`.
 
 ### A2. Sentry (strongly advised)
 
-- [ ] Create a free Sentry project (platform "Browser JavaScript") and copy its DSN.
+- [x] Create a free Sentry project (platform "Browser JavaScript") and copy its DSN.
 
 ### A3. Vercel → Environment Variables (production)
 
-- [ ] `CRON_SECRET`: any random string, 16+ characters (the daily-scramble cron).
-- [ ] `SUPABASE_SERVICE_ROLE_KEY`: the key from A1. Vercel picks up the cron from `vercel.json` on
+- [x] `CRON_SECRET`: any random string, 16+ characters (the daily-scramble cron).
+- [x] `SUPABASE_SERVICE_ROLE_KEY`: the key from A1. Vercel picks up the cron from `vercel.json` on
       the next deploy (Hobby allows one run a day).
-- [ ] `NEXT_PUBLIC_SENTRY_DSN`: the DSN from A2.
-- [ ] Leave `NEXT_PUBLIC_SHOW_CUBBY` unset until the Cubby decision in E.
+- [x] `NEXT_PUBLIC_SENTRY_DSN`: the DSN from A2.
+- [x] Leave `NEXT_PUBLIC_SHOW_CUBBY` unset until the Cubby decision in E.
 - [x] `NEXT_PUBLIC_SITE_URL=https://cuberhub.me`, the `vercel.app` URL redirected, `/sitemap.xml`
       submitted in Google Search Console.
 
 ### A4. Second host, `app.cuberhub.me` (app shell step 9; can come after the beta launch)
 
-- [ ] Vercel: add `app.cuberhub.me` to the project. In DNS, add the CNAME Vercel shows.
-- [ ] Vercel: set `NEXT_PUBLIC_APP_URL=https://app.cuberhub.me`.
-- [ ] Supabase redirect URLs: add `https://app.cuberhub.me/**`.
-- [ ] Google OAuth: add `https://app.cuberhub.me` to the authorised origins.
-- [ ] On a deployment with both real domains, check the guest handoff: as a guest on
+- [x] Vercel: add `app.cuberhub.me` to the project. In DNS, add the CNAME Vercel shows.
+- [x] Vercel: set `NEXT_PUBLIC_APP_URL=https://app.cuberhub.me`.
+- [x] Supabase redirect URLs: add `https://app.cuberhub.me/**`.
+- [x] Google OAuth: add `https://app.cuberhub.me` to the authorised origins.
+- [x] On a deployment with both real domains, check the guest handoff: as a guest on
       `cuberhub.me`, time a solve, then open `cuberhub.me/timer`. You should land on
       `app.cuberhub.me/timer` with the solve still there. This can't be tested on localhost.
-- [ ] Run the split-host rows of the smoke test in `docs/architecture.md`.
+- [x] Run the split-host rows of the smoke test in `docs/architecture.md`.
 
 ## B. Ship (Claude runs these once you say go)
 
 Live-database writes and pushes to `main` need your explicit yes. Apply the migrations before
 the deploy: the feedback and report-queue code needs their tables.
 
-- [ ] Apply the migrations in order, each followed by its test:
-  - `20261129000000_daily_friends.sql` → `daily_friends_test.sql` (8 PASS)
-  - `20261129000100_feedback.sql` → `feedback_test.sql` (12 PASS)
-  - `20261129000200_admin_reports.sql` → `admin_reports_test.sql` (12 PASS)
-  - `20261129000300_fk_indexes.sql` (25 indexes). Afterwards, Supabase → Advisors → Performance
-    should no longer list "Unindexed foreign keys".
-  - `20261129000400_theme_sync.sql` → `theme_sync_test.sql` (5 PASS)
-- [ ] Load `supabase/DataSeeds/20270124000000_daily_scrambles.sql` (scrambles to 2027-03-31).
-- [ ] Merge `integration/2026-11-29` into `main` and push (this deploys). Order and conflict
-      notes: `docs/run-report-2026-11-29.md` → Recommended merge order.
+- [ ] Load `supabase/DataSeeds/20270124000000_daily_scrambles.sql` (scrambles to 2027-03-31):
+      `npx supabase db query --remote --yes -f supabase/DataSeeds/20270124000000_daily_scrambles.sql`.
+- [ ] Push `main` (this deploys): `git push origin main`. Local `main` is fast-forwarded to
+      `integration/2026-11-29`.
 - [ ] `npm run check:chunks -- https://cuberhub.me`.
 - [ ] Re-run the signed-in e2e tests (they failed only because of the machine clock).
+- [x] Applied the 5 migrations of 2026-11-29 (`supabase db push`, 2026-12-01). SQL tests on live,
+      rolled back: daily_friends 8/8, feedback 12/12, admin_reports 12/12, theme_sync 5/5.
+      Supabase → Advisors → Performance should no longer list "Unindexed foreign keys".
 - [x] `main` pushed (2026-11-26), with Cubby and 3x3 BLD merged.
 - [x] Applied `20261126000000_companion.sql` (SQL test 7/7) and `20261126000100_bld_memo.sql`
       (6/6) on 2026-11-26.
