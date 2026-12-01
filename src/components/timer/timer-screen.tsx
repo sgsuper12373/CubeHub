@@ -43,6 +43,7 @@ import { formatMs } from "@/lib/timer/format";
 import { cn } from "@/lib/utils";
 import { FOCUS_ATTR, isFocusHidden } from "@/lib/timer/focus";
 import { emitCompanion } from "@/lib/companion/bus";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * Frosted pill behind the top controls when a background image is set, so
@@ -142,7 +143,7 @@ export function TimerScreen(props: {
 
         if (!cancelled && store.puzzle === puzzle) store.receiveScramble(alg);
       } catch (err) {
-        console.error("scramble generation failed", err);
+        logError(err, "timer: scramble generation failed");
         if (!cancelled) useTimerStore.getState().setScrambleGenerating(false);
       }
     })();

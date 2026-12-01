@@ -19,6 +19,7 @@ import type {
   TimerPuzzle,
 } from "@/lib/timer/types";
 import { toast } from "@/stores/toast-store";
+import { logError } from "@/lib/errors/log-error";
 
 /** In-memory cap; older solves stay in the repo and load with Phase 2 tooling. */
 const SOLVE_LIMIT = 500;
@@ -89,7 +90,7 @@ async function loadKnownBests(puzzle: TimerPuzzle): Promise<KnownBests> {
   try {
     return knownBestsFrom(await repo.loadPersonalBests(puzzle));
   } catch (err) {
-    console.error("loading personal bests failed", err);
+    logError(err, "sessions: loading personal bests failed");
     return {};
   }
 }
@@ -99,7 +100,7 @@ async function loadRecentCountedTimes(puzzle: TimerPuzzle): Promise<number[]> {
   try {
     return await repo.loadRecentCountedTimes(puzzle, MISSTOP_WINDOW);
   } catch (err) {
-    console.error("loading recent solves failed", err);
+    logError(err, "sessions: loading recent solves failed");
     return [];
   }
 }
@@ -183,7 +184,7 @@ export const useSessionStore = create<SessionStore>()((set, get) => ({
             });
           }
         } catch (err) {
-          console.error("sync failed, continuing with cloud data", err);
+          logError(err, "sessions: sync failed, continuing with cloud data");
         } finally {
           set({ syncing: false });
         }
@@ -361,7 +362,7 @@ export const useSessionStore = create<SessionStore>()((set, get) => ({
     try {
       await repo.restoreSolves(ids);
     } catch (err) {
-      console.error("restore failed", err);
+      logError(err, "sessions: restore failed");
       toast({
         kind: "error",
         message: "Couldn't undo — please try again",
@@ -419,7 +420,7 @@ export const useSessionStore = create<SessionStore>()((set, get) => ({
         });
       }
     } catch (err) {
-      console.error("syncToCloud failed", err);
+      logError(err, "sessions: syncToCloud failed");
     } finally {
       set({ syncing: false });
     }

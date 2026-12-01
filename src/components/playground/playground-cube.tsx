@@ -20,6 +20,7 @@ import {
   type StickerHit,
 } from "@/lib/playground/swipe";
 import { emitCompanion } from "@/lib/companion/bus";
+import { logError } from "@/lib/errors/log-error";
 
 type AddMove = TwistyPlayer["experimentalModel"]["experimentalAddMove"];
 
@@ -193,7 +194,7 @@ export function PlaygroundCube({
       // A new player draws the scramble already on (its turn-on was cut off
       // by a view switch, or it came before the cube loaded): it's done.
       if (revealing) revealRef.current.onDone();
-    })().catch((err: unknown) => console.error("playground cube failed to load", err));
+    })().catch((err: unknown) => logError(err, "playground cube failed to load"));
 
     return () => {
       cancelled = true;

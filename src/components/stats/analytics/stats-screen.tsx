@@ -41,6 +41,7 @@ import type {
   TimerPuzzle,
 } from "@/lib/timer/types";
 import { toast } from "@/stores/toast-store";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * The analytics page.
@@ -130,7 +131,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
         if (!cancelled) setCountsResult({ key: countsKey, counts });
       })
       .catch((err) => {
-        console.error("stats: event counts failed", err);
+        logError(err, "stats: event counts failed");
         if (!cancelled) setCountsResult({ key: countsKey, counts: {} });
       });
     return () => {
@@ -169,7 +170,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
           session: countedSolves(session),
         });
       } catch (err) {
-        console.error("stats: now strip failed", err);
+        logError(err, "stats: now strip failed");
         if (!cancelled) setNowResult({ key: nowKey, recent: [], monthAgo: [], session: [] });
       }
     })();
@@ -188,7 +189,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
         if (solve) setOpenSolve(solve);
       })
       .catch((err) => {
-        console.error("stats: loading a solve failed", err);
+        logError(err, "stats: loading a solve failed");
         toast({ kind: "error", message: "Couldn't open that solve", durationMs: 3000 });
       });
   };
@@ -200,7 +201,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
       setOpenSolve(next);
       refresh();
     } catch (err) {
-      console.error("stats: editing a solve failed", err);
+      logError(err, "stats: editing a solve failed");
       toast({ kind: "error", message: "Couldn't save that change", durationMs: 3000 });
     }
   };
@@ -230,7 +231,7 @@ export function StatsScreen({ userId }: { userId: string | null }) {
         if (cancelled) return;
         setResult({ key: queryKey, metrics, bests, sessions, error: null, loadedAt: Date.now() });
       } catch (err) {
-        console.error("stats: load failed", err);
+        logError(err, "stats: load failed");
         if (cancelled) return;
         setResult({
           key: queryKey,

@@ -5,6 +5,28 @@ Newest entries at the top.
 
 ---
 
+## 2026-12-01 — Client errors reach Sentry (branch `feat/log-errors`)
+
+Request: batch item 2, route `console.error` through `logError()` so testers' errors show up in
+Sentry.
+
+### Changed
+
+- 26 client-side `console.error` calls now use `logError(err, "<area>: <what failed>")`
+  (`src/lib/errors/log-error.ts`), which still logs to the console and also reports to Sentry when
+  the DSN is set: `src/lib/timer/sync.ts` (chunk index as `extra`), `src/stores/session-store.ts`,
+  the timer, stats, drill, playground, clubs composer and admin case editor components, and the
+  companion event bus (event name as `extra`).
+
+### Kept on purpose
+
+- Server actions and DALs (`src/lib/*/actions.ts`, `dal.ts`) keep `console.error`: `logError` only
+  sends from the browser, so on the server it would change nothing; Vercel logs already have them.
+- No solve data goes into `extra`; Sentry's own scrubbing (`sentry-client.ts`) is unchanged.
+
+### Verification
+
+- `npm run validate` (875 tests) and `check:colors` pass.
 ## 2026-12-01 — SQL tests brought up to date; stray misfire floor dropped (branch `fix/sql-tests`)
 
 Request: batch item 1, the four SQL tests `todo.md` listed as failing on `main`.

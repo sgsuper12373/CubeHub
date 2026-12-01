@@ -15,6 +15,7 @@ import { formatAverageText, formatSingleText, WINDOW_LABEL } from "@/lib/timer/s
 import { trimmedIndices, type WindowSize } from "@/lib/timer/stats";
 import type { PersonalBest, Solve, TimerPuzzle } from "@/lib/timer/types";
 import { cn } from "@/lib/utils";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * The solves behind a personal best: oldest first, the trimmed ones in
@@ -46,7 +47,7 @@ export function PbDetail({
         if (!cancelled) setLoaded({ id, solves });
       })
       .catch((err) => {
-        console.error("stats: PB solves failed", err);
+        logError(err, "stats: PB solves failed");
         if (!cancelled) setLoaded({ id, solves: null });
       });
     return () => {

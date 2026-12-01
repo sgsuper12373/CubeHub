@@ -41,6 +41,7 @@ import { generateScramble } from "@/lib/timer/scrambler";
 import { cn } from "@/lib/utils";
 import { isOverlayOpen } from "@/stores/overlay-store";
 import { emitCompanion } from "@/lib/companion/bus";
+import { logError } from "@/lib/errors/log-error";
 
 /** Input types where keys are not text entry. */
 const NON_TEXT_INPUTS: ReadonlySet<string> = new Set(["checkbox", "radio", "button", "range"]);
@@ -131,7 +132,7 @@ export function PlaygroundScreen({
         if (result?.action) dispatch(result.action);
         if (result?.error) setAlgError(result.error);
       })
-      .catch((err: unknown) => console.error("playground: puzzle model failed to load", err));
+      .catch((err: unknown) => logError(err, "playground: puzzle model failed to load"));
     return () => {
       cancelled = true;
     };
@@ -182,7 +183,7 @@ export function PlaygroundScreen({
       // so inspection doesn't tick away while it plays.
       setPractice(practiceOn && !animate ? armPractice(alg, prefs.inspection, performance.now()) : IDLE);
     } catch (err) {
-      console.error("playground: scramble failed", err);
+      logError(err, "playground: scramble failed");
     } finally {
       setGenerating(false);
     }

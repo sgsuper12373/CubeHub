@@ -23,6 +23,7 @@ import { parseAlgWith } from "@/lib/playground/alg-input";
 import { loadKPuzzle } from "@/lib/playground/solved";
 import { cn } from "@/lib/utils";
 import { toast } from "@/stores/toast-store";
+import { logError } from "@/lib/errors/log-error";
 
 const EMPTY: PostInput = { kind: "text", body: "", alg: "", puzzle: "333", setup: "", videoUrl: "" };
 
@@ -84,7 +85,7 @@ export function PostComposer({
       bad = await checkMoves(input);
     } catch (err) {
       // cubing failed to load: let the server's pattern check decide.
-      console.error("alg check failed", err);
+      logError(err, "clubs: alg check failed");
     } finally {
       setChecking(false);
     }

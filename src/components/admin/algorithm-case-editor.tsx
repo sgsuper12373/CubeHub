@@ -33,6 +33,7 @@ import {
   ArrowRight,
   Palette,
 } from "lucide-react";
+import { logError } from "@/lib/errors/log-error";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -286,7 +287,7 @@ export function AlgorithmCaseEditor({
           type: "error",
           text: "Failed to save case. Check the console for details.",
         });
-        console.error(e);
+        logError(e, "admin: saving a case failed");
       }
     });
   };
