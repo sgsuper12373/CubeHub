@@ -24,14 +24,14 @@ export type CardId = (typeof CARD_IDS)[number];
 export type Visitor = "guest-new" | "guest-returning" | "member-new" | "member";
 
 /** Signed in with fewer solves than this: still "new" (the welcome card's setup steps). */
-export const NEW_MEMBER_SOLVES = 20;
+const NEW_MEMBER_SOLVES = 20;
 
 export function detectVisitor(input: { signedIn: boolean; solveCount: number }): Visitor {
   if (!input.signedIn) return input.solveCount > 0 ? "guest-returning" : "guest-new";
   return input.solveCount < NEW_MEMBER_SOLVES ? "member-new" : "member";
 }
 
-export type CardMeta = {
+type CardMeta = {
   id: CardId;
   title: string;
   /** The right rail from xl; joins the end of the main column below xl. */
@@ -64,7 +64,7 @@ export const CARDS: Record<CardId, CardMeta> = {
  * with the welcome card instead and can switch the daily on. Streak and goal
  * is off by default and can be switched on.
  */
-export const DEFAULT_CARDS: Record<Visitor, readonly CardId[]> = {
+const DEFAULT_CARDS: Record<Visitor, readonly CardId[]> = {
   "guest-new": ["welcome", "learning", "playground", "tip", "whatsnew"],
   "guest-returning": ["daily", "stats", "streak", "learning", "tip", "whatsnew"],
   "member-new": ["welcome", "learning", "drill", "tip", "friends", "clubs", "whatsnew"],
@@ -86,7 +86,7 @@ export function availableCards(visitor: Visitor): CardId[] {
  */
 export type HomeLayout = { hidden: string[]; shown: string[]; order?: string[] };
 
-export const EMPTY_LAYOUT: HomeLayout = { hidden: [], shown: [] };
+const EMPTY_LAYOUT: HomeLayout = { hidden: [], shown: [] };
 
 function isCardId(v: unknown): v is CardId {
   return typeof v === "string" && (CARD_IDS as readonly string[]).includes(v);
@@ -213,7 +213,7 @@ export function moveCard(
 
 // ── Greeting and quick start ──
 
-export function partOfDay(date: Date): "morning" | "afternoon" | "evening" {
+function partOfDay(date: Date): "morning" | "afternoon" | "evening" {
   const h = date.getHours();
   if (h >= 5 && h < 12) return "morning";
   if (h >= 12 && h < 17) return "afternoon";

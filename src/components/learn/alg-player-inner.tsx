@@ -21,7 +21,7 @@ function mapPuzzleId(puzzle: string): PuzzleID {
   }
 }
 
-export function mirrorAlg(alg: string): string {
+function mirrorAlg(alg: string): string {
   const map: Record<string, string> = {
     R: "L'", "R'": "L", R2: "L2", "R2'": "L2",
     L: "R'", "L'": "R", L2: "R2", "L2'": "R2",

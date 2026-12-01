@@ -1,6 +1,6 @@
 # Landing plan: `cuberhub.me`
 
-> **Status:** steps 1–9, 11 and 12 done (Nov 24–25, 2026); step 10 (Meet Cubby) waits on the art · Sumit Garad
+> **Status:** steps 1–9, 11 and 12 done (Nov 24–25, 2026); step 10 (Meet Cubby) waits on the art (`docs/founder-checklist.md` → E) · Sumit Garad
 > **For:** Claude Code. Read `AGENTS.md`, `docs/architecture.md` (the two timer rules and the
 > `(marketing)` static-rendering notes) and `docs/brand.md` first.
 > **Related:** `docs/app-shell-plan.md` (hosts, cookies), `docs/home-plan.md`,

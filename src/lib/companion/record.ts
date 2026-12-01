@@ -15,7 +15,7 @@ export interface CompanionRecord {
   about?: CuberAbout | null;
 }
 
-export const LOCAL_KEY = "cubehub.companion.v1";
+const LOCAL_KEY = "cubehub.companion.v1";
 
 export function parseRecord(raw: unknown): CompanionRecord {
   const v = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};

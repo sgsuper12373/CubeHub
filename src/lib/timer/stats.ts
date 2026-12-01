@@ -298,7 +298,7 @@ export function slowOutlierCeiling(solves: SolveTimes[]): number | null {
   return times[times.length - 1] > fence ? fence : null;
 }
 
-export interface HistogramBucket {
+interface HistogramBucket {
   /** Inclusive lower edge, in ms. */
   fromMs: number;
   /** Exclusive upper edge, in ms. */

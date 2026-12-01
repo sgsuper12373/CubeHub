@@ -13,7 +13,7 @@ import type { Penalty } from "./types";
  * Returns the raw time in ms and the penalty, or an error message for the UI.
  */
 
-export type ParsedTime =
+type ParsedTime =
   | { ok: true; timeMs: number; penalty: Penalty }
   | { ok: false; error: string };
 

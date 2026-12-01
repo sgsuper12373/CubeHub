@@ -13,7 +13,7 @@ export type SidebarPrefs = Partial<Record<SidebarGroup, SidebarState>>;
  * lg, Expanded from lg, done in CSS so the server can render it without
  * knowing the width and the first paint is already right.
  */
-export type SidebarMode = SidebarState | "auto";
+type SidebarMode = SidebarState | "auto";
 
 export const SIDEBAR_COOKIE = "cubehub-sidebar";
 export const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -29,7 +29,7 @@ export function sidebarGroupFor(pathname: string): SidebarGroup {
   return "browse";
 }
 
-export const SIDEBAR_DEFAULTS: Record<SidebarGroup, SidebarMode> = {
+const SIDEBAR_DEFAULTS: Record<SidebarGroup, SidebarMode> = {
   timer: "rail",
   practice: "rail",
   browse: "auto",

@@ -1,6 +1,6 @@
 # App shell plan: domain split and sidebar
 
-> **Status:** steps 1–8, 10 and 11 done (Nov 24–25, 2026); step 9 (go-live) is the founder's · Sumit Garad
+> **Status:** steps 1–8, 10 and 11 done (Nov 24–25, 2026); step 9 (go-live) is the founder's (`docs/founder-checklist.md` → A4) · Sumit Garad
 > **For:** Claude Code. Read `AGENTS.md` and `docs/architecture.md` first. This is Next.js 16: check
 > `node_modules/next/dist/docs/` before writing proxy, routing or metadata code.
 > **Related:** `docs/home-plan.md` (the `/home` page this shell hosts), `docs/landing-plan.md`

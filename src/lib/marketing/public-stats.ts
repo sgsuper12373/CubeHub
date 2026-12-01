@@ -9,7 +9,7 @@ import { createPublicClient } from "@/lib/supabase/public";
  * aggregate counts only; the club count is a plain read (anon can read
  * `clubs`). Nothing here is ever a placeholder.
  */
-export type PublicStats = {
+type PublicStats = {
   solves: number | null;
   cubers: number | null;
   casesDrilled: number | null;

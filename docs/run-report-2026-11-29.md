@@ -1,5 +1,8 @@
 # Run report: the 2026-11-29 batch
 
+> **Update 2026-12-01:** the machine clock is fixed, so the signed-in e2e tests can be re-run. What
+> is left to do is in `docs/founder-checklist.md` (dashboards, migrations, deploy) and `docs/todo.md`.
+
 Unattended run from `docs/batch-plan-2026-11-29.md`, in the order you gave: **W12, W3, W1, W6, W4,
 W2, W5**. Six workstreams were built; W2 (themed sticker colours) stopped after its investigation,
 as the plan said it should if cubing.js couldn't do it cleanly. Nothing was merged or deployed, no

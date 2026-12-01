@@ -7,7 +7,7 @@ export interface Rect {
   height: number;
 }
 
-export interface Placement {
+interface Placement {
   x: number;
   y: number;
   /**

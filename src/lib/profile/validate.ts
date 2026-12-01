@@ -12,19 +12,19 @@ export const DISPLAY_NAME_MAX = 60;
 export const BIO_MAX = 500;
 
 /** Paths under /profile that a username would otherwise shadow. */
-export const RESERVED_USERNAMES: ReadonlySet<string> = new Set(["edit", "settings", "me", "new"]);
+const RESERVED_USERNAMES: ReadonlySet<string> = new Set(["edit", "settings", "me", "new"]);
 
 export function isReservedUsername(username: string): boolean {
   return RESERVED_USERNAMES.has(username.toLowerCase());
 }
 
 /** WCA IDs look like 2019SING01: year, four letters, two digits. */
-export const WCA_ID_PATTERN = /^\d{4}[A-Z]{4}\d{2}$/;
+const WCA_ID_PATTERN = /^\d{4}[A-Z]{4}\d{2}$/;
 
 /** The form's example ID: never a real cuber's, so never saved. */
-export const WCA_ID_EXAMPLE = "2019SING01";
+const WCA_ID_EXAMPLE = "2019SING01";
 
-export const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,24}$/;
+const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,24}$/;
 
 // ISO 3166-1 alpha-2. Names come from Intl.DisplayNames, so this is just codes.
 const COUNTRY_CODES = (
@@ -40,7 +40,7 @@ const COUNTRY_CODES = (
 
 const COUNTRY_SET: ReadonlySet<string> = new Set(COUNTRY_CODES);
 
-export function isCountryCode(code: string): boolean {
+function isCountryCode(code: string): boolean {
   return COUNTRY_SET.has(code);
 }
 
@@ -79,7 +79,7 @@ export type ProfileInput = {
   learningNow: string;
 };
 
-export type ProfileUpdate = {
+type ProfileUpdate = {
   username?: string;
   display_name: string | null;
   bio: string | null;

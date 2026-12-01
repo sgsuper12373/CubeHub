@@ -5,7 +5,7 @@ import { loadAlg } from "@/lib/cubing/runtime";
 /** Long enough for a Megaminx scramble (~70 moves, about 300 characters). */
 export const MAX_SCRAMBLE_LENGTH = 500;
 
-export type ScrambleCheck = { ok: true; scramble: string } | { ok: false; error: string };
+type ScrambleCheck = { ok: true; scramble: string } | { ok: false; error: string };
 
 /**
  * Tidy a pasted scramble: trim, collapse runs of spaces, keep line breaks

@@ -25,7 +25,7 @@ export type ProgressInputs = {
   bests: Record<string, number>;
 };
 
-export type NextAchievement = {
+type NextAchievement = {
   slug: string;
   title: string;
   description: string;
@@ -40,7 +40,7 @@ const str = (v: unknown) => (typeof v === "string" ? v : null);
 const plural = (n: number, word: string) => `${n.toLocaleString("en-IN")} ${word}${n === 1 ? "" : "s"}`;
 
 /** Progress towards one badge, or null when it can't be measured from these inputs. */
-export function badgeProgress(b: BadgeForProgress, x: ProgressInputs): { progress: number; detail: string } | null {
+function badgeProgress(b: BadgeForProgress, x: ProgressInputs): { progress: number; detail: string } | null {
   const v = b.condition.value;
   switch (b.condition.type) {
     case "solve_count": {

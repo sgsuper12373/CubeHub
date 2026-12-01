@@ -9,7 +9,7 @@ import { DEFAULT_BINDINGS, sanitizeBindings, type KeyBindings } from "./keymap";
  * Every read and write tolerates a missing or blocked store (private windows,
  * cleared site data) by falling back to the defaults.
  */
-export interface PlaygroundPrefs {
+interface PlaygroundPrefs {
   /** Key chord → move. Starts as notation keys; the user can rebind any of it. */
   keyBindings: KeyBindings;
   /** cubing's `tempoScale`: how fast a turn animates. */
@@ -63,7 +63,7 @@ export function sanitizePrefs(raw: unknown): PlaygroundPrefs {
   };
 }
 
-export function loadPrefs(): PlaygroundPrefs {
+function loadPrefs(): PlaygroundPrefs {
   try {
     const raw = localStorage.getItem(KEY);
     return sanitizePrefs(raw ? JSON.parse(raw) : null);
@@ -72,7 +72,7 @@ export function loadPrefs(): PlaygroundPrefs {
   }
 }
 
-export function savePrefs(prefs: PlaygroundPrefs): void {
+function savePrefs(prefs: PlaygroundPrefs): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(prefs));
   } catch {

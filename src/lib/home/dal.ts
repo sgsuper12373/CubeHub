@@ -15,7 +15,7 @@ import { summariseDrillQueue, type DrillQueue } from "./drill-queue";
  * data share one query per render.
  */
 
-export type HomeSummary = { solveCount: number; learning: LearningProgress[] };
+type HomeSummary = { solveCount: number; learning: LearningProgress[] };
 
 /** Total solves and per-series learning progress, from the cuber's own profile stats. */
 export const getHomeSummary = cache(async (username: string): Promise<HomeSummary> => {

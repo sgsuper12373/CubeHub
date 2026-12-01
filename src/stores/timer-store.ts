@@ -29,7 +29,7 @@ export function inspectionDurationMs(mode: InspectionMode): number | null {
  * current (so "previous" can bring it back). `custom` marks a scramble the
  * user pasted in, saved with `scramble_type = 'custom'`.
  */
-export interface ScrambleSlots {
+interface ScrambleSlots {
   alg: string | null;
   next: string | null;
   generating: boolean;

@@ -3,7 +3,6 @@ import { paper } from "./paper";
 import { slate } from "./slate";
 
 export { base } from "./base";
-export type { ThemeDefinition, TokenName, Tokens } from "./types";
 
 /** Every user-selectable theme. The first entry is the default. */
 export const THEMES = [slate, paper] as const;

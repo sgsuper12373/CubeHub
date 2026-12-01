@@ -1,6 +1,7 @@
 # Companion plan: Cubby v1
 
-> **Status:** steps 1–9 done on `feat/cubby`, step 10 on `feat/bld-mode` (2026-11-26, neither merged) · Sumit Garad
+> **Status:** steps 1–9 done on `feat/cubby`, step 10 on `feat/bld-mode` (2026-11-26); both merged into `main` 2026-11-26. Cubby round 2 is on
+> `feat/cubby-2` (`docs/run-report-2026-11-29.md`). Open: the final art (`docs/founder-checklist.md` → E) · Sumit Garad
 > **For:** Claude Code. Read `AGENTS.md`, `docs/architecture.md` (timer rules) and the spec,
 > `docs/cubby-cubing-companion.md` (repo copy of the Claude Doc), first.
 > **Related:** `docs/app-shell-plan.md` (the sidebar slot), `docs/home-plan.md` (Cubby's tip card),

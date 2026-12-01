@@ -5,7 +5,10 @@ boxes (`[x]`) or writing on the `Answer:` lines. Anything you leave blank gets t
 **(default)** option. Then tell Claude "answers are in". Claude reads this file, follows **Part 2**
 for the workstreams you picked, and writes `docs/run-report-<date>.md` at the end.
 
-> **Status (2026-11-29):** pre-filled with recommended answers, aimed at the **1 Jan 2027 beta**.
+> **Status (2026-12-01): done.** The run finished 2026-11-29; the outcome is in
+> `docs/run-report-2026-11-29.md` and what is left for the founder is in `docs/founder-checklist.md`.
+>
+> **Original status (2026-11-29):** pre-filled with recommended answers, aimed at the **1 Jan 2027 beta**.
 > The batch covers what the beta needs. The large features (W7–W11) have answers recorded but are
 > **not ticked**, so they wait for a run after the beta. Items marked **⚠ NEEDS YOU** can only be
 > answered by Sumit. If they stay blank, Claude follows the fallback written next to them.

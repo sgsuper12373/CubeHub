@@ -1,5 +1,7 @@
 # Timer page: final feature round (branch `timer-page`)
 
+> **Status: done** (complete 2026-10-11). What shipped is in `docs/timer.md`.
+
 ## Context
 The founder wants to close the timer page to further changes unless users ask for them.
 From the brainstorm, 7 features were chosen for this round. Items 8–10 are deferred:

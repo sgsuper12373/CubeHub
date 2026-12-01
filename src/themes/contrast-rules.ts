@@ -6,7 +6,7 @@
  */
 import type { TokenName } from "./types";
 
-export interface ContrastRule {
+interface ContrastRule {
   /** Why the rule exists, shown in the test name. */
   label: string;
   min: number;

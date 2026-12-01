@@ -5,6 +5,40 @@ Newest entries at the top.
 
 ---
 
+## 2026-12-01 — Dead code removed; stale docs refreshed (branch `chore/dead-code`)
+
+Request: while the founder does the dashboard work, find dead code and stale docs and remove the
+dead code.
+
+### Changed
+
+- Scanned with `npx knip@5` (no install, no config), checking each hit by hand.
+- Deleted unused code: `resetMemoColumnProbe` (`src/lib/timer/memo-column.ts`), `shouldAutoStart`
+  (`src/lib/companion/tours.ts`), `TOP_LAYER_BAND` and `lerp` (`src/components/cubby/art/geometry.ts`),
+  `siteUrl` (`src/lib/site-url.ts`), and the unused type re-export in `src/themes/index.ts`.
+- Dropped `export` from ~90 values and types nothing imports (they're still used inside their own
+  files), across 70 files in `src/lib`, `src/components`, `src/stores` and `src/content`.
+- Deleted `supabase_saniticheck.txt` (stray CLI output), `docs/run-report-2026-11-26.md`
+  (superseded, unreferenced) and `docs/images/playground-swipe/` (unreferenced).
+- Status lines updated in `batch-plan-2026-11-29.md`, `timer-plan.md`, `companion-plan.md`,
+  `landing-plan.md`, `app-shell-plan.md` and `run-report-2026-11-29.md`.
+
+### Kept on purpose
+
+- knip's "unused files" are entry points: `public/sw.js`, `tests/e2e/auth.setup.ts`, `scripts/*.mjs`,
+  `src/scripts/*` (Learn seed generator).
+- shadcn primitives in `src/components/ui/*` keep their full API; seed-data types untouched.
+- Plan docs stay: code comments cite them as design records.
+- The pre-existing `_alg` lint warning in `algorithm-case-editor.tsx`.
+
+### Verification
+
+- `npm run validate` (tsc, eslint, 875 tests) and `check:colors` pass; `npm run build` passes.
+- A second knip pass shows only the entry points and the ui/seed exclusions.
+- No links left to the deleted files.
+
+---
+
 ## 2026-12-01 — Founder checklist rewritten in doing order; stale docs refreshed
 
 Request: put the remaining founder to-dos in the repo, ordered external dashboards first, with

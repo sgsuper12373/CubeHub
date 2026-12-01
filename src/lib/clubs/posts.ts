@@ -9,12 +9,12 @@ export const TEXT_MAX = 1000;
 export const CAPTION_MAX = 500;
 export const ALG_MAX = 200;
 export const SETUP_MAX = 200;
-export const VIDEO_URL_MAX = 300;
+const VIDEO_URL_MAX = 300;
 /** The author can edit for this long after posting. */
 export const EDIT_WINDOW_MS = 15 * 60 * 1000;
 
 export type PostKind = "text" | "alg" | "video";
-export type AlgPuzzle = "333" | "222";
+type AlgPuzzle = "333" | "222";
 
 export const POST_KINDS: { id: PostKind; label: string }[] = [
   { id: "text", label: "Text" },
@@ -40,7 +40,7 @@ export interface PostInput {
 export type PostField = "body" | "alg" | "puzzle" | "setup" | "videoUrl";
 
 /** The row to write: unused fields are null, as the table's checks require. */
-export interface PostValues {
+interface PostValues {
   kind: PostKind;
   body: string | null;
   alg: string | null;
@@ -49,10 +49,10 @@ export interface PostValues {
   video_url: string | null;
 }
 
-export type PostValidation = { ok: true; value: PostValues } | { ok: false; field: PostField; error: string };
+type PostValidation = { ok: true; value: PostValues } | { ok: false; field: PostField; error: string };
 
 /** Collapses runs of spaces in notation; keeps the moves as typed. */
-export function tidyAlg(alg: string): string {
+function tidyAlg(alg: string): string {
   return alg.trim().replace(/\s+/g, " ");
 }
 
@@ -101,7 +101,7 @@ export function validatePostInput(input: PostInput): PostValidation {
   return { ok: true, value: { kind: "video", body: body || null, alg: null, puzzle: null, setup: null, video_url: url } };
 }
 
-export type VideoLink = { site: "youtube"; id: string; url: string } | { site: "instagram"; url: string };
+type VideoLink = { site: "youtube"; id: string; url: string } | { site: "instagram"; url: string };
 
 /** What a stored video link points at. Null for anything unexpected. */
 export function parseVideoUrl(raw: string): VideoLink | null {

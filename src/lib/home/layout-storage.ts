@@ -5,7 +5,7 @@ import { parseHomeLayout, type HomeLayout } from "./cards";
  * account): the `cubehub.home.v1` localStorage key, read through
  * useSyncExternalStore.
  */
-export const HOME_LAYOUT_KEY = "cubehub.home.v1";
+const HOME_LAYOUT_KEY = "cubehub.home.v1";
 
 const listeners = new Set<() => void>();
 

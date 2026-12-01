@@ -6,7 +6,7 @@
 import { luminancePercentiles } from "./scrim";
 import type { StoredBackground } from "./storage";
 
-export const MAX_INPUT_BYTES = 25 * 1024 * 1024;
+const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 const MAX_EDGE = 1920;
 const SAMPLE_EDGE = 64;
 

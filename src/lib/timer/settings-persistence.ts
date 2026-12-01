@@ -98,7 +98,7 @@ export function saveClientSettings(partial: Partial<ClientOnlySettings>): void {
  * Persist DB-backed settings via server action. Only called for authed users.
  * Maps the client-side TimerSettings fields to the DB column names.
  */
-export async function saveServerSettings(
+async function saveServerSettings(
   partial: Partial<
     Pick<
       TimerSettings,

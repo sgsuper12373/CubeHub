@@ -58,7 +58,7 @@ export async function getPublishedLearnIndex(): Promise<LearnIndex> {
   }
 }
 
-export type PublicCase = {
+type PublicCase = {
   name: string;
   case_number: number;
   description: string | null;

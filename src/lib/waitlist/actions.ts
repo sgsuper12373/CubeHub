@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 
 import { clientIp, createRateLimiter, normaliseEmail, normaliseSource } from "./validate";
 
-export type WaitlistFailure = "invalid" | "rate-limited" | "error";
+type WaitlistFailure = "invalid" | "rate-limited" | "error";
 export type WaitlistResult = { ok: true; message: string } | { ok: false; reason: WaitlistFailure; error: string };
 /** The form's state: nothing submitted yet, or the last result. */
 export type WaitlistFormState = WaitlistResult | null;
@@ -22,7 +22,7 @@ const allow = createRateLimiter(5, 10 * 60_000);
  * A duplicate says the same as a new sign-up ("You're on the list"), so the
  * form never reveals whether an address was already there.
  */
-export async function joinWaitlist(input: { email: unknown; source?: unknown }): Promise<WaitlistResult> {
+async function joinWaitlist(input: { email: unknown; source?: unknown }): Promise<WaitlistResult> {
   const email = normaliseEmail(input.email);
   if (!email) return { ok: false, reason: "invalid", error: "Enter a valid email address." };
 

@@ -46,7 +46,7 @@ export interface DirectorContext {
 export type Decision = { show: false; reason: string } | { show: true; bubble: boolean };
 
 export const GREETING_COOLDOWN_MS = 10 * 60_000;
-export const BUBBLES_PER_PAGE = 1;
+const BUBBLES_PER_PAGE = 1;
 
 /** The timer owns the screen from the first hold until the solve stops, and through inspection. */
 export function isQuietPhase(phase: TimerPhaseLike, inInspection: boolean): boolean {
@@ -129,7 +129,7 @@ export function parseSession(raw: unknown): SessionMemory {
 // ── The 60-minute stretch reminder ──────────────────────────────────────────
 
 /** A gap longer than this ends a stretch of continuous solving. */
-export const SOLVING_GAP_MS = 10 * 60_000;
+const SOLVING_GAP_MS = 10 * 60_000;
 export const STRETCH_AFTER_MS = 60 * 60_000;
 
 export interface SolvingStretch {

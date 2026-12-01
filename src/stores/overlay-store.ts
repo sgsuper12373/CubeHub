@@ -15,7 +15,7 @@ interface OverlayStore {
   pop(): void;
 }
 
-export const useOverlayStore = create<OverlayStore>()((set) => ({
+const useOverlayStore = create<OverlayStore>()((set) => ({
   openCount: 0,
   push: () => set((s) => ({ openCount: s.openCount + 1 })),
   pop: () => set((s) => ({ openCount: Math.max(0, s.openCount - 1) })),

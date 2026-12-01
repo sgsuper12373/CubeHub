@@ -11,12 +11,12 @@ import type { StatsByAlgorithm, VariantStats } from "./types";
  * someone to relearn an algorithm on noise costs them weeks.
  */
 export const MIN_SUCCESSES = 10;
-export const SWITCH_RATIO = 0.95;
-export const MIN_GAIN_MS = 100;
+const SWITCH_RATIO = 0.95;
+const MIN_GAIN_MS = 100;
 /** Once the current variant is well measured, suggest measuring an untried one. */
 export const TRY_AFTER_SUCCESSES = 20;
 
-export type Recommendation =
+type Recommendation =
   | { kind: "switch"; current: VariantStats; better: VariantStats; gainMs: number }
   | { kind: "try"; current: VariantStats; alternativeId: string };
 

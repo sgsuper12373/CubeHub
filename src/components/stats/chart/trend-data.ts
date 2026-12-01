@@ -55,7 +55,7 @@ export function buildTrendPoints(counted: SolveMetric[], flagged: SolveMetric[])
   return points.map((p, idx) => ({ ...p, idx }));
 }
 
-export type PbMark = { id: string; category: "single" | "ao5" | "ao12"; ms: number };
+type PbMark = { id: string; category: "single" | "ao5" | "ao12"; ms: number };
 
 /** Stars for the all-time PBs whose solve is on the chart. */
 export function pbMarks(points: TrendPoint[], bests: PersonalBest[]): PbMark[] {

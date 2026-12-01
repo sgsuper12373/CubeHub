@@ -95,7 +95,7 @@ export async function fetchMine(day: string, userId: string): Promise<{ row: Dai
   }
 }
 
-export type PostResult = { ok: true; recorded: boolean } | { ok: false; error: string };
+type PostResult = { ok: true; recorded: boolean } | { ok: false; error: string };
 
 /** Posts the signed-in cuber's attempt. `recorded: false` means they'd already posted that day. */
 export async function postDailyResult(day: string, timeMs: number, penalty: Penalty): Promise<PostResult> {

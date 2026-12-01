@@ -23,7 +23,7 @@ const ScrambleMatrix = dynamic(
  * two candidates, for A/B tests later: "Time it. Learn it. Drill it. Share
  * it." and "Your whole cubing practice, in one tab."
  */
-export const HERO_HEADLINE = "Every part of cubing. One hub.";
+const HERO_HEADLINE = "Every part of cubing. One hub.";
 
 const TRUST = [
   { icon: ShieldCheck, label: "WCA random-state scrambles" },

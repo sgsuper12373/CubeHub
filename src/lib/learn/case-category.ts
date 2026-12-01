@@ -14,7 +14,7 @@ export function caseCategory(description: string | null | undefined): string | n
   return description.slice(0, i).trim() || null;
 }
 
-export type CaseCategoryCount = { name: string; count: number };
+type CaseCategoryCount = { name: string; count: number };
 
 /**
  * The categories of a set of cases, in the order they first appear (cases come
