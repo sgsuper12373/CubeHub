@@ -7,8 +7,8 @@ yours (Vercel, Supabase, decisions) stay in `founder-checklist.md`.
 **Where to check.** Everything here is on branches, not on the live site yet
 (`docs/run-report-2026-11-29.md` → Branches). Check a branch locally with
 `git switch <branch> && npm run dev`. Signed-in checks need the migrations from
-`founder-checklist.md` sections 8–11 applied first. Before any signed-in check, fix this
-machine's clock (it's about 5h20m fast, so Supabase sessions expire immediately).
+`founder-checklist.md` → B applied first. (The machine clock that broke signed-in sessions
+was fixed by 2026-12-01.)
 
 ---
 
@@ -105,8 +105,6 @@ Use a private window, so every tour starts fresh.
 
 ## Known and not a bug
 
-- **Signed-in e2e tests fail on this machine** while its clock is 5h20m fast: Supabase sessions look
-  expired. Not a code problem; fix the clock.
 - **The e2e clubs posting test** now *skips* (instead of failing) when the test account hits the
   live limit of 10 posts a day. It resets daily.
 - **"The destination stream closed early"** in server logs: a page closed mid-load. Harmless.

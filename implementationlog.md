@@ -5,6 +5,33 @@ Newest entries at the top.
 
 ---
 
+## 2026-12-01 — Founder checklist rewritten in doing order; stale docs refreshed
+
+Request: put the remaining founder to-dos in the repo, ordered external dashboards first, with
+open items above done ones in each section, then tidy the stale docs.
+
+### Changed
+
+- `docs/founder-checklist.md`: rewritten as A (Supabase, Sentry, Vercel, second host) → B (ship:
+  migrations, seed, merge, checks) → C (hand checks) → D (content, clean-up) → E (decisions) →
+  F (recurring). Open items first, done items last in each section. Folded the old run sections
+  8–12 into these; dropped items that were settled (theme across devices, Sentry yes/no, the
+  2027-01-23 scramble deadline now covered by the seed and cron).
+- `docs/todo.md`: the clock item is now "re-run the signed-in e2e specs" (clock fixed).
+- `docs/verification-checklist.md`: points at checklist → B, clock warnings removed.
+- `docs/roadmap.md`: row 11l and the Beta paragraph reflect that nothing from 2026-11-29 is
+  deployed or applied yet.
+- `docs/access-control.md`, `docs/design-tokens.md`, `docs/Test_automation.md`: section names
+  updated to the new checklist headings.
+
+### Verification
+
+- Live state checked read-only: `supabase migration list` shows `20261129000000`–`000400`
+  unapplied; `integration/2026-11-29` is 38 commits ahead of `origin/main`; the machine clock
+  matches a server `Date` header. Docs only, no code changed.
+
+---
+
 ## 2026-11-29 — W2 themed sticker colours: investigated, stopped (branch `feat/sticker-theme`)
 
 **Request:** Unattended run, `docs/batch-plan-2026-11-29.md` → W2.

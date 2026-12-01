@@ -221,7 +221,7 @@ Only three existing token names change; everything else is additive.
   footer and the phone More sheet (`components/layout/theme-picker.tsx`), plus Settings for
   members. The dev theme switcher and `NEXT_PUBLIC_THEME_SWITCHER` are gone. "System" already
   followed the OS mid-session (`SystemThemeSync`). Saving the choice to the account is open
-  (`founder-checklist.md` → Decisions).
+  (`founder-checklist.md` → E. Decisions waiting on you).
 
 ## Review decisions (1 Oct 2026)
 

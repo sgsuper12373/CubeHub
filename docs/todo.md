@@ -2,7 +2,7 @@
 
 Work Claude can pick up without the founder, and improvement ideas. Anything that needs the
 founder (dashboards, accounts, decisions, hand checks) is in `founder-checklist.md`. What was
-built, and when, is in `implementationlog.md`. Rewritten 2026-11-25, checked 2026-11-29; the earlier version, with
+built, and when, is in `implementationlog.md`. Rewritten 2026-11-25, checked 2026-12-01; the earlier version, with
 its completed history, is in git.
 
 ---
@@ -32,9 +32,9 @@ Ordered by value for effort.
 
 ## Found during the 2026-11-29 run
 
-1. **The machine's clock is about 5h20m fast** (local 01:04 UTC vs Supabase 19:45 UTC on
-   2026-11-28). Fresh Supabase sessions look expired locally, so every signed-in e2e test fails
-   on this machine. Fix the system clock (NTP), then re-run the signed-in specs.
+1. **Re-run the signed-in e2e specs.** The machine clock that made every signed-in test fail
+   is fixed (checked 2026-12-01); the Friends tab, theme sync and non-admin gate tests have
+   never passed here yet.
 2. **Four SQL tests don't pass on `main` alone either** (checked on a fresh local Postgres):
    `misstop_test` (1 FAIL: "the old floor is gone"), `solve_sanity_test` (misfire and average
    checks), and `drill_lab_test` / `pb_lifecycle_test` print no PASS lines. They predate this run;

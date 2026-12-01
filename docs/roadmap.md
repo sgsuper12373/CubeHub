@@ -36,7 +36,7 @@ shop. This is the order things were actually built, and what comes next:
 | 11i | Waitlist "Notify me" form, `public_stats()`, press lockups, playground test flake, **daily scramble** (card, daily timer, leaderboard) | ✅ On `main`; migrations applied and daily scrambles loaded | Nov 25 |
 | 11j | **Cubby** companion v1 (tours, greetings, settings; behind `NEXT_PUBLIC_SHOW_CUBBY`, off in production) | ✅ On `main`; `companion` migration applied | Nov 26 |
 | 11k | **3x3 BLD** event with an optional memo split | ✅ Live; `bld_memo` migration applied | Nov 26 |
-| 11l | Run 2026-11-29 (`docs/run-report-2026-11-29.md`): daily Friends tab, share image and scramble cron; feedback button, Sentry hook and admin report queue; theme on the account; FK indexes; Cubby round 2 (inspection coach, first-visit questions, three tours) | ✅ On branches; migrations are files only | Nov 29 |
+| 11l | Run 2026-11-29 (`docs/run-report-2026-11-29.md`): daily Friends tab, share image and scramble cron; feedback button, Sentry hook and admin report queue; theme on the account; FK indexes; Cubby round 2 (inspection coach, first-visit questions, three tours) | ✅ On `integration/2026-11-29`, not deployed; migrations not applied yet (`founder-checklist.md` → B) | Nov 29 |
 | 12 | **Beta with 10–15 real users** (target 1 Jan 2027) | Planned | |
 | 13 | Decide access tiers, using what the beta shows | After the beta | |
 | 14 | Phase 4 — Shop | Planned | |
@@ -244,8 +244,9 @@ In rough order of value; each builds on follows.
 ## Beta
 
 Social v1 and Clubs are live (2026-10-19). What's left before inviting 10–15 real users is in
-`founder-checklist.md`: custom SMTP first (Supabase's built-in email can't handle a group signing
-up), then the by-hand checks. Their use decides the open product questions
+`founder-checklist.md`, in order: Supabase email templates and custom SMTP (the built-in email
+can't handle a group signing up), Sentry and the Vercel variables, then applying the migrations
+and deploying `integration/2026-11-29`, then the by-hand checks. Their use decides the open product questions
 that are deliberately on hold until then: which content is free vs premium (access tiers),
 and the domain.
 
