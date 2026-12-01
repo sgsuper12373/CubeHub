@@ -5,6 +5,23 @@ Newest entries at the top.
 
 ---
 
+## 2026-12-01 — Roadmap and to-do refreshed (branch `docs/roadmap-refresh`)
+
+Request: batch item 4, bring the stale parts of `roadmap.md` up to date.
+
+### Changed
+
+- `docs/roadmap.md`: "Where we are" dated 2026-12-01; app shell and the 2026-11-29 run marked
+  live; a row for today's work. "Social, later": daily scramble, share cards and the admin report
+  queue struck through as shipped. The Beta paragraph lists what's actually left (checklist C–E).
+  "Carried-over technical work → Deploy" names `cuberhub.me` / `app.cuberhub.me` instead of the
+  old `vercel.app` URL.
+- `docs/todo.md`: the SQL-test and `logError` items point at their branches; daily and index
+  items say live.
+
+### Verification
+
+- Docs only. `grep` for `pre-cube-hub` outside history docs: only the historical mention left.
 ## 2026-12-01 — Client errors reach Sentry (branch `feat/log-errors`)
 
 Request: batch item 2, route `console.error` through `logError()` so testers' errors show up in

@@ -57,6 +57,9 @@ deployed, its migrations are applied and tested, and the e2e suite passes. Next:
 Live-database writes and pushes to `main` need your explicit yes. Apply the migrations before
 the deploy: the feedback and report-queue code needs their tables.
 
+- [ ] **Run 2026-12-01** (`docs/run-report-2026-12-01.md`): merge `integration/2026-12-01`, then
+      `npx supabase db push --remote` (drops the stray `misfire_limit_ms`), run
+      `supabase/tests/misstop_test.sql`, push `main`, `check:chunks`.
 - [x] Dead-code clean-up deployed 2026-12-01 (`b8f72c0`); `check:chunks` OK on both hosts again.
 - [x] Deployed 2026-12-01 (`main` at `2404e6a`). `check:chunks` OK on `cuberhub.me` and
       `app.cuberhub.me` (69 files, 5 pages each).
