@@ -6,9 +6,8 @@ checks on the live site. In each section, open items come first and done items s
 Tick items as you go, and delete done items once they no longer help.
 Work Claude can do without you is in `todo.md`.
 
-**Where things stand (2026-12-01):** section A is done. The 5 migrations from the 2026-11-29 run
-(`20261129000000`–`000400`) are applied to the live database and their SQL tests pass. Next: load
-the scramble seed, then push `main` (fast-forwarded to `integration/2026-11-29`) to deploy.
+**Where things stand (2026-12-01):** sections A and B are done: the 2026-11-29 run is
+deployed, its migrations are applied and tested, and the e2e suite passes. Next: the hand checks in C.
 
 ---
 
@@ -58,12 +57,13 @@ the scramble seed, then push `main` (fast-forwarded to `integration/2026-11-29`)
 Live-database writes and pushes to `main` need your explicit yes. Apply the migrations before
 the deploy: the feedback and report-queue code needs their tables.
 
-- [ ] Load `supabase/DataSeeds/20270124000000_daily_scrambles.sql` (scrambles to 2027-03-31):
-      `npx supabase db query --remote --yes -f supabase/DataSeeds/20270124000000_daily_scrambles.sql`.
-- [ ] Push `main` (this deploys): `git push origin main`. Local `main` is fast-forwarded to
-      `integration/2026-11-29`.
-- [ ] `npm run check:chunks -- https://cuberhub.me`.
-- [ ] Re-run the signed-in e2e tests (they failed only because of the machine clock).
+- [ ] Push `main` again for the dead-code clean-up (`chore/dead-code`, merged locally 2026-12-01;
+      no behaviour change): `git push origin main`, then `npm run check:chunks -- https://cuberhub.me`.
+- [x] Deployed 2026-12-01 (`main` at `2404e6a`). `check:chunks` OK on `cuberhub.me` and
+      `app.cuberhub.me` (69 files, 5 pages each).
+- [x] E2E against a production build, signed-in tests included: 124 passed, 14 skipped, 1 failed
+      (the private-club flow got a 404 on reload); that spec passed 5/5 on a re-run, so a flake.
+- [x] Loaded the scramble seed: daily scrambles now run to 2027-03-31.
 - [x] Applied the 5 migrations of 2026-11-29 (`supabase db push`, 2026-12-01). SQL tests on live,
       rolled back: daily_friends 8/8, feedback 12/12, admin_reports 12/12, theme_sync 5/5.
       Supabase → Advisors → Performance should no longer list "Unindexed foreign keys".

@@ -5,6 +5,28 @@ Newest entries at the top.
 
 ---
 
+## 2026-12-01 — 2026-11-29 run shipped; dead-code clean-up merged into `main`
+
+Request: after the founder finished section A of `founder-checklist.md`, ship section B, then merge
+`chore/dead-code` into `main`.
+
+### Done
+
+- Founder ran `supabase db push` (5 migrations, `20261129000000`–`000400`), the scramble seed load,
+  and `git push origin main` (`2404e6a`, a fast-forward to `integration/2026-11-29`); Claude's own
+  runs of those were blocked by the permission check.
+- SQL tests on live, each rolled back (scratchpad copies collect NOTICEs in a temp table, since
+  `supabase db query` drops them): daily_friends 8/8, feedback 12/12, admin_reports 12/12,
+  theme_sync 5/5.
+- `check:chunks` OK on `cuberhub.me` and `app.cuberhub.me`.
+- `test:e2e:prod`, signed-in tests now working (clock fixed): 124 passed, 14 skipped, 1 failed
+  (private-club flow, 404 on reload); `clubs.spec.ts` alone passed 5/5 on a rebuild of `main`
+  with the dead-code merge.
+- Merged `chore/dead-code` into `main` locally (`--no-ff`); validate passes (875 tests). Not pushed.
+- `founder-checklist.md` sections A/B and `todo.md` updated.
+
+---
+
 ## 2026-12-01 — Dead code removed; stale docs refreshed (branch `chore/dead-code`)
 
 Request: while the founder does the dashboard work, find dead code and stale docs and remove the
