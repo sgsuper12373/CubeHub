@@ -17,6 +17,7 @@ import { parseCsTimer, toSolves, type CsTimerParse } from "@/lib/timer/import-cs
 import type { SolveRepository } from "@/lib/timer/repo";
 import type { TimerPuzzle } from "@/lib/timer/types";
 import { toast } from "@/stores/toast-store";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * Export and import, kept out of the way: they're used rarely, so they live in
@@ -75,7 +76,7 @@ export function DataMenu({
         durationMs: 3000,
       });
     } catch (err) {
-      console.error("export failed", err);
+      logError(err, "stats: export failed");
       toast({
         kind: "error",
         message: "Export failed — please try again",
@@ -143,7 +144,7 @@ export function useImportFlow({
     try {
       setPreview(parseCsTimer(await file.text(), puzzle));
     } catch (err) {
-      console.error("import read failed", err);
+      logError(err, "stats: import read failed");
       toast({
         kind: "error",
         message: "Couldn't read that file",
@@ -171,7 +172,7 @@ export function useImportFlow({
       reset();
       onImported();
     } catch (err) {
-      console.error("import failed", err);
+      logError(err, "stats: import failed");
       toast({
         kind: "error",
         message: "Import failed — nothing was changed",

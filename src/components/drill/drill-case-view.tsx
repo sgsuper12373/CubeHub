@@ -9,6 +9,7 @@ import { CubeLoader } from "@/components/ui/cube-loader";
 import { loadTwisty } from "@/lib/cubing/runtime";
 import { drillPlayerConfig, physicalSetup, type Auf } from "@/lib/drill/case-state";
 import { cn } from "@/lib/utils";
+import { logError } from "@/lib/errors/log-error";
 
 function puzzleId(puzzle: string): PuzzleID {
   return puzzle === "222" ? "2x2x2" : "3x3x3";
@@ -67,7 +68,7 @@ export function DrillCaseView({
       containerRef.current.appendChild(player);
       playerRef.current = player;
       setReadyKey(configKey);
-    })().catch((err: unknown) => console.error("drill case view failed to load", err));
+    })().catch((err: unknown) => logError(err, "drill case view failed to load"));
 
     return () => {
       cancelled = true;

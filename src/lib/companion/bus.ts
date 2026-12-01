@@ -1,4 +1,5 @@
 import type { BldPhase } from "@/lib/companion/renderer";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * The companion's event bus (docs/cubby-cubing-companion.md → Build notes).
@@ -61,7 +62,7 @@ export function emitCompanion<K extends CompanionEventName>(name: K, payload: Co
       (l as Listener<K>)(payload);
     } catch (err) {
       // A companion bug must never break the code that emitted the event.
-      console.error("companion listener failed", name, err);
+      logError(err, "companion listener failed", { event: name });
     }
   }
 }

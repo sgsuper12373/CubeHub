@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/client";
 import { hasMemoColumn, memoField } from "./memo-column";
 import { flagMisstops } from "./misfire";
 import type { Session, Solve } from "./types";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * Local → cloud migration. Triggered on SIGNED_IN (from AuthListener) and
@@ -73,7 +74,7 @@ export async function syncLocalToCloud(userId: string): Promise<number> {
       .upsert(sessionRows, { onConflict: "id" });
 
     if (sessionError) {
-      console.error("sync: session upsert failed", sessionError);
+      logError(sessionError, "sync: session upsert failed");
       throw sessionError;
     }
   }
@@ -109,7 +110,7 @@ export async function syncLocalToCloud(userId: string): Promise<number> {
       .upsert(solveRows, { onConflict: "id", ignoreDuplicates: true });
 
     if (error) {
-      console.error(`sync: solve chunk ${i} failed`, error);
+      logError(error, "sync: solve chunk failed", { chunk: i });
       throw error;
     }
     synced += chunk.length;

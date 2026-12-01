@@ -22,6 +22,7 @@ import { useDrillStore, type PressOutcome } from "@/stores/drill-store";
 import { isOverlayOpen } from "@/stores/overlay-store";
 import { toast } from "@/stores/toast-store";
 import { emitCompanion } from "@/lib/companion/bus";
+import { logError } from "@/lib/errors/log-error";
 
 interface SessionAttempt extends DrillAttempt {
   /** The database id once saved; null for guests and while saving. */
@@ -188,7 +189,7 @@ export function DrillLab({
             setServerStats((prev) => mergeCaseStats(prev, c.id, res.stats));
           })
           .catch((err: unknown) => {
-            console.error(err);
+            logError(err, "drill: saving an attempt failed");
             setAttempts((prev) => prev.map((x) => (x.id === attempt.id ? { ...x, saving: false } : x)));
             toast({ kind: "error", message: "Couldn't save that attempt", durationMs: 4000 });
           });

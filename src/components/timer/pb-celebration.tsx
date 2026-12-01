@@ -12,6 +12,7 @@ import { drawShareCard, headlineHit, shareImage } from "@/lib/timer/share-card";
 import type { TimerPuzzle } from "@/lib/timer/types";
 import { readTokenRgb } from "@/lib/token-color";
 import { toast } from "@/stores/toast-store";
+import { logError } from "@/lib/errors/log-error";
 
 /**
  * The all-time PB moment: confetti, the records beaten, and a share image.
@@ -39,7 +40,7 @@ export function PbCelebration({
       .then((blob) => {
         if (!cancelled) setImage(blob);
       })
-      .catch((err) => console.error("share card failed", err));
+      .catch((err) => logError(err, "timer: share card failed"));
     return () => {
       cancelled = true;
     };
