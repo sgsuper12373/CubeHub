@@ -6,7 +6,7 @@ A single destination for speedcubers — timer, tutorials, competition, and buyi
 
 Design principles: the timer loads in under a second and works before anything else on the page; a new user can start timing within five seconds of landing; mobile-ready (many cubers practice with a phone on the desk); accessible by default.
 
-## Where we are (updated 2026-11-29)
+## Where we are (updated 2026-12-01)
 
 The phase numbers below are the original plan. The build has not followed them strictly:
 Playground, Drill Lab and Profiles were added before the Shop, because they make the free core
@@ -30,13 +30,14 @@ shop. This is the order things were actually built, and what comes next:
 | 11c | Pre-beta round: Learn case side panel and switcher, misfire guard, a11y links, Learn difficulty from the content, e2e suite green again | ✅ Done | Oct 15–19 |
 | 11d | Drill Lab redesign, step 1 (full-height layout, toolbar, options popover) | ✅ Done | Nov 7 |
 | 11e | **CuberHub rename** (visible name, wordmark, OG card; storage keys unchanged) | ✅ On `main` and pushed | Nov 24 |
-| 11f | **App shell** steps 1–8: host routing behind `NEXT_PUBLIC_APP_URL`, per-host robots/sitemaps, cross-host cookies, guest handoff, sidebar, Zen retired, phone bar with More | ✅ On `main` and pushed; go-live (step 9) waits on DNS/Vercel | Nov 24 |
+| 11f | **App shell** steps 1–8: host routing behind `NEXT_PUBLIC_APP_URL`, per-host robots/sitemaps, cross-host cookies, guest handoff, sidebar, Zen retired, phone bar with More | ✅ Live on `cuberhub.me` and `app.cuberhub.me` (step 9 done 2026-12-01) | Nov 24 |
 | 11g | **Home** (`/home`) steps 1–4: cards for stats, learning, drills, streak, friends, clubs, what's new, Cubby's tip; Customize | ✅ On `main` and pushed | Nov 24 |
 | 11h | **Landing** steps 2–9 and 11: new landing page, feature pages, `/roadmap`, `/about`, draft `/privacy` and `/terms`; product links through `appUrl()`; polish round | ✅ On `main` and pushed | Nov 24 |
 | 11i | Waitlist "Notify me" form, `public_stats()`, press lockups, playground test flake, **daily scramble** (card, daily timer, leaderboard) | ✅ On `main`; migrations applied and daily scrambles loaded | Nov 25 |
 | 11j | **Cubby** companion v1 (tours, greetings, settings; behind `NEXT_PUBLIC_SHOW_CUBBY`, off in production) | ✅ On `main`; `companion` migration applied | Nov 26 |
 | 11k | **3x3 BLD** event with an optional memo split | ✅ Live; `bld_memo` migration applied | Nov 26 |
-| 11l | Run 2026-11-29 (`docs/run-report-2026-11-29.md`): daily Friends tab, share image and scramble cron; feedback button, Sentry hook and admin report queue; theme on the account; FK indexes; Cubby round 2 (inspection coach, first-visit questions, three tours) | ✅ On `integration/2026-11-29`, not deployed; migrations not applied yet (`founder-checklist.md` → B) | Nov 29 |
+| 11l | Run 2026-11-29 (`docs/run-report-2026-11-29.md`): daily Friends tab, share image and scramble cron; feedback button, Sentry hook and admin report queue; theme on the account; FK indexes; Cubby round 2 (inspection coach, first-visit questions, three tours) | ✅ Live 2026-12-01; migrations applied and tested. Cubby round 2 still behind the flag | Nov 29 |
+| 11m | Dead-code clean-up; SQL tests up to date; client errors to Sentry; roadmap refresh | ✅ Dead code live; the rest on branches | Dec 1 |
 | 12 | **Beta with 10–15 real users** (target 1 Jan 2027) | Planned | |
 | 13 | Decide access tiers, using what the beta shows | After the beta | |
 | 14 | Phase 4 — Shop | Planned | |
@@ -224,10 +225,10 @@ In rough order of value; each builds on follows.
 
 1. **Solve verification**: the gate for leaderboards, the daily scramble ranking, tournaments
    and Compete.
-2. **Daily scramble**: one scramble for everyone each day, ranked India-wide with a Friends
-   tab. Cheap (a table and a page), and a reason to come back daily.
-3. **Share cards**: "new 12.3 Ao5" images for Instagram and WhatsApp, extending the profile's
-   existing share images.
+2. ~~**Daily scramble**~~: *live (2026-11-25), with the Friends tab and the scramble cron since
+   2026-12-01. Ranked without verification, so watch it in the beta.*
+3. ~~**Share cards**~~: *PB share images on the timer and the daily share image are live
+   (2026-12-01).*
 4. **Clubs**: **moved before the beta** (founder, 2026-10-14), **built 2026-10-17**. Spec: `docs/clubs.md`
    (type + tags, public / private / invite links, text, algorithm and video-link posts with
    reactions and comments, its own desktop nav section). A club leaderboard waits for
@@ -238,17 +239,16 @@ In rough order of value; each builds on follows.
 7. **Social achievements** ("First follower", "Followed by 10").
 8. **PB notifications** ("a friend broke their PB"). Left out of v1 because the PB recompute
    triggers can rewrite rows and would spam; recent PBs on `/friends` cover it for now.
-9. **Admin report queue** under `/master-access` (unlinked). Until then, read
-   `profile_reports` in the Supabase dashboard.
+9. ~~**Admin report queue**~~: *live (2026-12-01) at `/master-access/reports`, with the feedback
+   inbox at `/master-access/feedback` (both unlinked).*
 
 ## Beta
 
-Social v1 and Clubs are live (2026-10-19). What's left before inviting 10–15 real users is in
-`founder-checklist.md`, in order: Supabase email templates and custom SMTP (the built-in email
-can't handle a group signing up), Sentry and the Vercel variables, then applying the migrations
-and deploying `integration/2026-11-29`, then the by-hand checks. Their use decides the open product questions
-that are deliberately on hold until then: which content is free vs premium (access tiers),
-and the domain.
+Everything built so far is live (2026-12-01): custom SMTP, Sentry, both hosts, and the
+2026-11-29 run with its migrations. What's left before inviting 10–15 real users is in
+`founder-checklist.md`: the by-hand checks on the live site (C), content and test-data clean-up
+(D), and the Cubby decision (E). What the testers do decides the open product question that is
+deliberately on hold until then: which content is free vs premium (access tiers).
 
 ## Phase 4 — Shop
 
@@ -286,7 +286,9 @@ The database already supports premium: `subscriptions`, `profiles.premium_until`
 
 ## Carried-over technical work
 
-- **Deploy** — live on Vercel (`https://pre-cube-hub.vercel.app`) since 2026-07-25. `npm run build` is plain `next build` (Turbopack), with `prebuild` generating `public/cubing/`; the Vercel project uses it with no `--webpack` override. The Supabase Site URL and redirect allow-list point at the live origin (2026-10-11), and `NEXT_PUBLIC_SITE_URL` is set in Vercel (2026-10-13). `npm run check:chunks` passed against the live site on 2026-10-19 (65 files across 6 pages, `/clubs` included). GitHub Actions runs validate, the production build and Playwright.
+- **Deploy** — live on Vercel since 2026-07-25 (first as `pre-cube-hub.vercel.app`, which now
+  redirects): `https://cuberhub.me` (marketing) and `https://app.cuberhub.me` (the app) since
+  2026-12-01. `npm run build` is plain `next build` (Turbopack), with `prebuild` generating `public/cubing/`; the Vercel project uses it with no `--webpack` override. The Supabase Site URL and redirect allow-list point at both hosts, and `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_APP_URL` are set in Vercel. `npm run check:chunks` passed on both hosts on 2026-12-01 (69 files across 5 pages each). GitHub Actions runs validate, the production build and Playwright.
 - **Supabase CLI** — linked to the live project on 2026-10-14. All 17 migrations were marked applied with `migration repair` (they had been applied by hand), and `supabase db push` reports the database up to date. New migrations can now go through `supabase db push`.
 - **GitHub OAuth** — planned, not built.
 - **`cubing.js` render test** — done 2026-09-30: `tests/e2e/cubing-runtime.spec.ts` (3D cube, 2D preview, worker-generated scramble), run against the production build in CI.
