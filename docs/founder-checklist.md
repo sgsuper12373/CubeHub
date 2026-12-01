@@ -6,7 +6,7 @@ checks on the live site. In each section, open items come first and done items s
 Tick items as you go, and delete done items once they no longer help.
 Work Claude can do without you is in `todo.md`.
 
-**Where things stand (2026-12-01):** sections A and B are done: the 2026-11-29 run is
+**Where things stand (2026-12-02):** sections A and B are done: the 2026-12-01 run is
 deployed, its migrations are applied and tested, and the e2e suite passes. Next: the hand checks in C.
 
 ---
@@ -57,9 +57,9 @@ deployed, its migrations are applied and tested, and the e2e suite passes. Next:
 Live-database writes and pushes to `main` need your explicit yes. Apply the migrations before
 the deploy: the feedback and report-queue code needs their tables.
 
-- [ ] **Run 2026-12-01** (`docs/run-report-2026-12-01.md`): merge `integration/2026-12-01`, then
-      `npx supabase db push --remote` (drops the stray `misfire_limit_ms`), run
-      `supabase/tests/misstop_test.sql`, push `main`, `check:chunks`.
+- [x] **Run 2026-12-01** shipped 2026-12-02: `integration/2026-12-01` merged, migration
+      `20261201000000` live, `misstop_test.sql` 22/22 on live (rolled back), `main` pushed at
+      `c4354c4`, `check:chunks` OK on both hosts.
 - [x] Dead-code clean-up deployed 2026-12-01 (`b8f72c0`); `check:chunks` OK on both hosts again.
 - [x] Deployed 2026-12-01 (`main` at `2404e6a`). `check:chunks` OK on `cuberhub.me` and
       `app.cuberhub.me` (69 files, 5 pages each).

@@ -5,6 +5,17 @@ Newest entries at the top.
 
 ---
 
+## 2026-12-02 — 2026-12-01 run shipped
+
+- Migration `20261201000000_drop_misfire_limit.sql` was already live (`supabase db push --dry-run`:
+  up to date).
+- `supabase/tests/misstop_test.sql` on live, rolled back: 22/22 PASS.
+- `npm run validate`: 875 unit tests pass. `main` pushed (`b8f72c0..c4354c4`).
+- `check:chunks` OK on `cuberhub.me` and `app.cuberhub.me` (69 files, 5 pages each).
+- `docs/founder-checklist.md`: section B item ticked.
+
+---
+
 ## 2026-12-01 — Roadmap and to-do refreshed (branch `docs/roadmap-refresh`)
 
 Request: batch item 4, bring the stale parts of `roadmap.md` up to date.
