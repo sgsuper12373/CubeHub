@@ -24,7 +24,6 @@ export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || SITE_URL).replace(/\/
 /** True only when the two origins differ: production and a local split-host setup. */
 export const HOST_SPLIT = APP_URL !== SITE_URL;
 
-export const siteUrl = (path = "/") => `${SITE_URL}${path}`;
 export const appUrl = (path = "/") => `${APP_URL}${path}`;
 
 /**

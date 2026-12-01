@@ -4,11 +4,11 @@
  * size, and so the Storage bucket only ever holds tiny, uniform files.
  */
 
-export const AVATAR_SIZE = 256;
+const AVATAR_SIZE = 256;
 /** Raw photos above this are refused before decoding. */
-export const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
+const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
 /** The bucket's own limit; a 256px WebP is far below it. */
-export const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
+const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 
 /** Centre-crop the largest square, as the source rectangle for drawImage. */
 export function centreSquare(width: number, height: number): { sx: number; sy: number; side: number } {

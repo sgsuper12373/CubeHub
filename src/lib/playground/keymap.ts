@@ -22,7 +22,7 @@ const WIDE_FAMILIES = ["r", "l", "u", "d", "f", "b"];
 const ROTATION_FAMILIES = ["x", "y", "z"];
 
 /** Every move a key can be bound to, in the order the key list shows them. */
-export const BINDABLE_MOVES: readonly string[] = [
+const BINDABLE_MOVES: readonly string[] = [
   ...FACE_FAMILIES,
   ...SLICE_FAMILIES,
   ...WIDE_FAMILIES,

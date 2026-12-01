@@ -15,7 +15,7 @@ import type { Session, Solve, TimerPuzzle } from "./types";
  * raw milliseconds, since CSV is what people open in a spreadsheet.
  */
 
-export const EXPORT_VERSION = 1;
+const EXPORT_VERSION = 1;
 
 export interface ExportEnvelope {
   version: number;

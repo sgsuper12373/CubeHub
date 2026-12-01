@@ -13,7 +13,7 @@ type TimeStamped = SolveTimes & Pick<SolveMetric, "createdAt">;
 // ── Sub-X ──
 
 /** The barriers cubers talk about, in ms: sub-10, sub-15, sub-20, sub-1:00… */
-export const BARRIERS_MS = [
+const BARRIERS_MS = [
   3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 25, 30, 35, 40, 45, 50, 60, 75, 90, 105, 120, 150,
   180, 240, 300, 360, 420, 480, 600,
 ].map((s) => s * 1000);
@@ -53,7 +53,7 @@ export function subXRate(solves: SolveTimes[], goalMs: number): number | null {
   return under / solves.length;
 }
 
-export type RatePeriod = { from: number; to: number; solves: number; rate: number | null };
+type RatePeriod = { from: number; to: number; solves: number; rate: number | null };
 
 /**
  * The sub-X rate in 30-day periods counting back from `now`, oldest first,

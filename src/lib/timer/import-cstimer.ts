@@ -30,7 +30,7 @@ import type { Penalty, Session, Solve, TimerPuzzle } from "./types";
 const DNF_FLAG = -1;
 const PLUS2_FLAG = 2000;
 
-export interface CsTimerSolve {
+interface CsTimerSolve {
   id?: string;
   sessionId?: string;
   puzzle?: TimerPuzzle;

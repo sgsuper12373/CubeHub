@@ -6,7 +6,7 @@ import { SvgCubbyRenderer } from "@/components/cubby/svg-renderer";
  * RiveCubbyRenderer (same input names, a .riv file) slots in here without
  * touching any caller.
  */
-export type RendererKind = "svg";
+type RendererKind = "svg";
 
 export function createCubbyRenderer(kind: RendererKind = "svg"): CubbyRenderer {
   switch (kind) {

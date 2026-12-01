@@ -15,7 +15,7 @@ export const STICKER_FILL = {
   X: "var(--sticker-masked)",
 } as const;
 
-export type StickerChar = keyof typeof STICKER_FILL;
+type StickerChar = keyof typeof STICKER_FILL;
 
 export const STICKER_OUTLINE = "var(--sticker-outline)";
 

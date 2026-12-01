@@ -68,5 +68,3 @@ export function Arms({ pose, look, reduced }: { pose: ArmPose; look: CubbyDirect
     </g>
   );
 }
-
-export { anglesFor };

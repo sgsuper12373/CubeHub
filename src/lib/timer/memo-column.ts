@@ -21,7 +21,3 @@ export function memoField(memoMs: number | undefined, columnExists: boolean): { 
   return columnExists && memoMs !== undefined ? { memo_ms: memoMs } : {};
 }
 
-/** For tests. */
-export function resetMemoColumnProbe(): void {
-  probe = null;
-}

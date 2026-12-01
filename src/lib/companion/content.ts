@@ -90,7 +90,7 @@ export function contentProblems(raw: unknown): string[] {
   return out;
 }
 
-export function isGreetingWhen(v: unknown): v is GreetingWhen {
+function isGreetingWhen(v: unknown): v is GreetingWhen {
   if (typeof v !== "string") return false;
   if (["firstVisit", "returning", "morning", "afternoon", "evening", "night", "always"].includes(v)) return true;
   return /^daysAway>=\d+$/.test(v);
@@ -104,7 +104,7 @@ export function fillLine(line: string, values: Record<string, string | null | un
   });
 }
 
-export interface GreetingContext {
+interface GreetingContext {
   firstVisit: boolean;
   /** Whole days since the previous visit to this page; null on a first visit. */
   daysAway: number | null;

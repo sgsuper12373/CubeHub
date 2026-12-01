@@ -7,7 +7,7 @@ import { toast } from "@/stores/toast-store";
  * announce it. Signed-in only; the RPC is not callable signed out.
  */
 
-export type Unlock = { slug: string; title: string; description: string };
+type Unlock = { slug: string; title: string; description: string };
 
 let inFlight: Promise<Unlock[]> | null = null;
 

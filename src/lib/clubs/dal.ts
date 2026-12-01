@@ -110,7 +110,7 @@ export async function searchClubs(filters: { q?: string; type?: string; tag?: st
   return (data ?? []).map((r) => toClub(r as ClubRow));
 }
 
-export interface MyClub extends ClubSummary {
+interface MyClub extends ClubSummary {
   role: ClubRole;
 }
 
@@ -129,7 +129,7 @@ export const getMyClubs = cache(async (): Promise<MyClub[]> => {
     .sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || a.name.localeCompare(b.name));
 });
 
-export interface ClubMember {
+interface ClubMember {
   person: PersonRow;
   /** Blocked between you and them: no profile to show (see personOrHidden). */
   hidden: boolean;
@@ -164,7 +164,7 @@ export const getClubMembers = cache(async (clubId: string): Promise<ClubMember[]
     );
 });
 
-export interface ActivityRow {
+interface ActivityRow {
   person: PersonRow;
   role: ClubRole;
   solves: number;
@@ -189,7 +189,7 @@ export const getClubActivity = cache(async (clubId: string): Promise<ActivityRow
   }));
 });
 
-export interface JoinRequest {
+interface JoinRequest {
   id: string;
   person: PersonRow;
   hidden: boolean;
@@ -214,7 +214,7 @@ export async function getJoinRequests(clubId: string): Promise<JoinRequest[]> {
   }));
 }
 
-export interface ClubBan {
+interface ClubBan {
   person: PersonRow;
   hidden: boolean;
   bannedAt: string;
@@ -305,7 +305,7 @@ export interface ClubPost {
 const POST_COLUMNS =
   "id, kind, body, alg, puzzle, setup, video_url, pinned_at, edited_at, created_at, author_id, author:profiles!club_posts_author_id_fkey(id, username, display_name, avatar_url)";
 
-export const POSTS_PAGE = 20;
+const POSTS_PAGE = 20;
 
 function toPost(r: Record<string, unknown>): ClubPost {
   return {
@@ -447,9 +447,9 @@ export async function getClubInvites(clubId: string): Promise<ClubInvite[]> {
   }));
 }
 
-export type InviteStatus = "valid" | "expired" | "revoked" | "used_up" | "member" | "banned";
+type InviteStatus = "valid" | "expired" | "revoked" | "used_up" | "member" | "banned";
 
-export interface InvitePreview {
+interface InvitePreview {
   club: ClubSummary;
   status: InviteStatus;
 }

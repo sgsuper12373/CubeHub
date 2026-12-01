@@ -149,7 +149,7 @@ function Row({
 }
 
 /** Placeholder rows while the session's solves load. */
-export function StatsSkeleton({ rows = 6 }: { rows?: number }) {
+function StatsSkeleton({ rows = 6 }: { rows?: number }) {
   return (
     <div className="flex flex-col gap-2 px-3 py-2" aria-busy="true" aria-label="Loading stats">
       {Array.from({ length: rows }, (_, i) => (

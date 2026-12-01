@@ -19,7 +19,7 @@ const PENALTIES: ReadonlySet<string> = new Set(["none", "plus2", "dnf"]);
 /** A single algorithm is seconds; anything past ten minutes is a forgotten timer. */
 const MAX_TIME_MS = 10 * 60 * 1000;
 
-export interface RecordAttemptInput {
+interface RecordAttemptInput {
   algorithmId: string;
   caseId: string;
   timeMs: number;
@@ -27,7 +27,7 @@ export interface RecordAttemptInput {
   recognitionMs: number | null;
 }
 
-export interface AttemptResult {
+interface AttemptResult {
   id: string;
   createdAt: string;
   /** Refreshed stats for every variant of the attempt's case. */

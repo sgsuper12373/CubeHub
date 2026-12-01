@@ -29,7 +29,7 @@ export type DrillSelection =
   | { kind: "all" }
   | { kind: "cases"; ids: string[] };
 
-export interface DrillData {
+interface DrillData {
   subsets: DrillSubset[];
   cases: DrillCase[];
   /** Empty for guests. */

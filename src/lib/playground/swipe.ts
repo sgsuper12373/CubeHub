@@ -24,7 +24,7 @@
  * layer is still `U`: no orientation tracking is needed.
  */
 
-export type Vec3 = readonly [number, number, number];
+type Vec3 = readonly [number, number, number];
 
 export interface OrbitCamera {
   /** Degrees above the equator. */
@@ -34,7 +34,7 @@ export interface OrbitCamera {
   distance: number;
 }
 
-export interface Viewport {
+interface Viewport {
   width: number;
   height: number;
 }
@@ -49,7 +49,7 @@ export interface StickerHit {
 }
 
 export const DEFAULT_ORBIT: OrbitCamera = { latitude: 35, longitude: 30, distance: 6.25 };
-export const FOV_DEG = 20;
+const FOV_DEG = 20;
 const NEAR = 0.1;
 /** Half the cube's edge in cubing's world units (PG3D hit planes, cubing 0.56). */
 export const CUBE_HALF = 0.5551444888114929;
@@ -63,7 +63,7 @@ export const SWIPE_THRESHOLD_PX = 15;
  * the camera within about 15° of level, or a side face seen nearly edge-on.
  * At the default view every visible face is well clear (U 58°, F 68°, R 37°).
  */
-export const MIN_AXIS_SEPARATION_DEG = 30;
+const MIN_AXIS_SEPARATION_DEG = 30;
 
 /**
  * Each face's outward normal, and its net "right" and "down" directions as seen

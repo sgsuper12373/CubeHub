@@ -21,7 +21,7 @@ export const LEVEL_LADDERS: Record<TimerEventId, readonly number[]> = {
   mega: [300, 180, 120, 90, 75, 60, 50, 40],
 };
 
-export type Level = {
+type Level = {
   /** "Sub-20", or "Sub-1:30" past a minute. */
   label: string;
   /** 1-based rung reached, out of `of`. */

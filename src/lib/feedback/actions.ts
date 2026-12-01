@@ -8,7 +8,7 @@ import { clientIp } from "@/lib/waitlist/validate";
 
 import { cleanPage, feedbackProblem, senderHash } from "./validate";
 
-export type FeedbackResult = { ok: true } | { ok: false; error: string };
+type FeedbackResult = { ok: true } | { ok: false; error: string };
 
 /**
  * Sends a beta feedback note through `submit_feedback()` (migration

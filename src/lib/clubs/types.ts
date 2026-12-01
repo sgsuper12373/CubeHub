@@ -26,9 +26,9 @@ export const CLUB_TAGS = [
 ] as const;
 export type ClubTag = (typeof CLUB_TAGS)[number]["id"];
 
-export const NAME_MIN = 3;
+const NAME_MIN = 3;
 export const NAME_MAX = 40;
-export const SLUG_MIN = 3;
+const SLUG_MIN = 3;
 export const SLUG_MAX = 40;
 export const DESCRIPTION_MAX = 300;
 export const TAGS_MAX = 3;
@@ -79,7 +79,7 @@ export interface ClubInput {
 
 export type ClubField = "name" | "slug" | "description" | "type" | "tags";
 
-export type ClubValidation =
+type ClubValidation =
   | { ok: true; value: ClubInput & { type: ClubType; tags: ClubTag[] } }
   | { ok: false; field: ClubField; error: string };
 

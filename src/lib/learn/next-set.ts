@@ -9,7 +9,7 @@
  */
 
 /** The order sets are usually learned in, per puzzle. 3x3: PLL first (21 cases, the biggest jump). */
-export const LEARN_PATHS: Record<string, readonly string[]> = {
+const LEARN_PATHS: Record<string, readonly string[]> = {
   "333": ["pll", "oll"],
   "222": ["beginner", "ortega", "cll", "eg1", "eg2"],
 };

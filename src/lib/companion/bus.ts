@@ -30,7 +30,7 @@ export interface CompanionEvents {
 
 export type CompanionEventName = keyof CompanionEvents;
 
-export const COMPANION_EVENT_NAMES: readonly CompanionEventName[] = [
+const COMPANION_EVENT_NAMES: readonly CompanionEventName[] = [
   "timer:started",
   "timer:stopped",
   "inspection:started",

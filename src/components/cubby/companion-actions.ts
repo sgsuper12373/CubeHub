@@ -41,7 +41,7 @@ export function ask(candidate: Candidate, lastOpenedAt: number | null = null): D
   return decision;
 }
 
-export function companionName(): string {
+function companionName(): string {
   return useCompanionStore.getState().record.settings.name;
 }
 

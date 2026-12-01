@@ -13,7 +13,7 @@ export type EyeVariant = (typeof EYE_VARIANTS)[number];
 export type BrowVariant = (typeof BROW_VARIANTS)[number];
 export type MouthVariant = (typeof MOUTH_VARIANTS)[number];
 
-export interface FaceParts {
+interface FaceParts {
   eyes: EyeVariant;
   brows: BrowVariant;
   mouth: MouthVariant;

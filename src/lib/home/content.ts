@@ -6,7 +6,7 @@ import tips from "@/content/cubby-tips.json";
  * changelog also feeds the marketing site's /roadmap "Shipped" list later.
  */
 
-export type ChangelogEntry = { id: string; date: string; title: string; line: string; link: string };
+type ChangelogEntry = { id: string; date: string; title: string; line: string; link: string };
 
 export const CHANGELOG: readonly ChangelogEntry[] = [...(changelog as ChangelogEntry[])].sort((a, b) =>
   a.date < b.date ? 1 : -1,

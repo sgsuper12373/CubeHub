@@ -43,7 +43,7 @@ export function shouldAsk(about: CuberAbout | null): boolean {
 }
 
 /** The cards that come first on Home for each level. */
-export const LEVEL_FIRST_CARDS: Record<CuberLevel, readonly CardId[]> = {
+const LEVEL_FIRST_CARDS: Record<CuberLevel, readonly CardId[]> = {
   new: ["learning", "playground", "tip"],
   beginner: ["learning", "drill", "stats"],
   cfop: ["drill", "learning", "stats"],

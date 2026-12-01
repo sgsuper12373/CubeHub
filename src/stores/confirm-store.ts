@@ -10,7 +10,7 @@ import { create } from "zustand";
  * replaces it (the earlier promise resolves false — treated as a cancel).
  */
 
-export interface ConfirmOptions {
+interface ConfirmOptions {
   title: string;
   /** Optional supporting line under the title. */
   body?: string;

@@ -20,7 +20,7 @@ import {
 } from "@/lib/clubs/types";
 import { cn } from "@/lib/utils";
 
-export interface ClubFormValues {
+interface ClubFormValues {
   name: string;
   slug: string;
   description: string;

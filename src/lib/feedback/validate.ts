@@ -7,8 +7,6 @@ import { createHash } from "node:crypto";
 
 import { FEEDBACK_MAX } from "./limits";
 
-export { FEEDBACK_MAX };
-
 /** Why a note can't be sent, or null when it can. */
 export function feedbackProblem(message: unknown): string | null {
   if (typeof message !== "string" || message.trim().length === 0) return "Write a few words first.";

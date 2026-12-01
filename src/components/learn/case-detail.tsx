@@ -19,7 +19,7 @@ import { toast } from "@/stores/toast-store";
 import { useLearnMode } from "@/components/learn/use-learn-mode";
 
 /** Where Learn mode goes after this case: the next unlearned one in the list. */
-export type NextUnlearned = { caseNumber: number; heading: string; href: string };
+type NextUnlearned = { caseNumber: number; heading: string; href: string };
 
 /**
  * The body of a case page: the 3D player, the recognition diagram, every

@@ -30,7 +30,7 @@ export type { ThemePreference } from "@/themes/preference";
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
 
 /** Read the preference from a cookie header (works server- and client-side). */
-export function getThemeFromCookie(cookieHeader?: string): ThemePreference {
+function getThemeFromCookie(cookieHeader?: string): ThemePreference {
   const raw = cookieHeader
     ?.split(";")
     .find((c) => c.trim().startsWith(`${THEME_COOKIE}=`))

@@ -10,7 +10,7 @@ import type { DrillOrder } from "@/lib/drill/types";
 import { cn } from "@/lib/utils";
 
 /** The five drill options. Their state lives in DrillLab (and the drill store). */
-export interface DrillOptions {
+interface DrillOptions {
   recognitionMode: boolean;
   hideAlg: boolean;
   randomizeAuf: boolean;

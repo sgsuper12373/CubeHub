@@ -10,7 +10,7 @@
  */
 import { composite, contrastRatio, toGamma, type Rgba } from "@/themes/color";
 
-export const TIMER_MIN_CONTRAST = 3;
+const TIMER_MIN_CONTRAST = 3;
 
 export interface LuminanceRange {
   /** Relative luminance (linear, 0..1) of the darker 10% of the image. */

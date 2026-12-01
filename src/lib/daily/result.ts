@@ -5,8 +5,8 @@
 import type { Penalty } from "@/lib/timer/types";
 
 /** The server refuses anything under this (`misstop_limit_ms('333')`) or over an hour. */
-export const DAILY_MIN_MS = 2000;
-export const DAILY_MAX_MS = 60 * 60_000;
+const DAILY_MIN_MS = 2000;
+const DAILY_MAX_MS = 60 * 60_000;
 
 export type DailyAttempt = {
   /** Raw time, kept even for a DNF (the server stores null for those). */
@@ -41,7 +41,7 @@ export function allowedPenalties(fromInspection: Penalty): Penalty[] {
 
 // ── This browser's attempts ──
 
-export const DAILY_STORAGE_KEY = "cubehub.daily.v1";
+const DAILY_STORAGE_KEY = "cubehub.daily.v1";
 /** Old days are dropped on write. Sixty days: long enough for a guest's streak to mean something. */
 export const KEEP_DAYS = 60;
 

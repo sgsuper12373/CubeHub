@@ -6,7 +6,7 @@ import { ChartTooltip, TooltipRow } from "@/components/stats/chart/tooltip";
 import { useMeasuredWidth } from "@/components/stats/chart/use-measured-width";
 import { formatMs } from "@/lib/timer/format";
 /** One day's practice. `bestMs` is optional: public profiles only get counts. */
-export type HeatmapDay = { day: string; count: number; bestMs?: number | null };
+type HeatmapDay = { day: string; count: number; bestMs?: number | null };
 
 /**
  * Practice heatmap — a year of days, coloured by how much was solved.

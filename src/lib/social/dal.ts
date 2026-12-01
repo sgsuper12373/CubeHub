@@ -68,7 +68,7 @@ export const getFollowing = cache(async (userId: string): Promise<PersonRow[]> =
   return (data ?? []).flatMap((r) => (r.person ? [toPerson(r.person as unknown as ProfileJoin)] : []));
 });
 
-export interface FollowRequest extends PersonRow {
+interface FollowRequest extends PersonRow {
   requestedAt: string;
 }
 
@@ -206,7 +206,7 @@ export async function searchProfiles(query: string): Promise<SearchResult[]> {
   }));
 }
 
-export interface Suggestion extends PersonRow {
+interface Suggestion extends PersonRow {
   ao12Ms: number | null;
   followsMe: boolean;
 }

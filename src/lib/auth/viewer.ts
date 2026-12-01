@@ -26,7 +26,7 @@ export const SIGNED_OUT_VIEWER: Viewer = {
 export const AUTH_COOKIE_PATTERN = /(?:^|;\s*)sb-[^=;]+-auth-token(?:\.\d+)?=/;
 
 /** Set on <html> before first paint when the auth cookie is present. */
-export const SIGNED_IN_HINT_ATTR = "data-signed-in";
+const SIGNED_IN_HINT_ATTR = "data-signed-in";
 
 /**
  * Inline script for static pages: marks <html> with SIGNED_IN_HINT_ATTR so

@@ -23,7 +23,7 @@ export interface Bubble {
   ttlMs: number | null;
 }
 
-export interface ActiveTour {
+interface ActiveTour {
   page: CompanionPage;
   kind: TourKind;
   steps: TourStep[];

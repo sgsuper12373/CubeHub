@@ -66,7 +66,7 @@ export function EventPills({
 }
 
 /** A tiny line drawing of each puzzle, in the current text colour. */
-export function PuzzleGlyph({ puzzle, className }: { puzzle: TimerPuzzle; className?: string }) {
+function PuzzleGlyph({ puzzle, className }: { puzzle: TimerPuzzle; className?: string }) {
   const common = {
     viewBox: "0 0 16 16",
     fill: "none",

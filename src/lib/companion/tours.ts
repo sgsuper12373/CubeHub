@@ -50,11 +50,6 @@ export function stepsFor(content: PageContent, kind: TourKind, progress: TourPro
   return content.tour.filter((s) => s.since > seen);
 }
 
-/** Whether a tour starts by itself on this visit (the Director still has the last word). */
-export function shouldAutoStart(content: PageContent, progress: TourProgress | undefined): TourKind | null {
-  return tourKindFor(content, progress);
-}
-
 /**
  * Progress after a tour ends. Finishing or skipping both mark the version
  * seen. Skipping a tour that started by itself earns one more offer (the

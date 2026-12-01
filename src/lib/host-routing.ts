@@ -10,7 +10,7 @@ import { APP_URL, SITE_URL } from "@/lib/site-url";
  * before the session refresh and acts on the decision.
  */
 
-export type HostDecision =
+type HostDecision =
   | { kind: "pass" }
   | { kind: "redirect"; to: string; status: 307 | 308 }
   | { kind: "rewrite"; to: string };
@@ -25,7 +25,7 @@ export interface HostConfig {
 const DEFAULT_CONFIG: HostConfig = { siteUrl: SITE_URL, appUrl: APP_URL };
 
 /** Per-request facts the guest data handoff rule needs (lib/handoff.ts). */
-export interface RequestState {
+interface RequestState {
   /** The request method; only page loads (GET, HEAD) are handed off. */
   method?: string;
   /** Whether the `cubehub-handoff-done` cookie is present. */
@@ -39,7 +39,7 @@ export interface RequestState {
  * in "/**". Anything not listed belongs to the app host, so a new app route
  * needs no routing change. Keep in step with the marketing pages that exist.
  */
-export const ROOT_PATHS: readonly string[] = [
+const ROOT_PATHS: readonly string[] = [
   "/",
   "/features/**",
   "/roadmap",

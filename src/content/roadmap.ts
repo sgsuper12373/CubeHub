@@ -5,9 +5,9 @@
  */
 
 export type RoadmapStatus = "shipped" | "building" | "planned";
-export type RoadmapColumn = "now" | "next" | "later";
+type RoadmapColumn = "now" | "next" | "later";
 
-export type RoadmapItem = {
+type RoadmapItem = {
   title: string;
   detail: string;
   column: RoadmapColumn;

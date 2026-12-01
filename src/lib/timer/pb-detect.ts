@@ -12,10 +12,10 @@ import type { PbCategory, PersonalBest, Solve, TimerPuzzle } from "./types";
  */
 
 /** The categories the timer celebrates. Ao50/Ao100 records are rare and quiet. */
-export const RECORD_CATEGORIES = ["single", "mean3", "ao5", "ao12"] as const;
+const RECORD_CATEGORIES = ["single", "mean3", "ao5", "ao12"] as const;
 export type RecordCategory = (typeof RECORD_CATEGORIES)[number];
 
-export const RECORD_WINDOW: Record<Exclude<RecordCategory, "single">, WindowSize> = {
+const RECORD_WINDOW: Record<Exclude<RecordCategory, "single">, WindowSize> = {
   mean3: 3,
   ao5: 5,
   ao12: 12,
