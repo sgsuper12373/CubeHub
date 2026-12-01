@@ -5,6 +5,36 @@ Newest entries at the top.
 
 ---
 
+## 2026-12-01 — SQL tests brought up to date; stray misfire floor dropped (branch `fix/sql-tests`)
+
+Request: batch item 1, the four SQL tests `todo.md` listed as failing on `main`.
+
+### Found
+
+- `misstop_test` "the old floor is gone" failed for a real reason: `20261126000100_bld_memo.sql`
+  recreated `misfire_limit_ms` (dropped by `20261021000000_misstops.sql`) while adding '333bf'.
+  Nothing calls it, but it's live in production.
+- `solve_sanity_test` described the pre-mis-stop floor (its header said so), so its misfire checks
+  failed by design.
+- `drill_lab_test` and `pb_lifecycle_test` weren't broken: they print a result table (not notices)
+  and SKIP on a database with no profiles. With two users added locally: 22/22 and 8/8.
+
+### Changed
+
+- `supabase/migrations/20261201000000_drop_misfire_limit.sql`: drops `misfire_limit_ms` again.
+  **File only; not applied to live.**
+- `supabase/tests/solve_sanity_test.sql`: misfire rows are inserted the way the app saves them now
+  (excluded, reason `auto_misstop`); the 2x2 misfire is 0.25 (the mis-stop limit is 0.30).
+- `supabase/tests/bld_memo_test.sql`: checks `misstop_limit_ms` only, plus that the old floor is gone.
+
+### Verification
+
+- Throwaway `supabase/postgres:15.8.1.060` (podman), every migration applied in order, two users
+  added: all 22 SQL test files pass with no FAIL, SKIP or ERROR (misstop 22, solve_sanity 22,
+  drill_lab 22, pb_lifecycle 8, bld_memo 7, clubs 95, social 31, …).
+
+---
+
 ## 2026-12-01 — 2026-11-29 run shipped; dead-code clean-up merged into `main`
 
 Request: after the founder finished section A of `founder-checklist.md`, ship section B, then merge

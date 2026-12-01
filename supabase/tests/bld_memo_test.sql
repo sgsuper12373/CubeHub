@@ -44,12 +44,15 @@ end $$;
 
 do $$
 begin
-  raise notice 'BLD limits (misfire 10 s, mis-stop 8 s): %',
-    case when public.misfire_limit_ms('333bf') = 10000 and public.misstop_limit_ms('333bf') = 8000 then 'PASS' else 'FAIL' end;
+  raise notice 'BLD mis-stop limit is 8 s: %',
+    case when public.misstop_limit_ms('333bf') = 8000 then 'PASS' else 'FAIL' end;
   raise notice 'other events unchanged: %',
-    case when public.misfire_limit_ms('333') = 3000 and public.misstop_limit_ms('333') = 2000
-          and public.misfire_limit_ms('333oh') = 5000 and public.misstop_limit_ms('clock') = 1200
-          and public.misfire_limit_ms('444bf') = 1000 then 'PASS' else 'FAIL' end;
+    case when public.misstop_limit_ms('333') = 2000 and public.misstop_limit_ms('333oh') = 4000
+          and public.misstop_limit_ms('clock') = 1200 and public.misstop_limit_ms('444bf') = 500
+         then 'PASS' else 'FAIL' end;
+  -- 20261201000000_drop_misfire_limit.sql drops the floor this migration recreated by mistake.
+  raise notice 'the old misfire floor is gone: %',
+    case when not exists (select 1 from pg_proc where proname = 'misfire_limit_ms') then 'PASS' else 'FAIL' end;
 end $$;
 
 rollback;

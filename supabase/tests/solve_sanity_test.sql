@@ -1,10 +1,11 @@
 -- Test for 20261019000000_solve_sanity.sql: misfires and left-out solves,
 -- server-side achievements with real dates, the activity feed, suggestions.
 --
--- ⚠️ Superseded for the misfire parts by 20261021000000_misstops.sql, which
--- removed the time floor: after that migration the 0.15 and 0.30 rows here
--- count, so the misfire checks fail by design. Run this before applying it;
--- supabase/tests/misstop_test.sql covers the rules that replaced it.
+-- Updated 2026-12-01 for 20261021000000_misstops.sql, which replaced the time
+-- floor with mis-stop flags set by the app when a solve is saved
+-- (src/lib/timer/misfire.ts, `suspectedMisstop`). The misfire rows below are
+-- inserted the way the app saves them now: excluded, reason 'auto_misstop'.
+-- supabase/tests/misstop_test.sql covers the flagging rules themselves.
 --
 -- SAFE TO RUN ON PRODUCTION. Everything happens inside a transaction that ends
 -- in ROLLBACK. It creates three throwaway users and acts as them the way
@@ -44,9 +45,11 @@ insert into public.user_follows (follower_id, following_id) values
 
 -- ── 1. A misfire is never a record ─────────────────────────────────────────
 -- Six 3x3 solves 20 days ago: 20, 0.15 (misfire), 21, 22, 23, 24 seconds.
+-- The 0.15 is under the 3x3 mis-stop limit (2.00), so the app saves it flagged.
+insert into public.solves (id, user_id, session_id, puzzle_type, time_ms, scramble, created_at, excluded, excluded_reason) values
+  ('a1000000-0001-4000-8000-000000000002', 'a1000000-0000-4000-8000-00000000000a', 'a1000000-5e55-4000-8000-000000000001', '333',   150, 'R', now() - interval '20 days' + interval '2 minutes', true, 'auto_misstop');
 insert into public.solves (id, user_id, session_id, puzzle_type, time_ms, scramble, created_at) values
   ('a1000000-0001-4000-8000-000000000001', 'a1000000-0000-4000-8000-00000000000a', 'a1000000-5e55-4000-8000-000000000001', '333', 20000, 'R', now() - interval '20 days' + interval '1 minute'),
-  ('a1000000-0001-4000-8000-000000000002', 'a1000000-0000-4000-8000-00000000000a', 'a1000000-5e55-4000-8000-000000000001', '333',   150, 'R', now() - interval '20 days' + interval '2 minutes'),
   ('a1000000-0001-4000-8000-000000000003', 'a1000000-0000-4000-8000-00000000000a', 'a1000000-5e55-4000-8000-000000000001', '333', 21000, 'R', now() - interval '20 days' + interval '3 minutes'),
   ('a1000000-0001-4000-8000-000000000004', 'a1000000-0000-4000-8000-00000000000a', 'a1000000-5e55-4000-8000-000000000001', '333', 22000, 'R', now() - interval '20 days' + interval '4 minutes');
 insert into public.solves (id, user_id, session_id, puzzle_type, time_ms, scramble, created_at) values
@@ -68,11 +71,11 @@ select 'Mo3 never includes the misfire', '21000',
        (select time_ms::text from public.personal_bests
         where user_id = 'a1000000-0000-4000-8000-00000000000a' and puzzle_type = '333' and category = 'mean3'), null;
 
--- A 2x2 0.30 is a misfire too (limit 0.40); 0.50 isn't.
-insert into public.solves (user_id, session_id, puzzle_type, time_ms, scramble, created_at) values
-  ('a1000000-0000-4000-8000-00000000000a', 'a1000000-5e55-4000-8000-000000000002', '222', 300, 'R', now() - interval '19 days');
+-- A 2x2 0.25 is flagged too (limit 0.30); 0.50 isn't.
+insert into public.solves (user_id, session_id, puzzle_type, time_ms, scramble, created_at, excluded, excluded_reason) values
+  ('a1000000-0000-4000-8000-00000000000a', 'a1000000-5e55-4000-8000-000000000002', '222', 250, 'R', now() - interval '19 days', true, 'auto_misstop');
 insert into results
-select '2x2 0.30 only: no single PB', '0',
+select '2x2 0.25 only (flagged): no single PB', '0',
        (select count(*)::text from public.personal_bests
         where user_id = 'a1000000-0000-4000-8000-00000000000a' and puzzle_type = '222'), null;
 insert into public.solves (user_id, session_id, puzzle_type, time_ms, scramble, created_at) values
