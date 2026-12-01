@@ -22,6 +22,9 @@ Request: batch item 4, bring the stale parts of `roadmap.md` up to date.
 ### Verification
 
 - Docs only. `grep` for `pre-cube-hub` outside history docs: only the historical mention left.
+
+---
+
 ## 2026-12-01 — Client errors reach Sentry (branch `feat/log-errors`)
 
 Request: batch item 2, route `console.error` through `logError()` so testers' errors show up in
@@ -44,6 +47,9 @@ Sentry.
 ### Verification
 
 - `npm run validate` (875 tests) and `check:colors` pass.
+
+---
+
 ## 2026-12-01 — SQL tests brought up to date; stray misfire floor dropped (branch `fix/sql-tests`)
 
 Request: batch item 1, the four SQL tests `todo.md` listed as failing on `main`.
