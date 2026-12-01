@@ -33,7 +33,11 @@ Ordered by value for effort.
 ## Found during the 2026-11-29 run
 
 1. **The private-club e2e flow flaked once** (2026-12-01: owner got a 404 reloading
-   `/clubs/<slug>/manage`; passed on re-run). Watch for a repeat.
+   `/clubs/<slug>/manage`). Looked into 2026-12-01, not reproduced in 4 more runs (one alone, three
+   in parallel). What's known: the page 404s only when `getClubBySlug` returns no row; clubs are
+   readable by everyone (`clubs_read using (true)`); server `console.error` lines do reach the
+   e2e log, and there was no "club query failed", so the row was really gone. No other spec deletes
+   clubs. No code change until it happens again; if it does, check `clubs` on live for the club.
 2. ~~**Four SQL tests don't pass on `main`**~~: *fixed on `fix/sql-tests` (2026-12-01). One real
    finding: `bld_memo` recreated the dropped `misfire_limit_ms`; a new migration drops it again
    (file only). `drill_lab` and `pb_lifecycle` only SKIP on an empty database.*
